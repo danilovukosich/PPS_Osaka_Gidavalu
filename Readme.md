@@ -1,0 +1,1 @@
+# Grupo guidavalu (App Osaka)
