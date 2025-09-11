@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { NgToastComponent } from 'ng-angular-popup';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { StatusBar, Style } from '@capacitor/status-bar';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,15 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
   imports: [IonApp, IonRouterOutlet, NgToastComponent],
 })
 export class AppComponent {
-  constructor() {}
+  constructor() {
+     this.configureStatusBar();
+
+    }
+
+    async configureStatusBar() 
+    {
+    await StatusBar.setOverlaysWebView({ overlay: false });
+    await StatusBar.setBackgroundColor({ color: '#E56E0C' });
+    await StatusBar.setStyle({ style: Style.Light });
+    }
 }
