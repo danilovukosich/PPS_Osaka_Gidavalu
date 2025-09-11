@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IonContent, IonItem, IonHeader, IonTitle, IonToolbar, IonLabel, IonInput, IonButton } from '@ionic/angular/standalone';
+import { IonContent, IonItem, IonHeader, IonTitle, IonToolbar, IonLabel, IonInput, IonButton, IonCard, IonCardHeader } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 import { AuthService } from 'src/app/services/auth.service';
 import { SupabaseService } from 'src/app/services/supabase-service';
@@ -10,7 +10,7 @@ import { SupabaseService } from 'src/app/services/supabase-service';
   selector: 'app-register',
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
-  imports: [IonContent,IonHeader, IonToolbar, IonTitle, IonItem, IonLabel, IonInput, IonButton, ReactiveFormsModule]
+  imports: [IonCardHeader, IonCard, IonContent,IonHeader, IonToolbar, IonTitle, IonItem, IonLabel, IonInput, IonButton, ReactiveFormsModule]
 })
 export class RegisterPage {
   registerForm: FormGroup;
@@ -64,5 +64,19 @@ export class RegisterPage {
 
   goToLogin() {
     this.router.navigate(["/login"])
+  }
+
+  resetForm() {
+    this.registerForm.patchValue({
+      name: '',
+      age: '',
+      email: '',
+      password: ''
+      });
+  }
+
+   goToLanding() {
+    this.resetForm();
+    this.router.navigateByUrl('/landing');
   }
 }

@@ -1,0 +1,35 @@
+.login-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* centra verticalmente */
+    height: 100%;
+    background-image: url('../../../../assets/images/fondo-app.png');
+        background-size: cover; // ajusta la imagen al contenedor
+        background-position: center; // centra la imagen
+
+    
+}
+
+ion-content{
+    height: 100%;
+}
+
+.titulo{
+    width: 100%;
+    text-align: center;
+    font-size: x-large;
+    color: var(--ion-color-secondary);
+}
+
+.botones-primarios{
+    margin-top: 3rem;
+}
+
+.text-danger {
+    color: rgb(223, 100, 100);
+}
+
+.autocomplete-label {
+    margin-top: 50px;
+}
