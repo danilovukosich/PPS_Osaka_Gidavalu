@@ -27,6 +27,6 @@ export class HomePage implements OnInit {
 
   logout() {
     localStorage.removeItem('user');
-    this.router.navigateByUrl('/guest');
+    this.router.navigateByUrl('/landing');
   }
 }

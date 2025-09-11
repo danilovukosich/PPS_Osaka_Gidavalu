@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonButton } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonButton, IonCardHeader, IonCard, IonCardTitle, IonCardSubtitle, IonCardContent } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 // import { SpinnerService } from 'src/app/services/spinner-service';
 import { Router } from '@angular/router';
@@ -12,7 +12,7 @@ import { AuthService } from 'src/app/services/auth.service';
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonButton, CommonModule, ReactiveFormsModule]
+  imports: [IonCardContent, IonCardSubtitle, IonCardTitle, IonCard, IonCardHeader, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonButton, CommonModule, ReactiveFormsModule]
 })
 export class LoginPage implements OnInit {
   loginForm: FormGroup;
@@ -91,6 +91,11 @@ export class LoginPage implements OnInit {
   goToRegister() {
     this.resetForm();
     this.router.navigateByUrl('/register');
+  }
+
+  goToLanding() {
+    this.resetForm();
+    this.router.navigateByUrl('/landing');
   }
 
   resetForm() {
