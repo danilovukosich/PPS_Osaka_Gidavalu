@@ -8,8 +8,16 @@ import { environment } from 'src/environments/environment';
 })
 export class SupabaseService {
 
-
-  private supabase = createClient(environment.apiUrl, environment.publicAnonKey);
+// modificar las opciones de auth para que guarde o no la sesion en localstorage
+// ERROR Acquiring an exclusive Navigator LockManager lock
+  private supabase = createClient(environment.apiUrl, environment.publicAnonKey,
+    {
+    auth: {
+      detectSessionInUrl: false,
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  },);
   constructor(private toast: NgToastService) { }
 
   async registrarse(email: any, password: any,rol: string) {
