@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   templateUrl: './guest.page.html',
   styleUrls: ['./guest.page.scss'],
   standalone: true,
-  imports: [IonFooter, IonButtons, IonButton, IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonButtons, IonButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
 export class GuestPage implements OnInit {
 

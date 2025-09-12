@@ -10,7 +10,7 @@ import { SupabaseService } from 'src/app/services/supabase-service';
   selector: 'app-register',
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
-  imports: [IonCardHeader, IonCard, IonContent,IonHeader, IonToolbar, IonTitle, IonItem, IonLabel, IonInput, IonButton, ReactiveFormsModule]
+  imports: [IonCardHeader, IonCard, IonContent, IonItem, IonLabel, IonInput, IonButton, ReactiveFormsModule]
 })
 export class RegisterPage {
   registerForm: FormGroup;
