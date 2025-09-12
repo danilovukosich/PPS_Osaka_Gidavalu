@@ -12,7 +12,7 @@ import { AuthService } from 'src/app/services/auth.service';
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
   standalone: true,
-  imports: [IonCardContent, IonCardSubtitle, IonCardTitle, IonCard, IonCardHeader, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonLabel, IonInput, IonButton, CommonModule, ReactiveFormsModule]
+  imports: [ IonCard, IonCardHeader, IonContent, IonItem, IonLabel, IonInput, IonButton, CommonModule, ReactiveFormsModule]
 })
 export class LoginPage implements OnInit {
   loginForm: FormGroup;
