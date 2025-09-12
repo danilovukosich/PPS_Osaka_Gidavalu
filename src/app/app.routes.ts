@@ -2,6 +2,15 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: '',
+    redirectTo: 'splash',
+    pathMatch: 'full',
+  },
+  {
+    path: 'splash',
+    loadComponent: () => import('./Pages/Layouts/splash/splash.page').then( m => m.SplashPage)
+  },
+  {
     path: 'landing',
     loadComponent: () => import('./Pages/Layouts/guest/guest.page').then( m => m.GuestPage)
   },
@@ -18,8 +27,9 @@ export const routes: Routes = [
     loadComponent: () => import('./Pages/Layouts/home/home.page').then( m => m.HomePage)
   },
   {
-    path: '',
+    path: "**",
     redirectTo: 'landing',
     pathMatch: 'full',
   },
+
 ];
