@@ -14,26 +14,14 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 ## 📒Índice 
 
-- [Info gral.](#info)
 - [Tecnologias](#tecnologias)
+- [Info gral.](#info)
 - [Integrantes y tareas](#integrantes_y_tareas)
 - [Requisitos del sistema](#requisitos)
 - [Códigos QR](#qrs)
 
-## ℹ️ Info General <a name = "info"></a>
-### Grupo: GIDAVALU
-### Comisión: 20 (141-2)
-### Integrantes
-- Guido Agustin Insua
-- Valentín Thourte
-- Danilo Vukosich
 
-### Paleta de colores definida
-<div align="center">
-  <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/423071cb-67cd-421e-8725-c4e1b1d6d749" />
-</div>
-
-# 📚 Stack tenológico <a name = "tecnologias"></a>
+# 📚 Stack <a name = "tecnologias"></a>
 <table>
 <tr><th>Frameworks / Herramientas </th><th>Lenguajes / Gestores </th></tr>
 <tr><td>
@@ -53,6 +41,17 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 | ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) | v11.6.0 |
 
 </td></tr> </table>
+
+## ℹ️ Info General <a name = "info"></a>
+### Grupo: GIDAVALU
+### Comisión: 20 (141-2)
+### Integrantes
+- Guido Agustin Insua
+- Valentín Thourte
+- Danilo Vukosich
+
+
+
 
 ## 👨‍💻👨‍💻👨‍💻 Integrantes y tareas <a name = "integrantes_y_tareas"></a>
 - Tareas en conjunto
@@ -81,8 +80,8 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 
 
-## Autores <a name = "autores"></a>
-Gerencia operativa de desarrollo informático (G.O.D.I).
+## Paleta de colores definida
+  <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/423071cb-67cd-421e-8725-c4e1b1d6d749" />
 
 
 
