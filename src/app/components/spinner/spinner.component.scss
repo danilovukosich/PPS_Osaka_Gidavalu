@@ -12,11 +12,8 @@
 }
 
 .spinner-logo {
-  width: 80px;   /* ajustá según tu logo */
-  height: 80px;
+  width: 30%;
   animation: spin 1.5s linear infinite;
-//   background-color: white;
-//   border-radius: 10px;
 }
 
 @keyframes spin {

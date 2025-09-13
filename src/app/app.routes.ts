@@ -27,9 +27,15 @@ export const routes: Routes = [
     loadComponent: () => import('./Pages/Layouts/home/home.page').then( m => m.HomePage)
   },
   {
+    path: 'alta-producto',
+    loadComponent: () => import('./Pages/Products/alta-producto/alta-producto.page').then( m => m.AltaProductoPage)
+  },
+  
+  {
     path: "**",
     redirectTo: 'landing',
     pathMatch: 'full',
   },
+
 
 ];
