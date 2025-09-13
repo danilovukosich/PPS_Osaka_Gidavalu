@@ -54,14 +54,13 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 
 ## 👨‍💻👨‍💻👨‍💻 Integrantes y tareas <a name = "integrantes_y_tareas"></a>
-- Tareas en conjunto
-  - Creacion de la base del proyecto con el login y registro.
-  - Push notifications.
-  - Generacion de códigos qr.
-  - Juegos (1 c/u)
+* Tareas en conjunto
+  * Creacion de la base del proyecto con el login y registro.
+  * Push notifications.
+  * Generacion de códigos qr.
+  * Juegos (1 c/u)
+
     
- 
-  - 
 - Guido Agustin Insua
   - Splash screen animado
   - ABM de Usuraios
@@ -78,7 +77,6 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Sector bar 
   
  
-    
 - Danilo Vukosich (branch | dev-danilo)
   - Splash screen statico e icono de la aplicacion
   - Paleta de colores y estilos
