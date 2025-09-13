@@ -34,4 +34,33 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+// @import '@ionic/angular/css/palettes/dark.system.css';
+ion-content {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+
+.boton-principal {
+
+  background-color: #e56d0c;
+  border-radius: 6px;
+  display: inline-block;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: Arial;
+  font-size: 17px;
+  padding: 12px 31px;
+  text-decoration: none;
+  text-shadow: 0px 1px 0px #e56d0c;
+}
+
+.boton-principal:hover {
+  background-color: #e56d0c;
+  size: 110%;
+}
+
+.boton-principal:active {
+  position: relative;
+  top: 1px;
+}
