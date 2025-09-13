@@ -6,6 +6,7 @@ import { NgToastService } from 'ng-angular-popup';
 // import { SpinnerService } from 'src/app/services/spinner-service';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
+import { SpinnerService } from 'src/app/services/spinner-service';
 
 @Component({
   selector: 'app-login',
@@ -27,7 +28,8 @@ export class LoginPage implements OnInit {
     private fb: FormBuilder,
     private auth: AuthService,
     private toast: NgToastService,
-    private router: Router
+    private router: Router,
+    private spinner: SpinnerService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -51,7 +53,7 @@ export class LoginPage implements OnInit {
     }
 
     try {
-      // this.spinner.show();
+      this.spinner.show();
 
       const { email, password } = this.loginForm.value;
       const { data, error } = await this.auth.login(email, password);
@@ -76,7 +78,7 @@ export class LoginPage implements OnInit {
         this.toast.danger('Error: ' + "Credenciales invalidas");
       }
     } finally {
-      // this.spinner.hide();
+      this.spinner.hide();
     }
   }
 
