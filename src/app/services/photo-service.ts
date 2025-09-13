@@ -10,12 +10,12 @@ export class PhotoService {
   
 
   public async takePhoto() {
-  // Take a photo
-  const capturedPhoto = await Camera.getPhoto({
-    resultType: CameraResultType.Uri,
-    source: CameraSource.Camera,
-    quality: 100
-  });
-  return capturedPhoto;
-}
+        // Take a photo
+        const capturedPhoto = await Camera.getPhoto({
+            resultType: CameraResultType.Uri,
+            source: CameraSource.Camera,
+            quality: 100
+        });
+        return capturedPhoto;
+    }
 }
