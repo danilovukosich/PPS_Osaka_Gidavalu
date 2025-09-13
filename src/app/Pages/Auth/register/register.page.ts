@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { IonContent, IonItem, IonHeader, IonTitle, IonToolbar, IonLabel, IonInput, IonButton, IonCard, IonCardHeader } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 import { AuthService } from 'src/app/services/auth.service';
+import { SpinnerService } from 'src/app/services/spinner-service';
 import { SupabaseService } from 'src/app/services/supabase-service';
 
 @Component({
@@ -16,7 +17,7 @@ export class RegisterPage {
   registerForm: FormGroup;
   selectedImageName: string | null = null;
 
-  constructor(private fb: FormBuilder, private router: Router, private toast: NgToastService, private auth: AuthService) {
+  constructor(private fb: FormBuilder, private router: Router, private toast: NgToastService, private auth: AuthService, private spinner: SpinnerService) {
     this.registerForm = this.fb.group({
       name: ['', Validators.required],
       age: ['', [Validators.required, Validators.min(1)]],
@@ -41,7 +42,7 @@ export class RegisterPage {
       return;
     }
     try {
-      // this.spinner.show();
+      this.spinner.show();
       if (this.registerForm.valid) {
         const formData = this.registerForm.value;
         const data = await this.auth.register(formData);
@@ -57,9 +58,8 @@ export class RegisterPage {
       this.toast.danger("Se produjo un error en el registro: " + err.message);
     }
     finally {
-      // this.spinner.hide();
+      this.spinner.hide();
     }
-
   }
 
   goToLogin() {
