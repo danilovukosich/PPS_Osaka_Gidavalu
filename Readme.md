@@ -16,7 +16,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 - [Info gral.](#info)
 - [Tecnologias](#tecnologias)
-- [Integrantes y tareas](#integrantes)
+- [Integrantes y tareas](#integrantes_y_tareas)
 - [Requisitos del sistema](#requisitos)
 - [Códigos QR](#qrs)
 
@@ -54,7 +54,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 </td></tr> </table>
 
-## 👨‍💻👨‍💻👨‍💻 Integrantes y tareas <a name = "integrantes"></a>
+## 👨‍💻👨‍💻👨‍💻 Integrantes y tareas <a name = "integrantes_y_tareas"></a>
 - Tareas en conjunto
   - Creacion de la base del proyecto con el login y registro.
   - Push notifications.
