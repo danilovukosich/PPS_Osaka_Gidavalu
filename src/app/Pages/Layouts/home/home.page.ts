@@ -1,32 +1,45 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonTabButton, IonTabBar, IonBadge, IonButtons } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+  IonTabButton,
+  IonTabBar,
+  IonBadge,
+  IonButtons,
+} from '@ionic/angular/standalone';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from 'src/app/services/auth-service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [IonButtons, IonTabBar, 
-    IonTabButton, 
-    IonButton, 
-    IonContent, 
-    IonHeader, 
-    IonTitle, 
-    IonToolbar, 
-    CommonModule, 
+  imports: [
+    IonButtons,
+    IonTabBar,
+    IonTabButton,
+    IonButton,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
     FormsModule,
     RouterOutlet,
-    IonBadge, 
-    RouterLink]
+    IonBadge,
+    RouterLink,
+  ],
 })
 export class HomePage implements OnInit {
-
   userEmail: string | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private auth: AuthService) {}
 
   ngOnInit() {
     const userData = localStorage.getItem('user');
@@ -38,9 +51,9 @@ export class HomePage implements OnInit {
 
   logout() {
     localStorage.removeItem('user');
+    this.auth.cerrarSesion();
     this.router.navigateByUrl('/landing');
   }
-
 
   altaProductos() {
     this.router.navigateByUrl('/home/alta-producto');
