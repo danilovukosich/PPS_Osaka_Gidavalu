@@ -1,54 +1,55 @@
 ion-title {
-  font-family: var(--ion-font-family-heading);
-  color: var(--ion-color-primary-contrast);
+	font-family: var(--ion-font-family-heading);
+	color: var(--ion-color-primary-contrast);
 }
 
 ion-label {
-  font-family: var(--ion-font-family);
-  color: var(--ion-text-color);
+	font-family: var(--ion-font-family);
+	color: var(--ion-text-color);
 }
 
-ion-input, ion-textarea {
-  font-family: var(--ion-font-family);
-  color: var(--ion-text-color);
+ion-input,
+ion-textarea {
+	font-family: var(--ion-font-family);
+	color: var(--ion-text-color);
 }
 
 ion-button {
-  margin-top: 20px;
-  font-family: var(--ion-font-family);
+	margin-top: 20px;
+	font-family: var(--ion-font-family);
 }
 
 .preview-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 15px;
 
-  img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border: 2px solid var(--ion-color-secondary);
-    border-radius: 8px;
-  }
+	img {
+		width: 80px;
+		height: 80px;
+		object-fit: cover;
+		border: 2px solid var(--ion-color-secondary);
+		border-radius: 8px;
+	}
 }
 
 .nav {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
 
 .btn-back {
-  align-items: center;
-  justify-content: center;
+	align-items: center;
+	justify-content: center;
 }
 
 .form-card {
-  background-color: var(--ion-background-color-step-150);
+	background-color: var(--ion-background-color-step-150);
 }
 
 form {
-  background-color: var(--ion-background-color-step-150);
+	background-color: var(--ion-background-color-step-150);
 }

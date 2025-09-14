@@ -1,21 +1,24 @@
-import { Injectable } from '@angular/core';
-import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
-import { Filesystem, Directory } from '@capacitor/filesystem';
-import { Preferences } from '@capacitor/preferences';
+import { Injectable } from "@angular/core";
+import {
+	Camera,
+	CameraResultType,
+	CameraSource,
+	Photo,
+} from "@capacitor/camera";
+import { Filesystem, Directory } from "@capacitor/filesystem";
+import { Preferences } from "@capacitor/preferences";
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: "root",
 })
 export class PhotoService {
-  
-
-  public async takePhoto() {
-        // Take a photo
-        const capturedPhoto = await Camera.getPhoto({
-            resultType: CameraResultType.Uri,
-            source: CameraSource.Camera,
-            quality: 100
-        });
-        return capturedPhoto;
-    }
+	public async takePhoto() {
+		// Take a photo
+		const capturedPhoto = await Camera.getPhoto({
+			resultType: CameraResultType.Uri,
+			source: CameraSource.Camera,
+			quality: 100,
+		});
+		return capturedPhoto;
+	}
 }
