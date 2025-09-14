@@ -34,10 +34,6 @@ export const routes: Routes = [
               path: 'alta-producto',
               loadComponent: () => import('./Pages/Products/alta-producto/alta-producto.page').then( m => m.AltaProductoPage)
             },
-            
-            
-
-
         ]
   },
   
