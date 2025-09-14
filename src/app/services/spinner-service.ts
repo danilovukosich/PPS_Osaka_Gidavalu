@@ -1,18 +1,18 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: "root",
 })
 export class SpinnerService {
-  private loading = new BehaviorSubject<boolean>(false);
-  loading$ = this.loading.asObservable();
+	private loading = new BehaviorSubject<boolean>(false);
+	loading$ = this.loading.asObservable();
 
-  show(): void {
-    this.loading.next(true);
-  }
+	show(): void {
+		this.loading.next(true);
+	}
 
-  hide(): void {
-    this.loading.next(false);
-  }
+	hide(): void {
+		this.loading.next(false);
+	}
 }

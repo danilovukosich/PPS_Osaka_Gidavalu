@@ -1,7 +1,7 @@
 {
-  "name": "Osaka",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "angular-standalone"
+	"name": "Osaka",
+	"integrations": {
+		"capacitor": {}
+	},
+	"type": "angular-standalone"
 }
