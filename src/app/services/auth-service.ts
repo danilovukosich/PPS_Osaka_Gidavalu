@@ -7,12 +7,12 @@ import { SupabaseService } from "./supabase-service";
 export class AuthService {
 	constructor(private supabaseService: SupabaseService) {}
 
-	//   async login(
-	//     email: string,
-	//     password: string
-	//   ): Promise<{ data: any; error: any }> {
-	//     return await this.supabaseService.login(email, password);
-	//   }
+	async login(
+		email: string,
+		password: string
+	): Promise<{ data: any; error: any }> {
+		return await this.supabaseService.login(email, password);
+	}
 
 	async register(formData: any) {
 		return await this.supabaseService.registrarse(
