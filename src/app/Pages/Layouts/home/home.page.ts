@@ -1,15 +1,26 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonButton } from '@ionic/angular/standalone';
-import { Router } from '@angular/router';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton, IonTabButton, IonTabBar, IonBadge, IonButtons } from '@ionic/angular/standalone';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [IonButton, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonButtons, IonTabBar, 
+    IonTabButton, 
+    IonButton, 
+    IonContent, 
+    IonHeader, 
+    IonTitle, 
+    IonToolbar, 
+    CommonModule, 
+    FormsModule,
+    RouterOutlet,
+    IonBadge, 
+    RouterLink]
 })
 export class HomePage implements OnInit {
 
@@ -28,5 +39,10 @@ export class HomePage implements OnInit {
   logout() {
     localStorage.removeItem('user');
     this.router.navigateByUrl('/landing');
+  }
+
+
+  altaProductos() {
+    this.router.navigateByUrl('/home/alta-producto');
   }
 }

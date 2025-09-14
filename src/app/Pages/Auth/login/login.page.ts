@@ -68,7 +68,7 @@ export class LoginPage implements OnInit {
         this.toast.success('Bienvenido ' + data.user?.email);
         localStorage.setItem('user', JSON.stringify(data.user));
         this.resetForm();
-        this.router.navigateByUrl('/home');
+        this.router.navigateByUrl('/home/welcome');
       }
     } catch (ex: any) {
       debugger
