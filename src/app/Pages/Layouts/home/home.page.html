@@ -1,21 +1,49 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Inicio</ion-title>
+  <ion-toolbar color="primary">
+    <ion-title >
+        <div class="nav">
+            <div class="titulo-app">Osaka</div>
+            <ion-buttons>
+                <ion-button shape="round" fill="clear" color="secondary">
+                    <span class="material-icons">notifications</span>
+                    <ion-badge color="danger">7</ion-badge>
+                </ion-button>
+                <ion-button color="medium" (click)="logout()">
+                    <span class="material-icons">logout</span>
+                </ion-button>
+
+            </ion-buttons>
+        </div>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>¡Bienvenido!</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <p>Has iniciado sesión como:</p>
-      <h2>{{ userEmail }}</h2>
-    </ion-card-content>
-  </ion-card>
 
-  <ion-button expand="block" color="medium" (click)="logout()">
-    Cerrar sesión
-  </ion-button>
+    <div class="contenido">
+        <router-outlet></router-outlet>            
+    </div>
+
 </ion-content>
+<ion-tab-bar slot="bottom">
+    
+    <ion-tab-button>
+        <span class="material-icons">table_bar</span>
+        Mesas
+    </ion-tab-button>
+    <ion-tab-button routerLink="alta-producto">
+        <span class="material-icons">restaurant</span>
+        Comidas
+    </ion-tab-button>
+    <ion-button color="primary" shape="round" routerLink="welcome">
+        <span class="material-icons">home</span>
+    </ion-button>
+    <ion-tab-button>
+        <span class="material-icons"  >person_add</span>
+        Usuarios
+    </ion-tab-button>
+    <ion-tab-button>
+        <span class="material-icons">menu</span>
+        Más
+    </ion-tab-button>
+</ion-tab-bar>

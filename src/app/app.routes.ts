@@ -24,11 +24,21 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    loadComponent: () => import('./Pages/Layouts/home/home.page').then( m => m.HomePage)
-  },
-  {
-    path: 'alta-producto',
-    loadComponent: () => import('./Pages/Products/alta-producto/alta-producto.page').then( m => m.AltaProductoPage)
+    loadComponent: () => import('./Pages/Layouts/home/home.page').then( m => m.HomePage),
+        children:[
+            {
+              path: 'welcome',
+              loadComponent: () => import('./components/welcome/welcome.component').then( m => m.WelcomeComponent)
+            },
+            {
+              path: 'alta-producto',
+              loadComponent: () => import('./Pages/Products/alta-producto/alta-producto.page').then( m => m.AltaProductoPage)
+            },
+            
+            
+
+
+        ]
   },
   
   {
