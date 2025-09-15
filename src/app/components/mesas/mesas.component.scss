@@ -1,0 +1,18 @@
+ion-content{
+    height: 100%;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+}
+
+h1{
+    font-weight: 700;
+}
+
+.contenido-principal, .alta-mesa-container{
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        background-position: center; // centra la imagen
+    
+}
