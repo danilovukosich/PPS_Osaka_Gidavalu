@@ -77,3 +77,20 @@ ion-card{
 .boton-agregar{
     margin-top: 20px;
 }
+
+.camera{
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.image-preview img {
+    width: 150px;
+    height: 100px;
+    border-radius: 10%;
+    border: 3px solid var(--ion-color-primary);
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}

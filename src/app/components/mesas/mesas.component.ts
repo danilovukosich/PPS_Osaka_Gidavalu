@@ -1,5 +1,7 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import {
   IonContent,
   IonFab,
@@ -24,6 +26,7 @@ import {
   IonSelectOption,
   IonCardContent, IonToggle } from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
+import { PhotoService } from 'src/app/services/photo-service';
 
 @Component({
   selector: 'app-mesas',
@@ -52,15 +55,18 @@ import { NgToastComponent, NgToastService } from 'ng-angular-popup';
     ReactiveFormsModule,
     NgToastComponent,
     IonFabList,
-    IonIcon
+    IonIcon,
+    CommonModule
   ],
 })
 export class MesasComponent implements OnInit {
   @ViewChild(IonModal) modal!: IonModal;
 
   mesaform: FormGroup;
+    protected imageSelected?: Blob;
+    protected imagePreviewUrl: string | null = null;
 
-  constructor(private fb: FormBuilder, private toast:NgToastService) 
+  constructor(private fb: FormBuilder, private toast:NgToastService, private photo:PhotoService) 
   {
     this.mesaform = this.fb.group({
     nroMesa: ['', [Validators.required]],
@@ -99,5 +105,21 @@ export class MesasComponent implements OnInit {
 
         this.mesaform.markAsPristine();
         this.mesaform.markAsUntouched();
+    }
+
+    protected async takePicture(): Promise<void> {
+
+        const image = await this.photo.takePhoto();
+
+        if (image.webPath) 
+        {
+            this.imagePreviewUrl = image.webPath;
+            const response = await fetch(image.webPath!);
+            const blob = await response.blob();
+            // IMAGE SELECTED ES LA IMAGEN QUE SUBO A FIRESTORE PERO LA GUARDO ACA PARA SUBIRLA SOLO CUANDO LE DE A SUBMIT.
+            this.imageSelected = blob;
+            // ACÁ LO PONGO PARA QUE NO DE ERROR QUE NO SUBIÓ FOTO
+            this.mesaform.get('fotoMesa')?.setValue(image.webPath);
+        }
     }
 }

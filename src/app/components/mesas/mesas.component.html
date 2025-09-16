@@ -131,11 +131,25 @@
                                 <div class="text-danger">Tipo de mesa inválido</div>
                             }
                            
-                            <div class="custom-item-photo ">
-                                <ion-fab-button>
+                            
+
+                            <div class="camera">
+                                <ion-fab-button (click)="takePicture()">
                                     <span class="material-icons">photo_camera</span>
                                 </ion-fab-button>
-                                <div >Subir foto</div>
+                                <div class="image-preview">
+                                    <img [ngClass]="{'not-blank': imagePreviewUrl}" [src]="imagePreviewUrl ? imagePreviewUrl : 'assets/images/blank-profile.png'" alt="" width="120" height="80" >
+                                </div>
+                                <div class="custom-item-photo ">
+                                
+                            </div>
+                            <div class="validators">
+                                @if(mesaform.get('tipoMesa')?.invalid && mesaform.get('tipoMesa')?.touched)
+                                {
+                                    <ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
+                                }
+                            </div>
+                               
                             </div>
                             <ion-button type="submit" color="primary" expand="block" class="boton-agregar">
                                 <span class="material-icons">add</span>
