@@ -57,6 +57,18 @@ export class SupabaseService {
 		return data?.fullPath!;
 	}
 
+    async guardarImagenSinIdentificador(archivo: File): Promise<string> {
+        let nombreImagen = `${archivo.name}`;
+        const { data, error } = await this.supabase.storage
+            .from("imagenes")
+            .upload(nombreImagen, archivo, {
+                cacheControl: "3600",
+                upsert: false,
+            });
+        if (error) throw new Error(`Error al cargar imagen: ${error.message}`);
+        return `https://xtmhojeaavxqiggzpuvb.supabase.co/storage/v1/object/public/${data?.fullPath!}`;
+    }
+
 	async insertar(objeto: any, tabla: string) {
 		let { data, error } = await this.supabase
 			.from(tabla)
@@ -76,7 +88,42 @@ export class SupabaseService {
 		}
 	}
 
-	obtenerUsuarioLogueado() {
+	obtenerUsuarioLogueado()
+    {
 		return this.supabase.auth.getUser();
 	}
+
+    async obtenerTodos(tabla: string, query: string): Promise<any[]> {
+        const { data, error } = await this.supabase.from(tabla)
+            .select(query);
+        if (error) {
+            console.log(error);
+            throw new Error(`Se produjo un error al obtener todos los objetos: ${error.message}`)
+        }
+        return data;
+    }
+
+    // Ejemplo de uso de order: .order('created_at', {ascending: false})
+    // Ejemplo de llamada para traer info ordenada: 
+    // supabaseService.obtenerTodosConOrden('a', '*', 'created_at', {ascending: false}) (o {ascending: true} :D)
+
+    async obtenerTodosConOrden(tabla: string, query: string, ordenKey: string, ordenObject: any): Promise<any[]> {
+        const { data, error } = await this.supabase.from(tabla)
+            .select(query).order(ordenKey, ordenObject);
+        if (error) {
+            console.log(error);
+            throw new Error(`Se produjo un error al obtener todos los objetos ordenados: ${error.message}`)
+        }
+        return data;
+    }
+
+    async obtenerConFiltro(tabla: string, query: string, filtroKey: string, filtroValue: any): Promise<any[]> {
+        const { data, error } = await this.supabase.from(tabla)
+            .select(query).eq(filtroKey, filtroValue);
+        if (error) {
+            console.log(error);
+            throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`)
+        }
+        return data;
+    }
 }
