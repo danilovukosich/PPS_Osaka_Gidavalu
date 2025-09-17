@@ -78,24 +78,43 @@
 
                 <ion-item class="custom-item">
                     <ion-select formControlName="tipoProducto" label="Tipo de producto" label-placement="floating" placeholder="Ingrese tipo de producto">
-                        <ion-select-option value="1">Plato</ion-select-option>
-                        <ion-select-option value="2">Postre</ion-select-option>
+                        <ion-select-option [value]="ETipoProducto.Plato">Plato</ion-select-option>
+                        <ion-select-option [value]="ETipoProducto.Postre">Postre</ion-select-option>
                     </ion-select>
                 </ion-item>
-                @if(productoForm.get('tipoMesa')?.invalid && productoForm.get('tipoMesa')?.touched) 
+                @if(productoForm.get('tipoProducto')?.invalid && productoForm.get('tipoProducto')?.touched) 
                 {
-                    <div class="text-danger">Tipo de mesa inválido</div>
+                    <div class="text-danger">Tipo de producto inválido</div>
                 }
+
+                    <div class="camera">
+                        <ion-fab-button (click)="takePicture()">
+                            <span class="material-icons">photo_camera</span>
+                        </ion-fab-button>
+                        <div class="image-preview">
+                            <img [ngClass]="{'not-blank': imagePreviewUrl}" [src]="imagePreviewUrl ? imagePreviewUrl : 'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'" alt="" width="120" height="80" >
+                        </div>
+                    <div class="custom-item-photo ">
+                        
+                    </div>
+                    <div class="validators">
+                        @if(productoForm.get('imagenes')?.invalid && productoForm.get('imagenes')?.touched)
+                        {
+                            <ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
+                        }
+                    </div>
+                        
+                    </div>                
                 <ion-button
                     expand="block"
                     type="submit"
-                    [disabled]="productoForm.invalid"
                 >
                     Guardar Producto
                 </ion-button>
             </form>
         </ion-card>
-            
+            <ng-toast class="toast"/>
+            <app-spinner></app-spinner>
         </ion-content>
         </ng-template>
     </ion-modal>

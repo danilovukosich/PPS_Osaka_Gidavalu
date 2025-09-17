@@ -50,7 +50,7 @@ export class AltaProductoPage {
 			descripcion: [""],
 			precio: [null, [Validators.required, Validators.min(0)]],
 			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
-			imagenes: [null],
+			// imagenes: [null],
 		});
 	}
 

@@ -1,19 +1,22 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonContent, IonFab, IonFabList, IonFabButton, IonIcon, IonInput, IonItem, IonModal, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonAvatar, IonLabel, IonList, IonNote, IonCard, IonCardHeader, IonSelect, IonSelectOption, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol, IonTextarea } from "@ionic/angular/standalone";
-import { NgToastService } from 'ng-angular-popup';
+import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
 import { Producto } from 'src/app/models/Producto';
 import { ProductosService } from 'src/app/services/productos-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-productos',
   templateUrl: './productos.component.html',
   styleUrls: ['./productos.component.scss'],
-  imports: [IonTextarea, IonCol, IonRow, IonGrid, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonTitle, IonButton, IonButtons, IonToolbar, IonHeader, IonItem, IonInput, IonFabButton, IonFab, IonContent, IonModal, IonLabel, IonSelectOption, ReactiveFormsModule]
+  imports: [IonTextarea, IonCol, IonRow, IonGrid, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonTitle, IonButton, IonButtons, IonToolbar, IonHeader, IonItem, IonInput, IonFabButton, IonFab, IonContent, IonModal, IonLabel, IonSelectOption, ReactiveFormsModule, SpinnerComponent, NgToastComponent, CommonModule]
 })
 export class ProductosComponent  implements OnInit {
+
   protected productos: Producto[] = [
   {
     id: '1',
@@ -60,21 +63,22 @@ export class ProductosComponent  implements OnInit {
 ];
   @ViewChild(IonModal) modal!: IonModal;
   productoForm: FormGroup;
-
+  protected imagePreviewUrl: string | null = null;
+  ETipoProducto = ETipoProducto;
   constructor(private fb: FormBuilder, private toast: NgToastService, private spinner: SpinnerService, private productosService: ProductosService) {
     this.productoForm = this.fb.group({
 			nombre: ["", Validators.required],
 			descripcion: [""],
 			precio: [null, [Validators.required, Validators.min(0)]],
 			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
-			imagenes: this.fb.array([
-        [null, Validators.required],
-        [null, Validators.required],
-        [null, Validators.required]
-      ]),
-      tipoProducto: [null, [Validators.required, Validators.min(0)]],
+			// imagenes: this.fb.array([
+      //   [null, Validators.required],
+      //   [null, Validators.required],
+      //   [null, Validators.required]
+      // ]),
+      tipoProducto: [0, Validators.required],
 		});
-   }
+  }
 
   ngOnInit() {}
 
@@ -83,7 +87,6 @@ export class ProductosComponent  implements OnInit {
     this.modal.dismiss(null, 'cancel');
   }
 
-  
   get imagenes(): FormArray {
     return this.productoForm.get('imagenes') as FormArray;
   }
@@ -103,15 +106,19 @@ export class ProductosComponent  implements OnInit {
 
   async guardarProducto() {
     if (this.productoForm.invalid){
+      
+      console.log(this.productoForm.value);
       this.productoForm.markAllAsTouched();
       this.toast.danger("Por favor, revisá todos los campos");
       return;
     }
     try {
       this.spinner.show();
-      let formData = this.productoForm.value;
-      let producto: Producto = this.mapProductoFromForm(formData);
-      producto = await this.productosService.crearProducto(producto, this.imagenes);
+      const {nombre, descripcion, precio ,tiempoElaboracion, tipoProducto} = this.productoForm.value;
+      console.log(this.productoForm.value);
+      
+      let producto: Producto = this.mapProductoFromDatos(nombre, descripcion, precio ,tiempoElaboracion, tipoProducto);
+      producto = await this.productosService.crearProducto(producto, this.imagenes ?? []);
       this.productos.push(producto);
       this.toast.success("Producto creado!");
       this.modal.dismiss(null, 'success');
@@ -119,6 +126,8 @@ export class ProductosComponent  implements OnInit {
     catch (err: any)
     {
       this.toast.danger(err.message);
+      console.log(err);
+      
     }
     finally {
       this.spinner.hide();
@@ -137,4 +146,21 @@ export class ProductosComponent  implements OnInit {
         tipoProducto: form.get('tipoProducto')!.value
       };
     }
+
+  mapProductoFromDatos(nombre: any,descripcion: any,precio: any,tiempoElaboracion: any, tipoProducto: any): Producto {
+    return {
+        nombre: nombre,
+        descripcion: descripcion,
+        precio: precio,
+        tiempoElaboracion: tiempoElaboracion,
+        id: undefined,
+        created_at: undefined,
+        imagenes: [],
+        tipoProducto: tipoProducto
+      };
+    }
+
+  takePicture() {
+    throw new Error('Method not implemented.');
+  }
 }
