@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NgToastService } from "ng-angular-popup";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
+import { CLAVE_CREATED_AT, OBJECT_ORDEN } from "../constantes";
 
 @Injectable({
 	providedIn: "root",
@@ -81,11 +82,12 @@ export class SupabaseService {
 	}
 
 	async insertarMultiples(objetos: any[], tabla: string) {
-		const { error } = await this.supabase.from(tabla).insert(objetos);
+		const { data, error } = await this.supabase.from(tabla).insert(objetos).select();
 		if (error) {
 			console.error(error);
 			throw new Error(error.message);
 		}
+		return data;
 	}
 
 	obtenerUsuarioLogueado()
@@ -107,7 +109,7 @@ export class SupabaseService {
     // Ejemplo de llamada para traer info ordenada: 
     // supabaseService.obtenerTodosConOrden('a', '*', 'created_at', {ascending: false}) (o {ascending: true} :D)
 
-    async obtenerTodosConOrden(tabla: string, query: string, ordenKey: string, ordenObject: any): Promise<any[]> {
+    async obtenerTodosConOrden(tabla: string, query: string, ordenKey: string = CLAVE_CREATED_AT, ordenObject: any = OBJECT_ORDEN): Promise<any[]> {
         const { data, error } = await this.supabase.from(tabla)
             .select(query).order(ordenKey, ordenObject);
         if (error) {

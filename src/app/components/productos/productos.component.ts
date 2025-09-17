@@ -8,6 +8,7 @@ import { ProductosService } from 'src/app/services/productos-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
+import { PhotoService } from 'src/app/services/photo-service';
 
 @Component({
   selector: 'app-productos',
@@ -17,70 +18,41 @@ import { CommonModule } from '@angular/common';
 })
 export class ProductosComponent  implements OnInit {
 
-  protected productos: Producto[] = [
-  {
-    id: '1',
-    created_at: new Date(),
-    nombre: 'Pizza Napolitana',
-    descripcion: 'Pizza con salsa de tomate, mozzarella fresca y hojas de albahaca.',
-    precio: 3500,
-    tiempoElaboracion: 20,
-    tipoProducto: ETipoProducto.Plato,
-    imagenes: [
-      'https://www.laespanolaaceites.com/wp-content/uploads/2019/06/pizza-con-chorizo-jamon-y-queso-1080x671.jpg',
-      'https://www.laespanolaaceites.com/wp-content/uploads/2019/06/pizza-con-chorizo-jamon-y-queso-1080x671.jpg',
-      'https://www.laespanolaaceites.com/wp-content/uploads/2019/06/pizza-con-chorizo-jamon-y-queso-1080x671.jpg'
-    ]
-  },
-  {
-    id: '2',
-    created_at: new Date(),
-    nombre: 'Hamburguesa Clásica',
-    descripcion: 'Hamburguesa con carne 200g, cheddar, tomate y lechuga.',
-    precio: 2800,
-    tiempoElaboracion: 15,
-    tipoProducto: ETipoProducto.Plato,
-    imagenes: [
-      'https://cdn.pixabay.com/photo/2024/03/01/11/08/ai-generated-8606255_1280.jpg',
-      'https://cdn.pixabay.com/photo/2024/03/01/11/08/ai-generated-8606255_1280.jpg',
-      'https://cdn.pixabay.com/photo/2024/03/01/11/08/ai-generated-8606255_1280.jpg'
-    ]
-  },
-  {
-    id: '4',
-    created_at: new Date(),
-    nombre: 'Sushi Variado',
-    descripcion: 'Combinado de 12 piezas: nigiris, rolls y sashimi fresco.',
-    precio: 5200,
-    tiempoElaboracion: 25,
-    tipoProducto: ETipoProducto.Plato,
-    imagenes: [
-      'https://tildaricelive.s3.eu-central-1.amazonaws.com/wp-content/uploads/sites/29/2023/05/09144414/Maki-roll-invertido-relleno-de-aguacate-langostino-en-tempura-y-pepino_K2F6221.jpg',
-      'https://tildaricelive.s3.eu-central-1.amazonaws.com/wp-content/uploads/sites/29/2023/05/09144414/Maki-roll-invertido-relleno-de-aguacate-langostino-en-tempura-y-pepino_K2F6221.jpg',
-      'https://tildaricelive.s3.eu-central-1.amazonaws.com/wp-content/uploads/sites/29/2023/05/09144414/Maki-roll-invertido-relleno-de-aguacate-langostino-en-tempura-y-pepino_K2F6221.jpg'
-    ]
-  }
-];
+  protected imagenesPreview: string[] = [];
+  protected productos: Producto[] = [];
   @ViewChild(IonModal) modal!: IonModal;
   productoForm: FormGroup;
   protected imagePreviewUrl: string | null = null;
   ETipoProducto = ETipoProducto;
-  constructor(private fb: FormBuilder, private toast: NgToastService, private spinner: SpinnerService, private productosService: ProductosService) {
+
+  constructor(private fb: FormBuilder, private toast: NgToastService, private spinner: SpinnerService, private productosService: ProductosService, private photo: PhotoService) {
     this.productoForm = this.fb.group({
 			nombre: ["", Validators.required],
 			descripcion: [""],
 			precio: [null, [Validators.required, Validators.min(0)]],
 			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
-			// imagenes: this.fb.array([
-      //   [null, Validators.required],
-      //   [null, Validators.required],
-      //   [null, Validators.required]
-      // ]),
+		  imagenes: this.fb.array([
+        this.fb.control(null, Validators.required),
+        this.fb.control(null, Validators.required),
+        this.fb.control(null, Validators.required)
+      ]),
       tipoProducto: [0, Validators.required],
 		});
   }
 
-  ngOnInit() {}
+  async ngOnInit() {
+    try {
+      this.spinner.show();
+      this.productos = await this.productosService.obtenerTodosProductos();
+    }
+    catch (err: any) {
+      this.toast.danger("No se pudieron obtener los productos: " + err.message);
+      console.log(err);
+    }
+    finally {
+      this.spinner.hide();
+    }
+  }
 
   cancel() {
     this.resetForm();
@@ -97,11 +69,18 @@ export class ProductosComponent  implements OnInit {
       descripcion: "",
       precio: "",
       tiempoElaboracion: "",
-      imagenes: null,
     });
+    this.limpiarImagenes();
 
     this.productoForm.markAsPristine();
     this.productoForm.markAsUntouched();
+  }
+  limpiarImagenes() {
+    let i = 0;
+    while (i < this.imagenes.length) {
+      this.imagenes.at(i).setValue(null);
+      i++;
+    }
   }
 
   async guardarProducto() {
@@ -118,8 +97,8 @@ export class ProductosComponent  implements OnInit {
       console.log(this.productoForm.value);
       
       let producto: Producto = this.mapProductoFromDatos(nombre, descripcion, precio ,tiempoElaboracion, tipoProducto);
-      producto = await this.productosService.crearProducto(producto, this.imagenes ?? []);
-      this.productos.push(producto);
+      producto = await this.productosService.crearProducto(producto, this.imagenes);
+      this.productos.unshift(producto);
       this.toast.success("Producto creado!");
       this.modal.dismiss(null, 'success');
     }
@@ -160,7 +139,23 @@ export class ProductosComponent  implements OnInit {
       };
     }
 
-  takePicture() {
-    throw new Error('Method not implemented.');
+  async takePicture() {
+    const image = await this.photo.takePhoto();
+
+    if (!image) return;
+
+    
+    const emptyIndex = this.imagenes.controls.findIndex(ctrl => !ctrl.value);
+
+    if (emptyIndex !== -1) {
+      
+      this.imagenes.at(emptyIndex).setValue(image);
+      this.imagenesPreview[emptyIndex] = image.webPath!;
+    } else {
+      // Ya hay 3 imágenes asignadas
+      // TODO: manejar el caso cuando ya hay 3 imágenes cargadas
+      // Ejemplo: this.toast.danger("Máximo 3 imágenes por producto");
+    }
   }
 }
+

@@ -1,4 +1,5 @@
 import { ETipoProducto } from "../enums/ETipoProducto";
+import { ImagenProducto } from "./ImagenProducto";
 
 export interface Producto {
     id: string | undefined;
@@ -8,5 +9,5 @@ export interface Producto {
     precio: number;
     tiempoElaboracion: number;
     tipoProducto: ETipoProducto;
-    imagenes: string[];    
+    imagenes: ImagenProducto[];    
 }
