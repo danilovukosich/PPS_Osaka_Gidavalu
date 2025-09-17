@@ -145,10 +145,19 @@ export class MesasComponent implements OnInit {
 
         
         } 
-        catch (error) 
+        catch (error : any) 
         {
-            this.toast.danger("Error al crear!")
-            console.log("ERROR AL CREAR", error);
+            
+            console.log("ERROR AL CREAR", error.message);
+
+            if (error.message.includes('duplicate key value')) 
+            {
+                this.toast.danger("Ya existe una mesa con ese número!");
+            }
+            else
+            {
+                this.toast.danger("Error al crear la mesa!");
+            }
         }
         finally
         {
