@@ -79,4 +79,37 @@ export class SupabaseService {
 	obtenerUsuarioLogueado() {
 		return this.supabase.auth.getUser();
 	}
+
+	async obtenerTodos(tabla: string, query: string): Promise<any[]> {
+		const {data, error} = await this.supabase.from(tabla)
+							.select(query);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener todos los objetos: ${error.message}`)                        
+		}
+		return data;
+  	}
+
+	// Ejemplo de uso de order: .order('created_at', {ascending: false})
+	// Ejemplo de llamada para traer info ordenada: 
+	// supabaseService.obtenerTodosConOrden('a', '*', 'created_at', {ascending: false}) (o {ascending: true} :D)
+	async obtenerTodosConOrden(tabla: string, query: string, ordenKey: string, ordenObject: any): Promise<any[]> {
+		const {data, error} = await this.supabase.from(tabla)
+							.select(query).order(ordenKey, ordenObject);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener todos los objetos ordenados: ${error.message}`)                        
+		}
+		return data;
+  	}
+
+	async obtenerConFiltro(tabla: string, query: string, filtroKey: string, filtroValue: any): Promise<any[]> {
+		const {data, error} = await this.supabase.from(tabla)
+							.select(query).eq(filtroKey, filtroValue);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`)                        
+		}
+		return data;
+  	}
 }

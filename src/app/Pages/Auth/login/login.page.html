@@ -59,7 +59,7 @@
 
 				<!-- imagen de perfil autocomplete -->
 				<div class="social-buttons ion-padding ion-text-center">
-					@for (user of users; track user.email) {
+					@for (user of users; track $index) {
 					<ion-button fill="clear" (click)="autocomplete(user)">
 						<span class="material-icons">account_circle</span>
 						<!-- <img [src]="user.src" alt="Foto perfil" /> -->

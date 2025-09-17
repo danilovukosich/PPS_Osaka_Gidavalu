@@ -43,11 +43,11 @@ export const routes: Routes = [
 					),
 			},
 			{
-				path: "alta-producto",
+				path: "productos",
 				loadComponent: () =>
 					import(
-						"./Pages/Products/alta-producto/alta-producto.page"
-					).then((m) => m.AltaProductoPage),
+						"./components/productos/productos.component"
+					).then((m) => m.ProductosComponent),
 			},
 		],
 	},
