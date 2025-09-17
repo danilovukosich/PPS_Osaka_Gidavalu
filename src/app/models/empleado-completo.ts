@@ -2,11 +2,11 @@ import { ERolUsuario } from "../enums/ERolUsuario";
 import { EPerfilEmpleado } from "../enums/EPerfilEmpleado";
 
 export interface EmpleadoCompleto {
-	id: number;
+	id: string;
 	apellidos: string;
 	nombres: string;
 	rol: ERolUsuario;
-	foto: string;
+	// foto: string;
 	perfilEmpleado: EPerfilEmpleado;
 	numeroDocumento: string;
 	email: string;

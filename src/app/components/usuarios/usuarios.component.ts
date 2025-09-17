@@ -89,8 +89,8 @@ export class UsuariosComponent implements OnInit {
 	empleadoForm: FormGroup;
 	empleados: any[] = [];
 
-	protected imageSelected?: Photo;
-	protected imagePreviewUrl: string | null = null;
+	// protected imageSelected?: Photo;
+	// protected imagePreviewUrl: string | null = null;
 
 	EPerfilEmpleado = EPerfilEmpleado;
 
@@ -107,10 +107,10 @@ export class UsuariosComponent implements OnInit {
 			apellidos: ["", [Validators.required]],
 			nombres: ["", Validators.required],
 			perfilEmpleado: ["", Validators.required],
-			numeroDocuento: ["", Validators.required],
+			numeroDocumento: ["", Validators.required],
 			email: ["", [Validators.required, Validators.email]],
 			cuil: ["", Validators.required],
-			foto: ["", Validators.required],
+			// foto: ["", Validators.required],
 		});
 	}
 
@@ -141,29 +141,29 @@ export class UsuariosComponent implements OnInit {
 				apellidos,
 				nombres,
 				perfilEmpleado,
-				numeroDocuento,
+				numeroDocumento,
 				email,
 				cuil,
 			} = this.empleadoForm.value;
-			const date = new Date();
+			// const date = new Date();
 
-			const fotoFile = await this.photoService.photoToFile(
-				this.imageSelected!,
-				`empleado_${apellidos}_${date.getTime()}`
-			);
-			const foto =
-				await this.supabaseService.guardarImagenSinIdentificador(
-					fotoFile
-				);
+			// const fotoFile = await this.photoService.photoToFile(
+			// 	this.imageSelected!,
+			// 	`empleado_${apellidos}_${date.getTime()}`
+			// );
+			// const foto =
+			// 	await this.supabaseService.guardarImagenSinIdentificador(
+			// 		fotoFile
+			// 	);
 
 			const empleado: EmpleadoCompleto = {
-				id: 0,
+				id: "",
 				apellidos: apellidos,
 				nombres: nombres,
 				rol: ERolUsuario.Empleado,
-				foto: foto,
+				// foto: foto,
 				perfilEmpleado: perfilEmpleado,
-				numeroDocumento: numeroDocuento,
+				numeroDocumento: numeroDocumento,
 				email: email,
 				cuil: cuil,
 			};
@@ -189,20 +189,20 @@ export class UsuariosComponent implements OnInit {
 			numeroDocumento: "",
 			email: "",
 			cuil: "",
-			foto: "",
+			// foto: "",
 		});
 
 		this.empleadoForm.markAsPristine();
 		this.empleadoForm.markAsUntouched();
 	}
 
-	protected async takePicture(): Promise<void> {
-		const image = await this.photo.takePhoto();
+	// protected async takePicture(): Promise<void> {
+	// 	const image = await this.photo.takePhoto();
 
-		if (image.webPath) {
-			this.imagePreviewUrl = image.webPath;
-			this.empleadoForm.get("foto")?.setValue(image.webPath);
-			this.imageSelected = image;
-		}
-	}
+	// 	if (image.webPath) {
+	// 		this.imagePreviewUrl = image.webPath;
+	// 		this.empleadoForm.get("foto")?.setValue(image.webPath);
+	// 		this.imageSelected = image;
+	// 	}
+	// }
 }

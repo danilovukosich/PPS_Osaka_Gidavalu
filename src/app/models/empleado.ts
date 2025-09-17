@@ -1,7 +1,7 @@
 import { EPerfilEmpleado } from "../enums/EPerfilEmpleado";
 
 export interface Empleado {
-	id: number;
+	id: string;
 	perfilEmpleado: EPerfilEmpleado;
 	numeroDocumento: string;
 	email: string;

@@ -65,62 +65,107 @@
 								</div>
 								<ion-item class="custom-item">
 									<ion-input
-										formControlName="nroMesa"
-										label="Nro. de empleado"
+										formControlName="apellidos"
+										label="Apellidos"
 										labelPlacement="floating"
-										placeholder="Ingrese número de empleado"
-										type="number"
+										placeholder="Ingrese apellidos"
+										type="string"
 									></ion-input>
 								</ion-item>
-								@if(mesaform.get('nroMesa')?.invalid &&
-								mesaform.get('nroMesa')?.touched) {
+								@if(empleadoForm.get('apellidos')?.invalid &&
+								empleadoForm.get('apellidos')?.touched) {
 								<div class="text-danger">
-									Nro. de empleado inválido
+									apellidos inválido
 								</div>
 								}
 
 								<ion-item class="custom-item">
 									<ion-input
-										formControlName="cantComensales"
-										label="Cant. de comensales"
+										formControlName="nombres"
+										label="Nombres"
 										labelPlacement="floating"
-										placeholder="Ingrese cantidad de comensales"
-										type="number"
+										placeholder="Ingrese nombres"
+										type="string"
 									></ion-input>
 								</ion-item>
-								@if(mesaform.get('cantComensales')?.invalid &&
-								mesaform.get('cantComensales')?.touched) {
-								<div class="text-danger">
-									Cantidad de comensales inválido
-								</div>
+								@if(empleadoForm.get('nombres')?.invalid &&
+								empleadoForm.get('nombres')?.touched) {
+								<div class="text-danger">nombres inválido</div>
 								}
+
 								<ion-item class="custom-item">
 									<ion-select
-										formControlName="tipoMesa"
-										label="Tipo de empleado"
+										formControlName="perfilEmpleado"
+										label="Perfil de empleado"
 										label-placement="floating"
-										placeholder="Ingrese tipo de empleado"
+										placeholder="Ingrese perfil de empleado"
 									>
 										<ion-select-option value="1"
-											>V.I.P</ion-select-option
+											>Maitre</ion-select-option
 										>
 										<ion-select-option value="2"
-											>Estadar</ion-select-option
+											>Mozo</ion-select-option
 										>
 										<ion-select-option value="3"
-											>Movilidad
-											reducida</ion-select-option
+											>Cocinero</ion-select-option
+										>
+										<ion-select-option value="4"
+											>Bartender</ion-select-option
 										>
 									</ion-select>
 								</ion-item>
-								@if(mesaform.get('tipoMesa')?.invalid &&
-								mesaform.get('tipoMesa')?.touched) {
+								@if(empleadoForm.get('perfilEmpleado')?.invalid
+								&& empleadoForm.get('perfilEmpleado')?.touched)
+								{
 								<div class="text-danger">
-									Tipo de empleado inválido
+									Perfil de empleado inválido
 								</div>
 								}
 
-								<div class="camera">
+								<ion-item class="custom-item">
+									<ion-input
+										formControlName="numeroDocumento"
+										label="Numero de documento"
+										labelPlacement="floating"
+										placeholder="Ingrese DNI"
+										type="number"
+									></ion-input>
+								</ion-item>
+								@if(empleadoForm.get('numeroDocumento')?.invalid
+								&& empleadoForm.get('numeroDocumento')?.touched)
+								{
+								<div class="text-danger">DNI inválido</div>
+								}
+
+								<ion-item class="custom-item">
+									<ion-input
+										formControlName="email"
+										label="Email"
+										labelPlacement="floating"
+										placeholder="Ingrese email"
+										type="string"
+									></ion-input>
+								</ion-item>
+								@if(empleadoForm.get('email')?.invalid &&
+								empleadoForm.get('email')?.touched) {
+								<div class="text-danger">Email inválido</div>
+								}
+
+								<ion-item class="custom-item">
+									<ion-input
+										formControlName="cuil"
+										label="Cuil"
+										labelPlacement="floating"
+										placeholder="Ingrese cuil"
+										type="string"
+									></ion-input>
+								</ion-item>
+								@if(empleadoForm.get('cuil')?.invalid &&
+								empleadoForm.get('cuil')?.touched) {
+								<div class="text-danger">Cuil inválido</div>
+								}
+
+								<!-- <div class="camera">
 									<ion-fab-button (click)="takePicture()">
 										<span class="material-icons"
 											>photo_camera</span
@@ -143,8 +188,10 @@
 									</div>
 									<div class="custom-item-photo"></div>
 									<div class="validators">
-										@if(mesaform.get('tipoMesa')?.invalid &&
-										mesaform.get('tipoMesa')?.touched) {
+										@if(empleadoForm.get('perfilEmpleado')?.invalid
+										&&
+										empleadoForm.get('perfilEmpleado')?.touched)
+										{
 										<ion-label color="danger"
 											>La imagen es
 											<strong
@@ -153,7 +200,7 @@
 										>
 										}
 									</div>
-								</div>
+								</div> -->
 								<ion-button
 									type="submit"
 									color="primary"

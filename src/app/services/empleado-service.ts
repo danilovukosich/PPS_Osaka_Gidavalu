@@ -32,12 +32,27 @@ export class EmpleadoService {
 	// toma por parametro un objeto empleado completo lo descompone en empleado y usuario
 	// y los inserta en sus respectivas tablas
 	async altaEmpleado(empleadoCompleto: EmpleadoCompleto) {
+		const registro = await this.supabaseService.registrarse(
+			empleadoCompleto.email,
+			"123456",
+			"empleado"
+		);
+		if (
+			!registro ||
+			!registro.data ||
+			!registro.data.user ||
+			!registro.data.user.id
+		) {
+			throw new Error("Error al registrar usuario en Auth");
+		}
+		const userId = registro.data.user.id;
+
 		const usuario: Usuario = {
-			id: 0,
+			id: userId,
 			apellidos: empleadoCompleto.apellidos,
 			nombres: empleadoCompleto.nombres,
 			rol: empleadoCompleto.rol,
-			foto: empleadoCompleto.foto,
+			// foto: empleadoCompleto.foto,
 		};
 
 		const usuarioResult = await this.supabaseService.insertar(
@@ -49,7 +64,7 @@ export class EmpleadoService {
 		}
 
 		const empleado: Empleado = {
-			id: usuarioResult.id, // Relacionar por el id generado
+			id: userId,
 			perfilEmpleado: empleadoCompleto.perfilEmpleado,
 			numeroDocumento: empleadoCompleto.numeroDocumento,
 			email: empleadoCompleto.email,

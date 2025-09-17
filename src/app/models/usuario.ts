@@ -1,9 +1,9 @@
 import { ERolUsuario } from "../enums/ERolUsuario";
 
 export interface Usuario {
-	id: number;
+	id: string;
 	apellidos: string;
 	nombres: string;
 	rol: ERolUsuario;
-	foto: string;
+	// foto: string;
 }
