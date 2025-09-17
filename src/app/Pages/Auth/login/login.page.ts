@@ -37,7 +37,6 @@ import { SpinnerService } from "src/app/services/spinner-service";
 		IonCardHeader,
 		IonContent,
 		IonItem,
-		IonLabel,
 		IonInput,
 		IonButton,
 		CommonModule,

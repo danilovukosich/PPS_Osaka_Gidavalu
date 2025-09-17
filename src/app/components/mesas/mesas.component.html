@@ -1,0 +1,128 @@
+<ion-content >
+
+    <section class="contenido-principal ion-padding">
+        <h1>Mis mesas</h1>
+        <div>
+            <ion-list>
+                @for (mesa of mesas; track $index) 
+                {
+
+                    <ion-item>
+                        <ion-avatar aria-hidden="true" slot="start">
+                        <img alt="" [src]="mesa.foto ?? 'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'" />
+                        </ion-avatar>
+                        <ion-label>
+                            <h2>Nro. {{mesa.numeroMesa ?? "---"}}</h2>
+                            <p>
+                                <strong>Cant. de comensales: </strong> {{mesa.cantidadComensales ?? "---"}}
+                            </p>
+                            <p>
+                                <strong>Tipo: </strong> {{ETipoMesa[mesa.tipoMesa ?? "0"]}}
+                            </p>
+                        </ion-label>
+                        <div>
+                            <ion-toggle labelPlacement="stacked">
+                                Estado
+                            </ion-toggle>
+                        </div>
+                        
+                    </ion-item>
+                }
+                
+            </ion-list>
+        </div>
+    </section>
+
+
+    <ion-modal trigger="open-modal" >
+        <ng-template>
+            <ion-header>
+                <ion-toolbar>
+                <ion-buttons slot="start">
+                    <ion-button (click)="cancel()" color="secondary">
+                        <span class="material-icons">arrow_back</span>
+                    </ion-button>
+                    
+                </ion-buttons>
+                <ion-title >Agregar mesa</ion-title>
+                </ion-toolbar>
+            </ion-header>
+        <ion-content class="ion-padding">
+            <section class="modal-container">
+                <ion-card class="ion-padding custom-bg">
+                    <ion-card-content>
+                        <form [formGroup]="mesaform" (ngSubmit)="altaMesa()" class="ion-padding">
+
+                            <div class="titulo-modal ion-text-center">Alta mesa</div>
+                            <ion-item class="custom-item">
+                                <ion-input formControlName="nroMesa" label="Nro. de mesa" labelPlacement="floating" placeholder="Ingrese número de mesa" type="number"></ion-input>
+                            </ion-item>
+                            @if(mesaform.get('nroMesa')?.invalid && mesaform.get('nroMesa')?.touched) 
+                            {
+                                <div class="text-danger">Nro. de mesa inválido</div>
+                            }
+                            
+                            <ion-item class="custom-item">
+                                <ion-input formControlName="cantComensales" label="Cant. de comensales" labelPlacement="floating" placeholder="Ingrese cantidad de comensales" type="number"></ion-input>
+                            </ion-item>
+                            @if(mesaform.get('cantComensales')?.invalid && mesaform.get('cantComensales')?.touched) 
+                            {
+                                <div class="text-danger">Cantidad de comensales inválido</div>
+                            }
+                            <ion-item class="custom-item">
+                                <ion-select formControlName="tipoMesa" label="Tipo de mesa" label-placement="floating" placeholder="Ingrese tipo de mesa">
+                                    <ion-select-option value="1">V.I.P</ion-select-option>
+                                    <ion-select-option value="2">Estadar</ion-select-option>
+                                    <ion-select-option value="3">Movilidad reducida</ion-select-option>
+                                </ion-select>
+                            </ion-item>
+                            @if(mesaform.get('tipoMesa')?.invalid && mesaform.get('tipoMesa')?.touched) 
+                            {
+                                <div class="text-danger">Tipo de mesa inválido</div>
+                            }
+                           
+                            
+
+                            <div class="camera">
+                                <ion-fab-button (click)="takePicture()">
+                                    <span class="material-icons">photo_camera</span>
+                                </ion-fab-button>
+                                <div class="image-preview">
+                                    <img [ngClass]="{'not-blank': imagePreviewUrl}" [src]="imagePreviewUrl ? imagePreviewUrl : 'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'" alt="" width="120" height="80" >
+                                </div>
+                                <div class="custom-item-photo ">
+                                
+                            </div>
+                            <div class="validators">
+                                @if(mesaform.get('tipoMesa')?.invalid && mesaform.get('tipoMesa')?.touched)
+                                {
+                                    <ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
+                                }
+                            </div>
+                               
+                            </div>
+                            <ion-button type="submit" color="primary" expand="block" class="boton-agregar">
+                                <span class="material-icons">add</span>
+                                Agregar mesa
+                            </ion-button>
+                        </form>
+                            
+                        
+                    </ion-card-content>
+                </ion-card>
+                
+                <ng-toast class="toast"/>
+                <app-spinner></app-spinner>
+            </section>
+            
+        </ion-content>
+        </ng-template>
+    </ion-modal>
+
+
+	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+        <ion-fab-button id="open-modal">
+        <span class="material-icons">add</span>
+        </ion-fab-button>
+    </ion-fab>
+</ion-content>
