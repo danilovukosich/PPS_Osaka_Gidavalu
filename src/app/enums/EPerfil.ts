@@ -1,4 +1,4 @@
 export enum EPerfil {
 	Dueño = 0,
-	Sueprvisor = 1,
+	Supervisor = 1,
 }

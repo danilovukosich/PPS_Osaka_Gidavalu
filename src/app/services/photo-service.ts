@@ -12,7 +12,9 @@ import { Preferences } from "@capacitor/preferences";
 	providedIn: "root",
 })
 export class PhotoService {
-	public async takePhoto() {
+	
+    public async takePhoto() 
+    {
 		// Take a photo
 		const capturedPhoto = await Camera.getPhoto({
 			resultType: CameraResultType.Uri,
@@ -21,4 +23,11 @@ export class PhotoService {
 		});
 		return capturedPhoto;
 	}
+
+    public async photoToFile(photo: Photo, fileName: string): Promise<File> 
+    {
+        const response = await fetch(photo.webPath!);
+        const blob = await response.blob();
+        return new File([blob], fileName, { type: blob.type });
+    }
 }
