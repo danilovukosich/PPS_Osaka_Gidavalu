@@ -1,186 +1,187 @@
-import { ETipoMesa } from "./../../enums/ETipoMesa";
-import { Mesa } from "./../../Models/mesa";
-import { CommonModule } from "@angular/common";
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { ETipoMesa } from './../../enums/ETipoMesa';
+import { Mesa } from './../../models/mesa';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
 import {
-	FormBuilder,
-	FormGroup,
-	FormsModule,
-	ReactiveFormsModule,
-	Validators,
-} from "@angular/forms";
-import {
-	Camera,
-	CameraResultType,
-	CameraSource,
-	Photo,
-} from "@capacitor/camera";
-import {
-	IonContent,
-	IonFab,
-	IonFabList,
-	IonFabButton,
-	IonIcon,
-	IonInput,
-	IonItem,
-	IonModal,
-	IonHeader,
-	IonToolbar,
-	IonButtons,
-	IonButton,
-	IonTitle,
-	IonAvatar,
-	IonLabel,
-	IonList,
-	IonNote,
-	IonCard,
-	IonCardHeader,
-	IonSelect,
-	IonSelectOption,
-	IonCardContent,
-	IonToggle,
-} from "@ionic/angular/standalone";
-import { NgToastComponent, NgToastService } from "ng-angular-popup";
-import { TABLA_MESAS } from "src/app/constantes";
-import { PhotoService } from "src/app/services/photo-service";
-import { SpinnerService } from "src/app/services/spinner-service";
-import { SupabaseService } from "src/app/services/supabase-service";
-import { SpinnerComponent } from "../spinner/spinner.component";
-import { MesaService } from "src/app/services/mesa-service";
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonInput,
+  IonItem,
+  IonModal,
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonButton,
+  IonTitle,
+  IonAvatar,
+  IonLabel,
+  IonList,
+  IonCard,
+  IonSelect,
+  IonSelectOption,
+  IonCardContent, } from '@ionic/angular/standalone';
+import { NgToastComponent, NgToastService } from 'ng-angular-popup';
+import { PhotoService } from 'src/app/services/photo-service';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { SupabaseService } from 'src/app/services/supabase-service';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { MesaService } from 'src/app/services/mesa-service';
+import { QRCodeComponent } from 'angularx-qrcode';
 
 @Component({
-	selector: "app-mesas",
-	templateUrl: "./mesas.component.html",
-	styleUrls: ["./mesas.component.scss"],
-	imports: [
-		IonToggle,
-		IonCard,
-		IonLabel,
-		IonAvatar,
-		IonTitle,
-		IonButton,
-		IonButtons,
-		IonToolbar,
-		IonHeader,
-		IonItem,
-		IonInput,
-		IonFabButton,
-		IonFab,
-		IonContent,
-		IonModal,
-		IonList,
-		IonSelect,
-		IonSelectOption,
-		IonCardContent,
-		FormsModule,
-		ReactiveFormsModule,
-		NgToastComponent,
-		CommonModule,
-		SpinnerComponent,
-	],
+  selector: 'app-mesas',
+  templateUrl: './mesas.component.html',
+  styleUrls: ['./mesas.component.scss'],
+  imports: [
+    IonCard,
+    IonLabel,
+    IonAvatar,
+    IonTitle,
+    IonButton,
+    IonButtons,
+    IonToolbar,
+    IonHeader,
+    IonItem,
+    IonInput,
+    IonFabButton,
+    IonFab,
+    IonContent,
+    IonModal,
+    IonList,
+    IonSelect,
+    IonSelectOption,
+    IonCardContent,
+    FormsModule,
+    ReactiveFormsModule,
+    NgToastComponent,
+    CommonModule,
+    SpinnerComponent,
+    QRCodeComponent
+  ],
 })
 export class MesasComponent implements OnInit {
-	@ViewChild(IonModal) modal!: IonModal;
+  @ViewChild(IonModal) modal!: IonModal;
 
-	mesaform: FormGroup;
-	mesas: any[] = [];
+    mesaform: FormGroup;
+    mesas:any[]= [];
+    qrAbierto: string | null = null;
+    mostrarQR: boolean = false;
 
-	protected imageSelected?: Photo;
-	protected imagePreviewUrl: string | null = null;
+    protected imageSelected?: Photo;
+    protected imagePreviewUrl: string | null = null;
 
-	ETipoMesa = ETipoMesa;
+    ETipoMesa = ETipoMesa;
 
-	constructor(
-		private fb: FormBuilder,
-		private toast: NgToastService,
-		private photo: PhotoService,
-		private supabaseService: SupabaseService,
-		private photoService: PhotoService,
-		private spinner: SpinnerService,
-		private mesaService: MesaService
-	) {
-		this.mesaform = this.fb.group({
-			nroMesa: ["", [Validators.required]],
-			cantComensales: ["", Validators.required],
-			tipoMesa: ["", Validators.required],
-			fotoMesa: ["", Validators.required],
-		});
-	}
+    constructor(
+        private fb: FormBuilder,
+        private toast: NgToastService,
+        private photo: PhotoService,
+        private spinner:SpinnerService,
+        private mesaService: MesaService,
+    ) 
+    {
+        this.mesaform = this.fb.group({
+        nroMesa: ['', [Validators.required]],
+        cantComensales: ['', Validators.required],
+        tipoMesa: ['', Validators.required],
+        fotoMesa: ['', Validators.required],
+        });
+    }
 
-	async ngOnInit() {
-		this.mesas = await this.mesaService.obtenerTodasLasMesas();
-		console.log(this.mesas);
-	}
+    async ngOnInit() 
+    {
+        this.mesas= await this.mesaService.obtenerTodasLasMesas();
+        console.log(this.mesas);
+    }
 
-	cancel() {
-		this.resetForm();
-		this.modal.dismiss(null, "cancel");
-	}
+    cancel() {
+        this.resetForm();
+        this.imageSelected=undefined;
+        this.imagePreviewUrl=null;
+        this.modal.dismiss(null, 'cancel');
+    }
 
-	async altaMesa() {
-		this.mesaform.markAllAsTouched();
+    async altaMesa() 
+    {
+        this.mesaform.markAllAsTouched();
 
-		if (this.mesaform.invalid) {
-			console.log("FORM INVALIDO", this.mesaform.value);
-			return;
-		}
+        if (this.mesaform.invalid) {
+            console.log("FORM INVALIDO", this.mesaform.value);
+            return;
+        }
 
-		console.log("FORM VALIDO", this.mesaform.value);
+        console.log('FORM VALIDO', this.mesaform.value);
 
-		try {
-			this.spinner.show();
+        try {
 
-			const { nroMesa, cantComensales, tipoMesa } = this.mesaform.value;
-			const date = new Date();
+            this.spinner.show();
 
-			const fotoFile = await this.photoService.photoToFile(
-				this.imageSelected!,
-				`mesa_${nroMesa}_${date.getTime()}`
-			);
-			const foto =
-				await this.supabaseService.guardarImagenSinIdentificador(
-					fotoFile
-				);
+            await this.mesaService.crearMesa(this.mesaform.value, this.imageSelected);
+            
+            this.toast.success("Mesa creada!")
+            this.mesas = await this.mesaService.obtenerTodasLasMesas();
+            this.cancel();
+            
+        } catch (error: any) {
 
-			const mesa: Mesa = {
-				numeroMesa: nroMesa,
-				cantidadComensales: cantComensales,
-				tipoMesa: tipoMesa,
-				foto: foto,
-			};
+            console.log("ERROR AL CREAR", error.message);
 
-			const data = await this.supabaseService.insertar(mesa, TABLA_MESAS);
+            if (error.message.includes('duplicate key value')) {
+                this.toast.danger("Ya existe una mesa con ese número!");
+            }
+            else {
+                this.toast.danger("Error al crear la mesa!");
+            }
+        }
+        finally
+        {
+            this.spinner.hide();
+        }
+        
+        
+    }
 
-			this.toast.success("Mesa creada!");
+    resetForm() 
+    {
+        this.mesaform.patchValue({
+        nroMesa: '',
+        cantComensales: '',
+        tipoMesa: '',
+        fotoMesa: '',
+        });
 
-			this.cancel();
-		} catch (error) {
-			this.toast.danger("Error al crear!");
-			console.log("ERROR AL CREAR", error);
-		} finally {
-			this.spinner.hide();
-		}
-	}
+        this.mesaform.markAsPristine();
+        this.mesaform.markAsUntouched();
+    }
 
-	resetForm() {
-		this.mesaform.patchValue({
-			nroMesa: "",
-			cantComensales: "",
-			tipoMesa: "",
-			fotoMesa: "",
-		});
+    protected async takePicture(): Promise<void> 
+    {
+        const image = await this.photo.takePhoto();
 
-		this.mesaform.markAsPristine();
-		this.mesaform.markAsUntouched();
-	}
+        if (image.webPath) 
+        {
+            this.imagePreviewUrl = image.webPath;
+            this.mesaform.get('fotoMesa')?.setValue(image.webPath);
+            this.imageSelected = image;
+        }
+    }
 
-	protected async takePicture(): Promise<void> {
-		const image = await this.photo.takePhoto();
+    // Abrir QR modal
+    abrirQR(mesaId: string) {
+        this.qrAbierto = `/detalle-mesa/${mesaId}`;
+        setTimeout(() => {
+            this.mostrarQR = true; // activa la clase .show
+        }, 10); // pequeño delay para que la transición funcione
+    }
 
-		if (image.webPath) {
-			this.imagePreviewUrl = image.webPath;
-			this.mesaform.get("fotoMesa")?.setValue(image.webPath);
-			this.imageSelected = image;
-		}
-	}
+    // Cerrar QR modal
+    cerrarQR() {
+        this.mostrarQR = false;
+        setTimeout(() => {
+            this.qrAbierto = null;
+        }, 300); // coincide con la duración de la transición
+    }
 }
