@@ -5,5 +5,5 @@ export interface Usuario {
 	apellidos: string;
 	nombres: string;
 	rol: ERolUsuario;
-	// foto: string;
+	foto: string;
 }

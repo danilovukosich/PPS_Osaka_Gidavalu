@@ -15,11 +15,17 @@ export class SupabaseService {
 		{
 			auth: {
 				detectSessionInUrl: false,
-				persistSession: false,
-				autoRefreshToken: false,
+				persistSession: true,
+				autoRefreshToken: true,
 			},
 		}
 	);
+
+	private supabaseAdmin = createClient(
+		environment.apiUrl,
+		environment.serviceRoleKey
+	);
+
 	constructor(private toast: NgToastService) {}
 
 	async registrarse(email: any, password: any, rol: string) {
@@ -158,5 +164,31 @@ export class SupabaseService {
 			);
 		}
 		return data;
+	}
+
+	async eliminarPorId(tabla: string, id: string) {
+		const { error } = await this.supabase.from(tabla).delete().eq("id", id);
+
+		if (error) {
+			throw new Error(
+				`Error al eliminar en tabla ${tabla}: ${error.message}`
+			);
+		}
+
+		return true;
+	}
+
+	async eliminarUsuarioAuth(userId: string) {
+		const { error } = await this.supabaseAdmin.auth.admin.deleteUser(
+			userId
+		);
+
+		if (error) {
+			throw new Error(
+				`Error al eliminar usuario de Auth: ${error.message}`
+			);
+		}
+
+		return true;
 	}
 }
