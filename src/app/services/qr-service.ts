@@ -41,20 +41,35 @@ export class QrService {
   // }
 
   isSupported = false;
-  barcodes: Barcode[] = [];
 
-  async scan(): Promise<void> {
-    this.toast.success('entro a la funcio de escaneo');
+  async scanRedirectUrl(): Promise<void> {
     const granted = await this.requestPermissions();
-    if (!granted) {
-        this.toast.danger('entro al if');
-      this.presentAlert();
-      return;
+    if (!granted) 
+    {
+        this.presentAlert();
+        return;
     }
-      this.toast.success('PAso el if');
-    const { barcodes } = await BarcodeScanner.scan();
-    const scannedQR = barcodes[0].rawValue;
-    this.toast.success(scannedQR);
+        
+        try {
+            
+            const isAvailable = await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
+            if (!isAvailable.available) 
+            {
+                await BarcodeScanner.installGoogleBarcodeScannerModule();
+            }
+            const { barcodes } = await BarcodeScanner.scan();
+            const scannedQR = barcodes[0].rawValue;
+
+            this.router.navigate([`/${scannedQR}`]);
+
+        } catch (error:any) {
+            console.log(error);
+            
+        }
+        finally
+        {
+            
+        }
 
   }
 
@@ -65,8 +80,8 @@ export class QrService {
 
   async presentAlert(): Promise<void> {
     const alert = await this.alertController.create({
-      header: 'Permission denied',
-      message: 'Please grant camera permission to use the barcode scanner.',
+      header: 'Permiso denegado',
+      message: 'Por favor activa los permisos de la camara para usar el escaner de codigos qr.',
       buttons: ['OK'],
     });
     await alert.present();

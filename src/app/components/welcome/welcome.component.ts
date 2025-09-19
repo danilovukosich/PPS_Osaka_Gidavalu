@@ -25,7 +25,7 @@ export class WelcomeComponent implements OnInit {
 
     async escanearQrEntrada()
     {
-        await this.qrService.scan();
+        await this.qrService.scanRedirectUrl();
     }
 
 
