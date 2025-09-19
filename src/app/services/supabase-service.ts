@@ -136,8 +136,8 @@ export class SupabaseService {
 		const { data, error } = await this.supabase
 			.from(tabla)
 			.select(query)
-			.eq(clave, valor)
-			.single();
+			.eq(clave, valor);
+			
 		if (error) {
 			console.log(error);
 			throw new Error(
