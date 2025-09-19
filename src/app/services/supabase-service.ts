@@ -88,6 +88,27 @@ export class SupabaseService {
 		}
 	}
 
+    //EJEMPLO DE USO
+    //await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
+    async actualizarPorId(tabla: string, id: number | string, cambios: any) 
+    {
+        let { data, error } = await this.supabase
+            .from(tabla)
+            .update(cambios)
+            .eq("id", id)         
+            .select();
+
+        if (error) 
+        {
+            console.log(error);
+            throw new Error(error?.message);
+        }
+        else     
+        {
+            return data![0];
+        }
+    }
+
 	obtenerUsuarioLogueado() {
 		return this.supabase.auth.getUser();
 	}

@@ -1,3 +1,30 @@
 <div class="welcome">
     <strong>👋 Bienvenido</strong> {{ userEmail }}!
+
+
+    <!-- CLIENTE -->
+    <ion-card class="ion-padding card-reserva">
+        <ion-card-title class="titulo-app">Solicitar mesa</ion-card-title>
+         <ion-card-content>
+           
+
+                <div class="ion-padding">
+                    Escaneá el codigo QR de la entrada y anunciate
+                    para que el maitre tome tu reserva y te asigne
+                    una mesa.
+                </div>
+                <div>
+                    <ion-button size="large" color="primary" (click)="escanearQrEntrada()">
+                        <span class="material-icons">qr_code_scanner</span>
+                    </ion-button>
+                    <div class="texto-boton">
+                        Escanea aquí
+                    </div>
+                </div>
+            
+         </ion-card-content>
+
+    </ion-card>
+    
+
 </div>

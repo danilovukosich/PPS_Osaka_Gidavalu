@@ -26,7 +26,7 @@
                         <div>
                             <div class="ion-text-center">
                                 <qrcode 
-                                [qrdata]="'/detalle-mesa/' + (mesa.id ?? '')"
+                                [qrdata]="mesa.id ?? ''"
                                 [width]="80" 
                                 [errorCorrectionLevel]="'M'"
                                 (click)="abrirQR(mesa.id)">

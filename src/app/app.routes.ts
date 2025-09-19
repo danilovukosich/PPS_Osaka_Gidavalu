@@ -63,13 +63,7 @@ export const routes: Routes = [
 						(m) => m.UsuariosComponent
 					),
 			},
-            {
-                path: "detalle-mesa/:mesaId",
-                loadComponent: () =>
-                    import(
-                        "./components/mesas/detalle-mesa/detalle-mesa.component"
-                    ).then((m) => m.DetalleMesaComponent),
-            },
+            
 		],
 	},
 
