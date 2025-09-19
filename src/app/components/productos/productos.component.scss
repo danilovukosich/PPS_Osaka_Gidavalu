@@ -1,0 +1,39 @@
+ion-content{
+    height: 100%;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+}
+
+h1{
+    font-weight: 700;
+}
+
+.contenido-principal, .alta-mesa-container{
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        background-position: center; // centra la imagen
+    
+}
+
+.image-preview img {
+    width: 150px;
+    height: 100px;
+    border-radius: 10%;
+    border: 3px solid var(--ion-color-primary);
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}
+
+
+.custom-bg {
+    background: var(--ion-color-secondary);
+}
+
+.text-danger {
+    width: 100%;
+    text-align: center;
+    color: rgb(223, 100, 100);
+}

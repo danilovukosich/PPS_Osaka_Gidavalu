@@ -1,8 +1,8 @@
 import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { EPerfilEmpleado } from "src/app/enums/EPerfilEmpleado";
-import { EmpleadoCompleto } from "./../../Models/empleado-completo";
-import { Usuario } from "./../../Models/usuario";
-import { Empleado } from "./../../Models/empleado";
+import { EmpleadoCompleto } from "../../models/empleado-completo";
+import { Usuario } from "../../models/usuario";
+import { Empleado } from "../../models/empleado";
 import { CommonModule } from "@angular/common";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
@@ -89,8 +89,8 @@ export class UsuariosComponent implements OnInit {
 	empleadoForm: FormGroup;
 	empleados: any[] = [];
 
-	// protected imageSelected?: Photo;
-	// protected imagePreviewUrl: string | null = null;
+	protected imageSelected?: Photo;
+	protected imagePreviewUrl: string | null = null;
 
 	EPerfilEmpleado = EPerfilEmpleado;
 
@@ -110,7 +110,7 @@ export class UsuariosComponent implements OnInit {
 			numeroDocumento: ["", Validators.required],
 			email: ["", [Validators.required, Validators.email]],
 			cuil: ["", Validators.required],
-			// foto: ["", Validators.required],
+			foto: ["", Validators.required],
 		});
 	}
 
@@ -145,32 +145,35 @@ export class UsuariosComponent implements OnInit {
 				email,
 				cuil,
 			} = this.empleadoForm.value;
-			// const date = new Date();
+			const date = new Date();
 
-			// const fotoFile = await this.photoService.photoToFile(
-			// 	this.imageSelected!,
-			// 	`empleado_${apellidos}_${date.getTime()}`
-			// );
-			// const foto =
-			// 	await this.supabaseService.guardarImagenSinIdentificador(
-			// 		fotoFile
-			// 	);
+			const fotoFile = await this.photoService.photoToFile(
+				this.imageSelected!,
+				`empleado_${apellidos}_${date.getTime()}`
+			);
+			const foto =
+				await this.supabaseService.guardarImagenSinIdentificador(
+					fotoFile
+				);
 
 			const empleado: EmpleadoCompleto = {
 				id: "",
 				apellidos: apellidos,
 				nombres: nombres,
 				rol: ERolUsuario.Empleado,
-				// foto: foto,
+				foto: foto,
 				perfilEmpleado: perfilEmpleado,
 				numeroDocumento: numeroDocumento,
 				email: email,
 				cuil: cuil,
 			};
 
-			const data = await this.empleadoService.altaEmpleado(empleado);
+			const data = await this.empleadoService.altaEmpleado(
+				empleado,
+				"123123"
+			);
 
-			this.toast.success("Mesa creada!");
+			this.toast.success("Empleado creado!");
 
 			this.cancel();
 		} catch (error) {
@@ -189,20 +192,20 @@ export class UsuariosComponent implements OnInit {
 			numeroDocumento: "",
 			email: "",
 			cuil: "",
-			// foto: "",
+			foto: "",
 		});
 
 		this.empleadoForm.markAsPristine();
 		this.empleadoForm.markAsUntouched();
 	}
 
-	// protected async takePicture(): Promise<void> {
-	// 	const image = await this.photo.takePhoto();
+	protected async takePicture(): Promise<void> {
+		const image = await this.photo.takePhoto();
 
-	// 	if (image.webPath) {
-	// 		this.imagePreviewUrl = image.webPath;
-	// 		this.empleadoForm.get("foto")?.setValue(image.webPath);
-	// 		this.imageSelected = image;
-	// 	}
-	// }
+		if (image.webPath) {
+			this.imagePreviewUrl = image.webPath;
+			this.empleadoForm.get("foto")?.setValue(image.webPath);
+			this.imageSelected = image;
+		}
+	}
 }
