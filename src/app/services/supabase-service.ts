@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NgToastService } from "ng-angular-popup";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
+import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN } from "../constantes";
 
 @Injectable({
 	providedIn: "root",
@@ -87,11 +88,12 @@ export class SupabaseService {
 	}
 
 	async insertarMultiples(objetos: any[], tabla: string) {
-		const { error } = await this.supabase.from(tabla).insert(objetos);
+		const { data, error } = await this.supabase.from(tabla).insert(objetos).select();
 		if (error) {
 			console.error(error);
 			throw new Error(error.message);
 		}
+		return data;
 	}
 
 	obtenerUsuarioLogueado() {
@@ -109,19 +111,23 @@ export class SupabaseService {
 		return data;
 	}
 
-	async obtenerPorId(tabla: string, query: string, id: number): Promise<any> {
+	async obtenerPorClave(clave: string, valor: string, query: string, tabla: string) {
 		const { data, error } = await this.supabase
 			.from(tabla)
 			.select(query)
-			.eq("id", id)
+			.eq(clave, valor)
 			.single();
 		if (error) {
 			console.log(error);
 			throw new Error(
-				`Se produjo un error al obtener objeto por id: ${error.message}`
+				`Se produjo un error al obtener objeto por ${clave}: ${error.message}`
 			);
 		}
 		return data;
+	}
+
+	async obtenerPorId(tabla: string, query: string, id: number): Promise<any> {
+		return await this.obtenerPorClave(CLAVE_ID, id.toString(), query, tabla);
 	}
 
 	// Ejemplo de uso de order: .order('created_at', {ascending: false})
@@ -131,8 +137,8 @@ export class SupabaseService {
 	async obtenerTodosConOrden(
 		tabla: string,
 		query: string,
-		ordenKey: string,
-		ordenObject: any
+		ordenKey: string = CLAVE_CREATED_AT,
+		ordenObject: any = OBJECT_ORDEN
 	): Promise<any[]> {
 		const { data, error } = await this.supabase
 			.from(tabla)
