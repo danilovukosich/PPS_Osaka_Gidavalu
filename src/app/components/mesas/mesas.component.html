@@ -19,11 +19,20 @@
                             <p>
                                 <strong>Tipo: </strong> {{ETipoMesa[mesa.tipoMesa ?? "0"]}}
                             </p>
+                            <p>
+                                <strong>Estado: </strong> {{mesa.estado == 0 ? "Libre" : "Ocupada"}}
+                            </p>
                         </ion-label>
                         <div>
-                            <ion-toggle labelPlacement="stacked">
-                                Estado
-                            </ion-toggle>
+                            <div class="ion-text-center">
+                                <qrcode 
+                                [qrdata]="'/detalle-mesa/' + (mesa.id ?? '')"
+                                [width]="80" 
+                                [errorCorrectionLevel]="'M'"
+                                (click)="abrirQR(mesa.id)">
+                                </qrcode>
+                            </div>
+                                                        
                         </div>
                         
                     </ion-item>
@@ -31,6 +40,26 @@
                 
             </ion-list>
         </div>
+
+        <!-- Modal QR -->
+        
+
+        <!-- SI el rol es maitre accede los detalles de la mesa, si es cliente  va a 
+        la vista de disponibilidad y reserva | Una vez reservado se accede a consultas
+        , menu,estado de pedido, encusta y juegos -->
+
+        <!-- MAITRE -->
+        @if (qrAbierto)
+        {
+            <div class="qr-modal" (click)="cerrarQR()">
+            <div class="qr-modal-content" (click)="$event.stopPropagation()">
+                Ver detalle de mesa:
+                <div class="qr-wrapper" [class.show]="mostrarQR">
+                <qrcode [qrdata]="qrAbierto" [width]="250" [errorCorrectionLevel]="'H'"></qrcode>
+                </div>
+            </div>
+            </div>
+        }
     </section>
 
 
@@ -71,9 +100,9 @@
                             }
                             <ion-item class="custom-item">
                                 <ion-select formControlName="tipoMesa" label="Tipo de mesa" label-placement="floating" placeholder="Ingrese tipo de mesa">
-                                    <ion-select-option value="1">V.I.P</ion-select-option>
-                                    <ion-select-option value="2">Estadar</ion-select-option>
-                                    <ion-select-option value="3">Movilidad reducida</ion-select-option>
+                                    <ion-select-option value="0">V.I.P</ion-select-option>
+                                    <ion-select-option value="1">Estadar</ion-select-option>
+                                    <ion-select-option value="2">Movilidad reducida</ion-select-option>
                                 </ion-select>
                             </ion-item>
                             @if(mesaform.get('tipoMesa')?.invalid && mesaform.get('tipoMesa')?.touched) 

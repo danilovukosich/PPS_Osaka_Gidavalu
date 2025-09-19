@@ -1,10 +1,25 @@
 export const TABLA_MESAS = "mesas";
+export const TABLA_USUARIOS = "usuarios";
+export const TABLA_EMPLEADOS = "empleados";
 export const TABLA_PRODUCTOS = "productos";
 export const TABLA_IMAGENES_PRODUCTOS = "imagenesProductos";
 
-
 export const CLAVE_CREATED_AT = 'created_at';
 export const OBJECT_ORDEN = {ascending: false};
+export const SELECT_EMPLEADO_COMPLETO = `
+  id,
+  apellidos,
+  nombres,
+  rol,
+  foto,
+  empleados:empleados (
+    perfilEmpleado,
+    numeroDocumento,
+    email,
+    cuil
+  )
+`;
+
 
 export const QUERY_PRODUCTOS = `
     id,

@@ -26,7 +26,7 @@ ion-card{
     background-image: url("../../../assets/images/fondo-app.png");
         background-size: cover; // ajusta la imagen al contenedor
         background-position: center; // centra la imagen
-    padding-top: 25%;
+    padding-top: 10%;
     
 }
 
@@ -93,4 +93,41 @@ ion-card{
     object-fit: cover;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     margin-bottom: 10px;
+}
+
+.qr-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    
+        /* Blur moderno */
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.qr-modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.qr-wrapper {
+    opacity: 0.5;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+}
+
+.qr-wrapper.show {
+    opacity: 1;
+    transform: scale(1);
 }

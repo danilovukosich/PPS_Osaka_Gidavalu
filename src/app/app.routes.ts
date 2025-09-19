@@ -49,13 +49,27 @@ export const routes: Routes = [
 						"./components/productos/productos.component"
 					).then((m) => m.ProductosComponent),
 			},
-            {
+			{
 				path: "mesas",
 				loadComponent: () =>
-					import(
-						"./components/mesas/mesas.component"
-					).then((m) => m.MesasComponent),
+					import("./components/mesas/mesas.component").then(
+						(m) => m.MesasComponent
+					),
 			},
+			{
+				path: "usuarios",
+				loadComponent: () =>
+					import("./components/usuarios/usuarios.component").then(
+						(m) => m.UsuariosComponent
+					),
+			},
+            {
+                path: "detalle-mesa/:mesaId",
+                loadComponent: () =>
+                    import(
+                        "./components/mesas/detalle-mesa/detalle-mesa.component"
+                    ).then((m) => m.DetalleMesaComponent),
+            },
 		],
 	},
 
