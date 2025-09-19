@@ -18,6 +18,10 @@ export class ProductosService {
 
   async crearProducto(producto: Producto, imagenes: FormArray<any>): Promise<Producto> {
     
+    let productoBd = await this.supabaseService.obtenerPorClave("nombre", producto.nombre,  QUERY_PRODUCTOS, TABLA_PRODUCTOS);
+    if (productoBd != null && productoBd != undefined)
+      throw new Error(`El producto ${producto.nombre} ya existe en el menú. `);
+
     let productoInsert = this.convertirProductoParaInsert(producto);
 
     producto = await this.supabaseService.insertar(productoInsert, TABLA_PRODUCTOS);

@@ -5,6 +5,7 @@ export const TABLA_PRODUCTOS = "productos";
 export const TABLA_IMAGENES_PRODUCTOS = "imagenesProductos";
 
 export const CLAVE_CREATED_AT = 'created_at';
+export const CLAVE_ID = "id";
 export const OBJECT_ORDEN = {ascending: false};
 export const SELECT_EMPLEADO_COMPLETO = `
   id,

@@ -28,7 +28,7 @@ export class ProductosComponent  implements OnInit {
   constructor(private fb: FormBuilder, private toast: NgToastService, private spinner: SpinnerService, private productosService: ProductosService, private photo: PhotoService) {
     this.productoForm = this.fb.group({
 			nombre: ["", Validators.required],
-			descripcion: [""],
+			descripcion: ["", Validators.required],
 			precio: [null, [Validators.required, Validators.min(0)]],
 			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
 		  imagenes: this.fb.array([
@@ -75,12 +75,14 @@ export class ProductosComponent  implements OnInit {
     this.productoForm.markAsPristine();
     this.productoForm.markAsUntouched();
   }
+
   limpiarImagenes() {
     let i = 0;
     while (i < this.imagenes.length) {
       this.imagenes.at(i).setValue(null);
       i++;
     }
+    this.imagenesPreview = [];
   }
 
   async guardarProducto() {
@@ -106,7 +108,6 @@ export class ProductosComponent  implements OnInit {
     {
       this.toast.danger(err.message);
       console.log(err);
-      
     }
     finally {
       this.spinner.hide();
@@ -116,9 +117,9 @@ export class ProductosComponent  implements OnInit {
   mapProductoFromForm(form: any): Producto {
     return {
         nombre: form.get('nombre')!.value,
-        descripcion: form.get('email')!.value,
-        precio: form.get('password')!.value,
-        tiempoElaboracion: form.get('password')!.value,
+        descripcion: form.get('descripcion')!.value,
+        precio: form.get('precio')!.value,
+        tiempoElaboracion: form.get('tiempoElaboracion')!.value,
         id: undefined,
         created_at: undefined,
         imagenes: [],
