@@ -6,7 +6,7 @@ export interface EmpleadoCompleto {
 	apellidos: string;
 	nombres: string;
 	rol: ERolUsuario;
-	// foto: string;
+	foto: string;
 	perfilEmpleado: EPerfilEmpleado;
 	numeroDocumento: string;
 	email: string;
