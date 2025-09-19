@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { SupabaseService } from "./supabase-service";
+import { ERolUsuario } from "../enums/ERolUsuario";
 
 @Injectable({
 	providedIn: "root",
@@ -14,15 +15,23 @@ export class AuthService {
 		return await this.supabaseService.login(email, password);
 	}
 
-	async register(formData: any) {
+	async register(formData: any, rol: ERolUsuario) {
 		return await this.supabaseService.registrarse(
 			formData.email,
 			formData.password,
-			"usuario"
+			rol
 		);
 	}
 
 	async cerrarSesion() {
 		await this.supabaseService.logout();
+	}
+
+	async getUsuarioActual() {
+		return await this.supabaseService.obtenerUsuarioLogueado();
+	}
+
+	async getRolUsuarioActual() {
+		return await this.supabaseService.obtenerRolUsuarioLogueado();
 	}
 }

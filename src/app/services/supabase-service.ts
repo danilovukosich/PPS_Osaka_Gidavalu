@@ -3,6 +3,7 @@ import { NgToastService } from "ng-angular-popup";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN } from "../constantes";
+import { ERolUsuario } from "../enums/ERolUsuario";
 
 @Injectable({
 	providedIn: "root",
@@ -29,7 +30,7 @@ export class SupabaseService {
 
 	constructor(private toast: NgToastService) {}
 
-	async registrarse(email: any, password: any, rol: string) {
+	async registrarse(email: any, password: any, rol: ERolUsuario) {
 		return await this.supabase.auth.signUp({
 			email: email,
 			password: password,
@@ -96,6 +97,7 @@ export class SupabaseService {
 		return data;
 	}
 
+
     //EJEMPLO DE USO
     //await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
     async actualizarPorId(tabla: string, id: number | string, cambios: any) 
@@ -117,8 +119,20 @@ export class SupabaseService {
         }
     }
 
-	obtenerUsuarioLogueado() {
-		return this.supabase.auth.getUser();
+	async obtenerUsuarioLogueado() {
+		return await this.supabase.auth.getUser();
+	}
+
+	async obtenerRolUsuarioLogueado() {
+		let usuario = await this.obtenerUsuarioLogueado();
+		return this.parseRolUsuario(usuario.data.user!.user_metadata['displayName']);
+	}
+
+	parseRolUsuario(rol: string | number): ERolUsuario | undefined {
+		const num = typeof rol === "string" ? Number(rol) : rol;
+		return Object.values(ERolUsuario)
+			.filter(v => typeof v === "number")
+			.includes(num) ? num as ERolUsuario : undefined;
 	}
 
 	async obtenerTodos(tabla: string, query: string): Promise<any[]> {
@@ -137,7 +151,7 @@ export class SupabaseService {
 			.from(tabla)
 			.select(query)
 			.eq(clave, valor);
-			
+
 		if (error) {
 			console.log(error);
 			throw new Error(

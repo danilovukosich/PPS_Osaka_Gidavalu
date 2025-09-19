@@ -19,6 +19,7 @@ import {
 	IonCardHeader,
 } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
+import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { AuthService } from "src/app/services/auth-service";
 import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
@@ -76,7 +77,7 @@ export class RegisterPage {
 			this.spinner.show();
 			if (this.registerForm.valid) {
 				const formData = this.registerForm.value;
-				const data = await this.auth.register(formData);
+				const data = await this.auth.register(formData, ERolUsuario.ClienteRegistrado);
 				this.toast.success("Usuario registrado!");
 				console.log("data en componente: " + data);
 

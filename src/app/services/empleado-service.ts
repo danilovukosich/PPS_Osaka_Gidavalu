@@ -6,6 +6,7 @@ import { SELECT_EMPLEADO_COMPLETO } from "../constantes";
 import { EmpleadoCompleto } from "../models/empleado-completo";
 import { Empleado } from "../models/empleado";
 import { Usuario } from "../models/usuario";
+import { ERolUsuario } from "../enums/ERolUsuario";
 
 @Injectable({
 	providedIn: "root",
@@ -42,7 +43,7 @@ export class EmpleadoService {
 			const registro = await this.supabaseService.registrarse(
 				empleadoCompleto.email,
 				password,
-				"empleado"
+				ERolUsuario.Empleado
 			);
 
 			if (!registro?.data?.user?.id) {
