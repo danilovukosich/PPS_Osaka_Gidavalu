@@ -19,12 +19,14 @@ import {
 	IonInput,
 	IonButton,
 	IonCard,
-	IonCardHeader, IonFabButton } from "@ionic/angular/standalone";
+	IonCardHeader, IonFabButton, IonIcon } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
 import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { AuthService } from "src/app/services/auth-service";
 import { ClientesService } from "src/app/services/clientes-service";
+import { DatosDNI, DniService } from "src/app/services/dni-service";
 import { PhotoService } from "src/app/services/photo-service";
+import { QrService } from "src/app/services/qr-service";
 import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
 
@@ -32,7 +34,7 @@ import { SupabaseService } from "src/app/services/supabase-service";
 	selector: "app-register",
 	templateUrl: "./register.page.html",
 	styleUrls: ["./register.page.scss"],
-	imports: [IonFabButton, 
+	imports: [IonIcon, IonFabButton, 
 		IonCardHeader,
 		IonCard,
 		IonContent,
@@ -46,6 +48,7 @@ import { SupabaseService } from "src/app/services/supabase-service";
 	],
 })
 export class RegisterPage {
+
 	registerForm: FormGroup;
 	selectedImageName: string | null = null;
 	protected imageSelected?: Photo;
@@ -57,7 +60,9 @@ export class RegisterPage {
 		private toast: NgToastService,
 		private clientesService: ClientesService,
 		private spinner: SpinnerService,
-		private photo: PhotoService
+		private photo: PhotoService,
+		private qrService: QrService,
+		private dniService: DniService
 	) {
 		this.registerForm = this.fb.group({
 		nombres: ["", Validators.required],
@@ -110,15 +115,36 @@ export class RegisterPage {
 
 	resetForm() {
 		this.registerForm.patchValue({
-			name: "",
-			age: "",
+			nombres: "",
+			apellidos: "",
+			numeroDocumento: "",
 			email: "",
-			password: "",
+			password: ""
 		});
+		this.imagePreviewUrl = null;
+		this.imageSelected = undefined;
 	}
 
 	goToLanding() {
 		this.resetForm();
 		this.router.navigateByUrl("/landing");
+	}
+
+	async scanDniQr() {
+		try {
+			const dataDni = await this.qrService.scanQrRawValue();
+			if (dataDni == null && dataDni == undefined)
+				throw new Error("No se pudieron leer los datos del DNI. ");
+			
+			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
+			this.registerForm.patchValue({
+				nombres: datosDNI.nombres,
+				apellidos: datosDNI.apellidos,
+				numeroDocumento: datosDNI.numeroDocumento
+			});
+		}
+		catch(err: any) {
+			this.toast.danger(err.message);
+		}
 	}
 }

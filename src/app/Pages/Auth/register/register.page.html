@@ -12,6 +12,19 @@
 			</ion-card-header>
 
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
+
+				<ion-item lines="none" class="ion-margin-top ion-text-center">
+					<ion-label>
+						<p>Podés escanear el <strong>QR de tu DNI</strong> para completar datos automáticamente</p>
+					</ion-label>
+				</ion-item>
+
+				<div class="ion-text-center ion-margin-bottom">
+				<ion-button color="primary" (click)="scanDniQr()">
+					<ion-icon name="qr-code-outline" slot="start"></ion-icon>
+					Escanear DNI
+				</ion-button>
+				</div>
 				<ion-item>
 					<ion-label position="floating">Nombres</ion-label>
 					<ion-input formControlName="nombres" type="text"></ion-input>
