@@ -96,7 +96,6 @@ export class ProductosComponent  implements OnInit {
     try {
       this.spinner.show();
       const {nombre, descripcion, precio ,tiempoElaboracion, tipoProducto} = this.productoForm.value;
-      console.log(this.productoForm.value);
       
       let producto: Producto = this.mapProductoFromDatos(nombre, descripcion, precio ,tiempoElaboracion, tipoProducto);
       producto = await this.productosService.crearProducto(producto, this.imagenes);
@@ -140,22 +139,16 @@ export class ProductosComponent  implements OnInit {
       };
     }
 
-  async takePicture() {
-    const image = await this.photo.takePhoto();
-
-    if (!image) return;
-
-    
-    const emptyIndex = this.imagenes.controls.findIndex(ctrl => !ctrl.value);
-
-    if (emptyIndex !== -1) {
-      
-      this.imagenes.at(emptyIndex).setValue(image);
-      this.imagenesPreview[emptyIndex] = image.webPath!;
-    } else {
-      // Ya hay 3 imágenes asignadas
-      // TODO: manejar el caso cuando ya hay 3 imágenes cargadas
-      // Ejemplo: this.toast.danger("Máximo 3 imágenes por producto");
+  async takePicture(index: number) {
+    try {
+      const image = await this.photo.takePhoto();
+  
+      if (!image) return;
+      this.imagenes.at(index).setValue(image);
+      this.imagenesPreview[index] = image.webPath!;
+    }
+    catch(err: any) {
+      this.toast.danger(err);
     }
   }
 }

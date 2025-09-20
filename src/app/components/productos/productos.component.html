@@ -119,18 +119,15 @@
                             @if(productoForm.get('tipoProducto')?.invalid && productoForm.get('tipoProducto')?.touched) {
                                 <div class="text-danger">Tipo de producto inválido</div>
                             }
-    
-                            <ion-fab-button (click)="takePicture()" class="boton-camara">
-                                <span class="material-icons">photo_camera</span>
-                            </ion-fab-button>
+
                             <div class="camera ion-text-center">
                                 <div class="image-preview-container">
                                     <ion-grid>
                                         <ion-row>
                                             <ion-col size="4" *ngFor="let imagenCtrl of imagenes.controls; let i = index">
                                                 <div class="image-preview">
-                                                    <img [src]="imagenesPreview[i] ? imagenesPreview[i] : 'assets/producto-placeholder.jpg'" 
-                                                        alt="preview" width="120" height="80">
+                                                    <img [src]="imagenesPreview[i] ? imagenesPreview[i] : 'assets/mas.jpg'" 
+                                                        alt="preview" width="120" height="80" (click)="takePicture(i)">
                                                 </div>
                                             </ion-col>
                                         </ion-row>
