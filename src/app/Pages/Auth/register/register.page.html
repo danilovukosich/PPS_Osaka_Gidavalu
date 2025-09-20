@@ -13,51 +13,62 @@
 
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
 				<ion-item>
-					<ion-label position="floating">Nombre</ion-label>
-					<ion-input formControlName="name" type="text"></ion-input>
-				</ion-item>
-				@if(registerForm.get('name')?.invalid &&
-				registerForm.get('name')?.touched) {
-				<div class="text-danger">El nombre es obligatorio</div>
-				}
+					<ion-label position="floating">Nombres</ion-label>
+					<ion-input formControlName="nombres" type="text"></ion-input>
+					</ion-item>
+					@if(registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched) {
+					<div class="text-danger">Los nombres son obligatorios</div>
+					}
 
-				<ion-item>
-					<ion-label position="floating">Edad</ion-label>
-					<ion-input formControlName="age" type="number"></ion-input>
-				</ion-item>
-				@if(registerForm.get('age')?.invalid &&
-				registerForm.get('age')?.touched) {
-				<div class="text-danger">La edad es obligatoria</div>
-				}
+					<ion-item>
+					<ion-label position="floating">Apellidos</ion-label>
+					<ion-input formControlName="apellidos" type="text"></ion-input>
+					</ion-item>
+					@if(registerForm.get('apellidos')?.invalid && registerForm.get('apellidos')?.touched) {
+					<div class="text-danger">Los apellidos son obligatorios</div>
+					}
 
-				<ion-item>
+					<ion-item>
+					<ion-label position="floating">Número de Documento</ion-label>
+					<ion-input formControlName="numeroDocumento" type="text"></ion-input>
+					</ion-item>
+					@if(registerForm.get('numeroDocumento')?.invalid && registerForm.get('numeroDocumento')?.touched) {
+					<div class="text-danger">El número de documento es obligatorio</div>
+					}
+
+					<ion-item>
 					<ion-label position="floating">Correo</ion-label>
 					<ion-input formControlName="email" type="email"></ion-input>
-				</ion-item>
-				@if(registerForm.get('email')?.invalid &&
-				registerForm.get('email')?.touched) {
-				<div class="text-danger">Correo inválido</div>
-				}
+					</ion-item>
+					@if(registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+					<div class="text-danger">Correo inválido</div>
+					}
 
-				<ion-item>
+					<ion-item>
 					<ion-label position="floating">Clave</ion-label>
-					<ion-input
-						formControlName="password"
-						type="password"
-					></ion-input>
-				</ion-item>
-				@if(registerForm.get('password')?.invalid &&
-				registerForm.get('password')?.touched) {
-				<div class="text-danger">La contraseña es obligatoria</div>
-				}
+					<ion-input formControlName="password" type="password"></ion-input>
+					</ion-item>
+					@if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+					<div class="text-danger">La contraseña es obligatoria</div>
+					}
 
-				<!-- <ion-item>
-            <ion-label>Imagen</ion-label>
-            <input type="file" (change)="onFileSelected($event)" />
-            </ion-item>
-            @if(selectedImageName) {
-            <div class="selected-file">{{ selectedImageName }}</div>
-            } -->
+				<div class="camera">
+					<ion-fab-button (click)="takePicture()">
+						<span class="material-icons">photo_camera</span>
+					</ion-fab-button>
+					<div class="image-preview">
+						<img [ngClass]="{'not-blank': imagePreviewUrl}" [src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'" alt="" width="120" height="80" >
+					</div>
+
+					<div class="custom-item-photo "></div>
+					<div class="validators">
+						@if(registerForm.get('foto')?.invalid && registerForm.get('foto')?.touched)
+						{
+							<ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
+						}
+					</div>
+				</div>
+				
 				<section class="ion-margin botones-primarios">
 					<ion-button
 						expand="block"

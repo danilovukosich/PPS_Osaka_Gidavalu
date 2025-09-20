@@ -3,6 +3,7 @@ export const TABLA_USUARIOS = "usuarios";
 export const TABLA_EMPLEADOS = "empleados";
 export const TABLA_PRODUCTOS = "productos";
 export const TABLA_IMAGENES_PRODUCTOS = "imagenesProductos";
+export const TABLA_CLIENTES = "clientes";
 
 export const CLAVE_CREATED_AT = 'created_at';
 export const CLAVE_ID = "id";
