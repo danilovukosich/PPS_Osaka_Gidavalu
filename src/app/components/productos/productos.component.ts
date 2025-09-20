@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonContent, IonFab, IonFabList, IonFabButton, IonIcon, IonInput, IonItem, IonModal, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonAvatar, IonLabel, IonList, IonNote, IonCard, IonCardHeader, IonSelect, IonSelectOption, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol, IonTextarea } from "@ionic/angular/standalone";
+import { IonContent, IonFab, IonFabButton, IonInput, IonItem, IonModal, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonCard, IonCardHeader, IonSelectOption, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol, IonTextarea } from "@ionic/angular/standalone";
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
 import { Producto } from 'src/app/models/Producto';
@@ -14,7 +14,7 @@ import { PhotoService } from 'src/app/services/photo-service';
   selector: 'app-productos',
   templateUrl: './productos.component.html',
   styleUrls: ['./productos.component.scss'],
-  imports: [IonTextarea, IonCol, IonRow, IonGrid, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonTitle, IonButton, IonButtons, IonToolbar, IonHeader, IonItem, IonInput, IonFabButton, IonFab, IonContent, IonModal, IonLabel, IonSelectOption, ReactiveFormsModule, SpinnerComponent, NgToastComponent, CommonModule]
+  imports: [IonTextarea, IonCol, IonRow, IonGrid, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonTitle, IonButton, IonButtons, IonToolbar, IonHeader, IonItem, IonInput, IonFabButton, IonFab, IonContent, IonModal, IonSelectOption, ReactiveFormsModule, SpinnerComponent, NgToastComponent, CommonModule]
 })
 export class ProductosComponent  implements OnInit {
 
