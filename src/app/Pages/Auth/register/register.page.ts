@@ -21,21 +21,17 @@ import {
 	IonCard,
 	IonCardHeader, IonFabButton, IonIcon } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
-import { ERolUsuario } from "src/app/enums/ERolUsuario";
-import { AuthService } from "src/app/services/auth-service";
 import { ClientesService } from "src/app/services/clientes-service";
 import { DatosDNI, DniService } from "src/app/services/dni-service";
 import { PhotoService } from "src/app/services/photo-service";
 import { QrService } from "src/app/services/qr-service";
 import { SpinnerService } from "src/app/services/spinner-service";
-import { SupabaseService } from "src/app/services/supabase-service";
 
 @Component({
 	selector: "app-register",
 	templateUrl: "./register.page.html",
 	styleUrls: ["./register.page.scss"],
 	imports: [IonIcon, IonFabButton, 
-		IonCardHeader,
 		IonCard,
 		IonContent,
 		IonItem,

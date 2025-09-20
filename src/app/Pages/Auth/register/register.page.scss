@@ -9,15 +9,24 @@
 	background-position: center; // centra la imagen
 }
 
+.custom-bg {
+    background: var(--ion-background-color-step-200);
+}
+
+.custom-item {
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
 .titulo {
-	width: 100%;
+	width: 70%;
 	text-align: center;
 	font-size: x-large;
 	color: var(--ion-color-secondary);
 }
 
 .botones-primarios {
-	margin-top: 3rem;
+	margin-top: 1rem;
 }
 
 .text-danger {
@@ -58,4 +67,11 @@
       border: none;
     }
   }
+
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    text-align: center;
 }

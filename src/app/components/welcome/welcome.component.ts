@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
-import { IonIcon, IonButton, IonCard, IonCardContent, IonCardTitle } from "@ionic/angular/standalone";
+import { IonButton} from "@ionic/angular/standalone";
 import { QrService } from "src/app/services/qr-service";
 
 @Component({
@@ -8,10 +8,10 @@ import { QrService } from "src/app/services/qr-service";
 	templateUrl: "./welcome.component.html",
 	styleUrls: ["./welcome.component.scss"],
     standalone:true,
-    imports: [IonCardTitle, IonCardContent, IonCard, IonButton]
+    imports: [ IonButton]
 })
 export class WelcomeComponent implements OnInit {
-	userEmail: string | null = null;
+    userName: string | null = null;
 
 	constructor(private router: Router, private qrService:QrService) {}
 
@@ -19,7 +19,7 @@ export class WelcomeComponent implements OnInit {
 		const userData = localStorage.getItem("user");
 		if (userData) {
 			const user = JSON.parse(userData);
-			this.userEmail = user.email ?? "Usuario";
+			this.userName = user.nombre ?? "Usuario";
 		}
 	}
 

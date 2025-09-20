@@ -55,7 +55,5 @@ export class HomePage implements OnInit {
 		this.router.navigateByUrl("/landing");
 	}
 
-	altaProductos() {
-		this.router.navigateByUrl("/home/alta-producto");
-	}
+
 }

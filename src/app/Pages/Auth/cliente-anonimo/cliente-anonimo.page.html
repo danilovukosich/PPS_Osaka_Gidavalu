@@ -6,13 +6,13 @@
 
 <ion-content class="ion-padding">
 	<section class="register-container">
-		<ion-card class="ion-padding translucent">
+		<ion-card class="ion-padding custom-bg">
 			<ion-card-header>
 				<div class="titulo ion-text-center">Ingreso Anonimo</div>
 			</ion-card-header>
 
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
-				<ion-item>
+				<ion-item class="custom-item">
 					<ion-label position="floating">Nombres</ion-label>
 					<ion-input
 						formControlName="nombres"
