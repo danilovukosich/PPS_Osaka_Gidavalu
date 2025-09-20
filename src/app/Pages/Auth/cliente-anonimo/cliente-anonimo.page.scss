@@ -1,0 +1,61 @@
+.register-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	/* centra verticalmente */
+	height: 100%;
+	background-image: url("../../../../assets/images/fondo-app.png");
+	background-size: cover; // ajusta la imagen al contenedor
+	background-position: center; // centra la imagen
+}
+
+.titulo {
+	width: 100%;
+	text-align: center;
+	font-size: x-large;
+	color: var(--ion-color-secondary);
+}
+
+.botones-primarios {
+	margin-top: 3rem;
+}
+
+.text-danger {
+	color: rgb(223, 100, 100);
+}
+
+.camera {
+	display: flex;
+	align-items: center;
+	gap: 1rem; /* espacio entre botón y preview */
+	margin-top: 1.5rem;
+
+	ion-fab-button {
+		--background: var(--ion-color-secondary); /* colorcito acorde */
+		--box-shadow: none;
+		width: 50px;
+		height: 50px;
+	}
+
+	.image-preview {
+		border: 2px dashed var(--ion-color-medium); /* borde tipo placeholder */
+		border-radius: 8px;
+		overflow: hidden;
+		width: 120px;
+		height: 80px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background: #fafafa;
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: cover;
+		}
+
+		&.not-blank {
+			border: none;
+		}
+	}
+}
