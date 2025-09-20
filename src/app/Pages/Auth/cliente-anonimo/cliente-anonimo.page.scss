@@ -16,6 +16,15 @@
 	color: var(--ion-color-secondary);
 }
 
+.custom-bg {
+    background: var(--ion-background-color-step-200);
+}
+
+.custom-item {
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
 .botones-primarios {
 	margin-top: 3rem;
 }
