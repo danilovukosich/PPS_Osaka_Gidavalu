@@ -43,6 +43,11 @@ export class QrService {
   isSupported = false;
 
   async scanRedirectUrl(): Promise<void> {
+    const data = await this.scanQrRawValue();
+    this.router.navigate([`/${data}`]);
+  }
+
+  async scanQrRawValue() {
     const granted = await this.requestPermissions();
     if (!granted) 
     {
@@ -50,27 +55,22 @@ export class QrService {
         return;
     }
         
-        try {
-            
-            const isAvailable = await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
-            if (!isAvailable.available) 
-            {
-                await BarcodeScanner.installGoogleBarcodeScannerModule();
-            }
-            const { barcodes } = await BarcodeScanner.scan();
-            const scannedQR = barcodes[0].rawValue;
-
-            this.router.navigate([`/${scannedQR}`]);
-
-        } catch (error:any) {
-            console.log(error);
-            
-        }
-        finally
+    try {
+        const isAvailable = await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
+        if (!isAvailable.available) 
         {
-            
+            await BarcodeScanner.installGoogleBarcodeScannerModule();
         }
+        const { barcodes } = await BarcodeScanner.scan();
+        const rawValue = barcodes[0].rawValue;
 
+        return rawValue;
+    } 
+    catch (error:any) {
+        console.log(error);
+        this.toast.danger(`Se produjo un error leyendo el código QR: ${error.message}`);
+        throw error;
+    }
   }
 
   async requestPermissions(): Promise<boolean> {
