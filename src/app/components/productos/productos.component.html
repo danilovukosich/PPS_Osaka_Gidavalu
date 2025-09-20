@@ -13,8 +13,8 @@
                         <ion-grid>
                         <ion-row>
                             @for (imagen of producto.imagenes; track $index) {
-                                <ion-col size="4">
-                                    <img [src]="imagen.urlImagen" />
+                                <ion-col size="4" >
+                                    <img [src]="imagen.urlImagen" alt="" width="100" height="65"/>
                                 </ion-col>
                             }
                         </ion-row>
@@ -40,111 +40,117 @@
                 </ion-toolbar>
             </ion-header>
 
-        <ion-content class="contenido-principal ion-padding ion-justify-content-center ion-align-items-center">
-            <ion-card class="ion-padding custom-bg">
-            <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()" class="ion-padding">
+        <ion-content class="ion-padding">
+            <section class="modal-container">
 
-                <div class="titulo-modal ion-text-center">Alta producto</div>
-
-                <ion-item class="custom-item">
-                    <ion-input 
-                        formControlName="nombre" 
-                        label="Nombre" 
-                        labelPlacement="floating" 
-                        placeholder="Ingrese nombre del producto">
-                    </ion-input>
-                </ion-item>
-                @if(productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched) {
-                    <div class="text-danger">El nombre es obligatorio</div>
-                }
-
-                <ion-item class="custom-item">
-                    <ion-textarea 
-                        formControlName="descripcion" 
-                        label="Descripción" 
-                        labelPlacement="floating" 
-                        placeholder="Ingrese una descripción"
-                        rows="4">
-                    </ion-textarea>
-                </ion-item>
-                @if(productoForm.get('descripcion')?.invalid && productoForm.get('descripcion')?.touched) {
-                    <div class="text-danger">La descripción es obligatoria</div>
-                }
-
-                <ion-item class="custom-item">
-                    <ion-input 
-                        formControlName="precio" 
-                        type="number" 
-                        label="Precio" 
-                        labelPlacement="floating" 
-                        placeholder="Ingrese precio">
-                    </ion-input>
-                </ion-item>
-                @if(productoForm.get('precio')?.errors?.['required'] && productoForm.get('precio')?.touched) {
-                    <div class="text-danger">El precio es obligatorio</div>
-                }
-                @if(productoForm.get('precio')?.errors?.['min'] && productoForm.get('precio')?.touched) {
-                    <div class="text-danger">El precio debe ser mayor o igual a 0</div>
-                }
-
-                <ion-item class="custom-item">
-                    <ion-input 
-                        formControlName="tiempoElaboracion" 
-                        type="number" 
-                        label="Tiempo de elaboración (minutos)" 
-                        labelPlacement="floating" 
-                        placeholder="Ingrese tiempo de elaboración">
-                    </ion-input>
-                </ion-item>
-                @if(productoForm.get('tiempoElaboracion')?.errors?.['required'] && productoForm.get('tiempoElaboracion')?.touched) {
-                    <div class="text-danger">El tiempo de elaboración es obligatorio</div>
-                }
-                @if(productoForm.get('tiempoElaboracion')?.errors?.['min'] && productoForm.get('tiempoElaboracion')?.touched) {
-                    <div class="text-danger">El tiempo de elaboración debe ser mayor o igual a 1</div>
-                }
-
-                <ion-item class="custom-item">
-                    <ion-select 
-                        formControlName="tipoProducto" 
-                        label="Tipo de producto" 
-                        label-placement="floating" 
-                        placeholder="Seleccione tipo de producto">
-                        <ion-select-option [value]="ETipoProducto.Plato">Plato</ion-select-option>
-                        <ion-select-option [value]="ETipoProducto.Postre">Postre</ion-select-option>
-                    </ion-select>
-                </ion-item>
-                @if(productoForm.get('tipoProducto')?.invalid && productoForm.get('tipoProducto')?.touched) {
-                    <div class="text-danger">Tipo de producto inválido</div>
-                }
-
-                <div class="camera ion-text-center">
-                    <ion-fab-button (click)="takePicture()">
-                        <span class="material-icons">photo_camera</span>
-                    </ion-fab-button>
-                    <div class="image-preview-container">
-                        <ion-grid>
-                            <ion-row>
-                                <ion-col size="4" *ngFor="let imagenCtrl of imagenes.controls; let i = index">
-                                    <div class="image-preview">
-                                        <img [src]="imagenesPreview[i] ? imagenesPreview[i] : 'assets/producto-placeholder.jpg'" 
-                                            alt="preview" width="120" height="80">
-                                    </div>
-                                </ion-col>
-                            </ion-row>
-                        </ion-grid>
-                    </div>
-                </div>
-                @if(imagenes.invalid && productoForm.touched) {
-                    <div class="text-danger">Tenés que cargar las 3 imágenes</div>
-                }
-
-                <ion-button type="submit" color="primary" expand="block" class="boton-agregar">
-                    <span class="material-icons">add</span>
-                    Guardar producto
-                </ion-button>
-            </form>
-
-        </ion-card>
+                <ion-card class=" custom-bg">
+                     <ion-card-content>
+                        <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()" class="ion-padding">
+    
+                            <div class="titulo-modal ion-text-center">Alta producto</div>
+    
+                            <ion-item class="custom-item">
+                                <ion-input 
+                                    formControlName="nombre" 
+                                    label="Nombre" 
+                                    labelPlacement="floating" 
+                                    placeholder="Ingrese nombre del producto">
+                                </ion-input>
+                            </ion-item>
+                            @if(productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched) {
+                                <div class="text-danger">El nombre es obligatorio</div>
+                            }
+    
+                            <ion-item class="custom-item">
+                                <ion-textarea 
+                                    formControlName="descripcion" 
+                                    label="Descripción" 
+                                    labelPlacement="floating" 
+                                    placeholder="Ingrese una descripción"
+                                    rows="4">
+                                </ion-textarea>
+                            </ion-item>
+                            @if(productoForm.get('descripcion')?.invalid && productoForm.get('descripcion')?.touched) {
+                                <div class="text-danger">La descripción es obligatoria</div>
+                            }
+    
+                            <ion-item class="custom-item">
+                                <ion-input 
+                                    formControlName="precio" 
+                                    type="number" 
+                                    label="Precio" 
+                                    labelPlacement="floating" 
+                                    placeholder="Ingrese precio">
+                                </ion-input>
+                            </ion-item>
+                            @if(productoForm.get('precio')?.errors?.['required'] && productoForm.get('precio')?.touched) {
+                                <div class="text-danger">El precio es obligatorio</div>
+                            }
+                            @if(productoForm.get('precio')?.errors?.['min'] && productoForm.get('precio')?.touched) {
+                                <div class="text-danger">El precio debe ser mayor o igual a 0</div>
+                            }
+    
+                            <ion-item class="custom-item">
+                                <ion-input 
+                                    formControlName="tiempoElaboracion" 
+                                    type="number" 
+                                    label="Tiempo de elaboración (minutos)" 
+                                    labelPlacement="floating" 
+                                    placeholder="Ingrese tiempo de elaboración">
+                                </ion-input>
+                            </ion-item>
+                            @if(productoForm.get('tiempoElaboracion')?.errors?.['required'] && productoForm.get('tiempoElaboracion')?.touched) {
+                                <div class="text-danger">El tiempo de elaboración es obligatorio</div>
+                            }
+                            @if(productoForm.get('tiempoElaboracion')?.errors?.['min'] && productoForm.get('tiempoElaboracion')?.touched) {
+                                <div class="text-danger">El tiempo de elaboración debe ser mayor o igual a 1</div>
+                            }
+    
+                            <ion-item class="custom-item">
+                                <ion-select 
+                                    formControlName="tipoProducto" 
+                                    label="Tipo de producto" 
+                                    label-placement="floating" 
+                                    placeholder="Seleccione tipo de producto">
+                                    <ion-select-option [value]="ETipoProducto.Plato">Plato</ion-select-option>
+                                    <ion-select-option [value]="ETipoProducto.Postre">Postre</ion-select-option>
+                                </ion-select>
+                            </ion-item>
+                            @if(productoForm.get('tipoProducto')?.invalid && productoForm.get('tipoProducto')?.touched) {
+                                <div class="text-danger">Tipo de producto inválido</div>
+                            }
+    
+                            <ion-fab-button (click)="takePicture()" class="boton-camara">
+                                <span class="material-icons">photo_camera</span>
+                            </ion-fab-button>
+                            <div class="camera ion-text-center">
+                                <div class="image-preview-container">
+                                    <ion-grid>
+                                        <ion-row>
+                                            <ion-col size="4" *ngFor="let imagenCtrl of imagenes.controls; let i = index">
+                                                <div class="image-preview">
+                                                    <img [src]="imagenesPreview[i] ? imagenesPreview[i] : 'assets/producto-placeholder.jpg'" 
+                                                        alt="preview" width="120" height="80">
+                                                </div>
+                                            </ion-col>
+                                        </ion-row>
+                                    </ion-grid>
+                                </div>
+                            </div>
+                            @if(imagenes.invalid && productoForm.touched) {
+                                <div class="text-danger">Tenés que cargar las 3 imágenes</div>
+                            }
+    
+                            <ion-button type="submit" color="primary" expand="block" class="boton-agregar">
+                                <span class="material-icons">add</span>
+                                Guardar producto
+                            </ion-button>
+                        </form>
+                     </ion-card-content>
+                
+    
+                </ion-card>
+            </section>
             <ng-toast class="toast"/>
             <app-spinner></app-spinner>
         </ion-content>
