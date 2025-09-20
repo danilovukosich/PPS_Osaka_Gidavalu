@@ -1,11 +1,14 @@
+import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import {
 	FormBuilder,
 	FormGroup,
+	FormsModule,
 	ReactiveFormsModule,
 	Validators,
 } from "@angular/forms";
 import { Router } from "@angular/router";
+import { Photo } from "@capacitor/camera";
 import {
 	IonContent,
 	IonItem,
@@ -16,11 +19,12 @@ import {
 	IonInput,
 	IonButton,
 	IonCard,
-	IonCardHeader,
-} from "@ionic/angular/standalone";
+	IonCardHeader, IonFabButton } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
 import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { AuthService } from "src/app/services/auth-service";
+import { ClientesService } from "src/app/services/clientes-service";
+import { PhotoService } from "src/app/services/photo-service";
 import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
 
@@ -28,7 +32,7 @@ import { SupabaseService } from "src/app/services/supabase-service";
 	selector: "app-register",
 	templateUrl: "./register.page.html",
 	styleUrls: ["./register.page.scss"],
-	imports: [
+	imports: [IonFabButton, 
 		IonCardHeader,
 		IonCard,
 		IonContent,
@@ -37,34 +41,41 @@ import { SupabaseService } from "src/app/services/supabase-service";
 		IonInput,
 		IonButton,
 		ReactiveFormsModule,
+		FormsModule,
+		CommonModule
 	],
 })
 export class RegisterPage {
 	registerForm: FormGroup;
 	selectedImageName: string | null = null;
+	protected imageSelected?: Photo;
+	protected imagePreviewUrl: string | null = null;
 
 	constructor(
 		private fb: FormBuilder,
 		private router: Router,
 		private toast: NgToastService,
-		private auth: AuthService,
-		private spinner: SpinnerService
+		private clientesService: ClientesService,
+		private spinner: SpinnerService,
+		private photo: PhotoService
 	) {
 		this.registerForm = this.fb.group({
-			name: ["", Validators.required],
-			age: ["", [Validators.required, Validators.min(1)]],
-			email: ["", [Validators.required, Validators.email]],
-			password: ["", Validators.required],
-			image: [null],
+		nombres: ["", Validators.required],
+		apellidos: ["", Validators.required],
+		numeroDocumento: ["", Validators.required],
+		email: ["", [Validators.required, Validators.email]],
+		password: ["", Validators.required],
+		foto: [null, Validators.required]
 		});
 	}
 
-	onFileSelected(event: Event) {
-		const input = event.target as HTMLInputElement;
-		if (input.files && input.files.length > 0) {
-			const file = input.files[0];
-			this.registerForm.patchValue({ image: file });
-			this.selectedImageName = file.name;
+	protected async takePicture(): Promise<void> {
+		const image = await this.photo.takePhoto();
+
+		if (image.webPath) {
+			this.imagePreviewUrl = image.webPath;
+			this.registerForm.get("foto")?.setValue(image.webPath);
+			this.imageSelected = image;
 		}
 	}
 
@@ -77,9 +88,8 @@ export class RegisterPage {
 			this.spinner.show();
 			if (this.registerForm.valid) {
 				const formData = this.registerForm.value;
-				const data = await this.auth.register(formData, ERolUsuario.ClienteRegistrado);
+				const data = await this.clientesService.crearClienteRegistrado(formData, this.imageSelected!);
 				this.toast.success("Usuario registrado!");
-				console.log("data en componente: " + data);
 
 				localStorage.setItem("user", JSON.stringify(data));
 				this.registerForm.reset();

@@ -16,6 +16,7 @@ export class AuthService {
 	}
 
 	async register(formData: any, rol: ERolUsuario) {
+		
 		return await this.supabaseService.registrarse(
 			formData.email,
 			formData.password,
