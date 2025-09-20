@@ -3,20 +3,27 @@
 
 
     <!-- CLIENTE -->
-    <ion-card class="ion-padding card-reserva">
+    <section class="qr-container">
+        <div>
+            <img class="imagen"
+                src="assets/images/qr-image.png"
+                alt="descripcion"
+                width="280"
+            />
+            <ion-button size="medium" color="primary" (click)="escanearQrEntrada()" class="boton-escaneo">
+                Escaneá aquí
+            </ion-button>
+            <div class="texto-boton">
+                Escaneá los codigos QR del local.
+            </div>
+        </div>
+    </section>
+    <!-- <ion-card class="ion-padding card-escaneo">
         <ion-card-title class="titulo-app">Escanear Qrs</ion-card-title>
          <ion-card-content>
-                <div>
-                    <ion-button size="large" color="primary" (click)="escanearQrEntrada()">
-                        <span class="material-icons">qr_code_scanner</span>
-                    </ion-button>
-                    <div class="texto-boton">
-                        Escaneá los codigos QR desde aqui.
-                    </div>
-                </div>
          </ion-card-content>
 
-    </ion-card>
+    </ion-card> -->
     
 
 </div>
