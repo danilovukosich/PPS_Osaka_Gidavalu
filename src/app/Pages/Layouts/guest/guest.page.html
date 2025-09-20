@@ -5,9 +5,9 @@
 				<div class="titulo-app">Osaka</div>
 				<div>
 					<ion-buttons>
-						<ion-button (click)="goTo('/register')">
+						<!-- <ion-button (click)="goTo('/register')">
 							<span class="material-icons">person_add</span>
-						</ion-button>
+						</ion-button> -->
 
 						<ion-button (click)="goTo('/login')">
 							<span class="material-icons">login</span>
@@ -48,15 +48,18 @@
                 <div>
                     Registrate como cliente
                 </div>
-				<ion-button (click)="goTo('/register')">
+                
+                <ion-button size="large" (click)="goTo('/register')">
                     <span class="material-icons">person_add</span>
                 </ion-button>
+				
 			</div>
 			<div class="registro-container">
                 <div>
                     Registrate como anonimo
                 </div>
-				<ion-button (click)="goTo('/register')">
+                
+                <ion-button size="large" (click)="goTo('/register')">
                     <span class="material-icons">no_accounts</span>
                 </ion-button>
 			</div>
