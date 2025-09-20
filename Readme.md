@@ -95,7 +95,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 ## 📸 Codigos QRs <a name = "qrs"></a>
 
 ### Qr De ingreso al local
-<img width="400" height="400" height="1254" alt="qr-code" src="https://github.com/user-attachments/assets/65080ddd-7072-4080-945f-dc094a8bf5b0" />
+<img width="280" height="280"  alt="qr-code" src="https://github.com/user-attachments/assets/65080ddd-7072-4080-945f-dc094a8bf5b0" />
 
 
 ---
