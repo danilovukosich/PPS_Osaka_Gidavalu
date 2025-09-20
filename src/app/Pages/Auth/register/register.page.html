@@ -12,53 +12,50 @@
 
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
 
-				<div lines="none" class="ion-margin-top ion-text-center">
-					<ion-label>
-						<p>Podés escanear el <strong>QR de tu DNI</strong> para completar datos automáticamente</p>
-					</ion-label>
-				</div>
+				
 
 				<div class="ion-text-center ion-margin-bottom">
 				<ion-button color="primary" (click)="scanDniQr()">
-					<ion-icon name="qr-code-outline" slot="start"></ion-icon>
-					Escanear DNI
+					<span class="material-symbols-outlined">
+                        barcode_scanner
+                    </span>
+                    <div class="texto-boton-escaneo">
+                        Escanear DNI
+                    </div>
 				</ion-button>
 				</div>
 				<ion-item  class="custom-item">
-					<ion-label position="floating">Nombres</ion-label>
-					<ion-input formControlName="nombres" type="text"></ion-input>
+					<ion-input label="Nombres" labelPlacement="floating" formControlName="nombres" type="text"></ion-input>
                 </ion-item >
 					@if(registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched) {
 					<div class="text-danger">Los nombres son obligatorios</div>
 					}
 
                 <ion-item class="custom-item">
-					<ion-label position="floating">Apellidos</ion-label>
-					<ion-input formControlName="apellidos" type="text"></ion-input>
+					<ion-input label="Apellidos" labelPlacement="floating" formControlName="apellidos" type="text"></ion-input>
                 </ion-item>
 					@if(registerForm.get('apellidos')?.invalid && registerForm.get('apellidos')?.touched) {
 					<div class="text-danger">Los apellidos son obligatorios</div>
 					}
 
                 <ion-item class="custom-item">
-					<ion-label position="floating">Número de Documento</ion-label>
-					<ion-input formControlName="numeroDocumento" type="text"></ion-input>
+					
+					<ion-input label="Número de Documento" labelPlacement="floating"  formControlName="numeroDocumento" type="text"></ion-input>
                 </ion-item>
 					@if(registerForm.get('numeroDocumento')?.invalid && registerForm.get('numeroDocumento')?.touched) {
 					<div class="text-danger">El número de documento es obligatorio</div>
 					}
 
                 <ion-item class="custom-item">
-					<ion-label position="floating">Correo</ion-label>
-					<ion-input formControlName="email" type="email"></ion-input>
+				
+					<ion-input label="Correo" labelPlacement="floating" formControlName="email" type="email"></ion-input>
                 </ion-item>
 					@if(registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
 					<div class="text-danger">Correo inválido</div>
 					}
 
                 <ion-item class="custom-item">
-					<ion-label position="floating">Clave</ion-label>
-					<ion-input formControlName="password" type="password"></ion-input>
+					<ion-input label="Clave" labelPlacement="floating" formControlName="password" type="password"></ion-input>
                 </ion-item>
 					@if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
 					<div class="text-danger">La contraseña es obligatoria</div>

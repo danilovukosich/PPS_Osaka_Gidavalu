@@ -68,7 +68,6 @@ export class QrService {
     } 
     catch (error:any) {
         console.log(error);
-        this.toast.danger(`Se produjo un error leyendo el código QR: ${error.message}`);
         throw error;
     }
   }
