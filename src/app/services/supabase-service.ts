@@ -89,7 +89,10 @@ export class SupabaseService {
 	}
 
 	async insertarMultiples(objetos: any[], tabla: string) {
-		const { data, error } = await this.supabase.from(tabla).insert(objetos).select();
+		const { data, error } = await this.supabase
+			.from(tabla)
+			.insert(objetos)
+			.select();
 		if (error) {
 			console.error(error);
 			throw new Error(error.message);
@@ -97,27 +100,22 @@ export class SupabaseService {
 		return data;
 	}
 
+	//EJEMPLO DE USO
+	//await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
+	async actualizarPorId(tabla: string, id: number | string, cambios: any) {
+		let { data, error } = await this.supabase
+			.from(tabla)
+			.update(cambios)
+			.eq("id", id)
+			.select();
 
-    //EJEMPLO DE USO
-    //await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
-    async actualizarPorId(tabla: string, id: number | string, cambios: any) 
-    {
-        let { data, error } = await this.supabase
-            .from(tabla)
-            .update(cambios)
-            .eq("id", id)         
-            .select();
-
-        if (error) 
-        {
-            console.log(error);
-            throw new Error(error?.message);
-        }
-        else     
-        {
-            return data![0];
-        }
-    }
+		if (error) {
+			console.log(error);
+			throw new Error(error?.message);
+		} else {
+			return data![0];
+		}
+	}
 
 	async obtenerUsuarioLogueado() {
 		return await this.supabase.auth.getUser();
@@ -125,14 +123,18 @@ export class SupabaseService {
 
 	async obtenerRolUsuarioLogueado() {
 		let usuario = await this.obtenerUsuarioLogueado();
-		return this.parseRolUsuario(usuario.data.user!.user_metadata['displayName']);
+		return this.parseRolUsuario(
+			usuario.data.user!.user_metadata["displayName"]
+		);
 	}
 
 	parseRolUsuario(rol: string | number): ERolUsuario | undefined {
 		const num = typeof rol === "string" ? Number(rol) : rol;
 		return Object.values(ERolUsuario)
-			.filter(v => typeof v === "number")
-			.includes(num) ? num as ERolUsuario : undefined;
+			.filter((v) => typeof v === "number")
+			.includes(num)
+			? (num as ERolUsuario)
+			: undefined;
 	}
 
 	async obtenerTodos(tabla: string, query: string): Promise<any[]> {
@@ -146,7 +148,12 @@ export class SupabaseService {
 		return data;
 	}
 
-	async obtenerPorClave(clave: string, valor: string, query: string, tabla: string) {
+	async obtenerPorClave(
+		clave: string,
+		valor: string,
+		query: string,
+		tabla: string
+	) {
 		const { data, error } = await this.supabase
 			.from(tabla)
 			.select(query)
@@ -162,7 +169,12 @@ export class SupabaseService {
 	}
 
 	async obtenerPorId(tabla: string, query: string, id: number): Promise<any> {
-		return await this.obtenerPorClave(CLAVE_ID, id.toString(), query, tabla);
+		return await this.obtenerPorClave(
+			CLAVE_ID,
+			id.toString(),
+			query,
+			tabla
+		);
 	}
 
 	// Ejemplo de uso de order: .order('created_at', {ascending: false})
@@ -231,5 +243,9 @@ export class SupabaseService {
 		}
 
 		return true;
+	}
+
+	async registroAnonimoEnAuth() {
+		return await this.supabase.auth.signInAnonymously();
 	}
 }

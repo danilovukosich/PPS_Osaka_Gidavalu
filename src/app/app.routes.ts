@@ -31,6 +31,13 @@ export const routes: Routes = [
 			),
 	},
 	{
+		path: "cliente-anonimo",
+		loadComponent: () =>
+			import("./Pages/Auth/cliente-anonimo/cliente-anonimo.page").then(
+				(m) => m.ClienteAnonimoPage
+			),
+	},
+	{
 		path: "home",
 		loadComponent: () =>
 			import("./Pages/Layouts/home/home.page").then((m) => m.HomePage),
@@ -45,9 +52,9 @@ export const routes: Routes = [
 			{
 				path: "productos",
 				loadComponent: () =>
-					import(
-						"./components/productos/productos.component"
-					).then((m) => m.ProductosComponent),
+					import("./components/productos/productos.component").then(
+						(m) => m.ProductosComponent
+					),
 			},
 			{
 				path: "mesas",
@@ -63,7 +70,6 @@ export const routes: Routes = [
 						(m) => m.UsuariosComponent
 					),
 			},
-            
 		],
 	},
 
