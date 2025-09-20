@@ -32,3 +32,39 @@
 .text-danger {
 	color: rgb(223, 100, 100);
 }
+
+.camera {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* espacio entre botón y preview */
+  margin-top: 1.5rem;
+
+  ion-fab-button {
+    --background: var(--ion-color-secondary); /* colorcito acorde */
+    --box-shadow: none;
+    width: 50px;
+    height: 50px;
+  }
+
+  .image-preview {
+    border: 2px dashed var(--ion-color-medium); /* borde tipo placeholder */
+    border-radius: 8px;
+    overflow: hidden;
+    width: 120px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafafa;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+
+    &.not-blank {
+      border: none;
+    }
+  }
+}
