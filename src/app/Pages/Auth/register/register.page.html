@@ -56,8 +56,8 @@
 					<ion-fab-button (click)="takePicture()">
 						<span class="material-icons">photo_camera</span>
 					</ion-fab-button>
-					<div class="image-preview">
-						<img [ngClass]="{'not-blank': imagePreviewUrl}" [src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'" alt="" width="120" height="80" >
+					<div class="image-preview" [ngClass]="{'not-blank': imagePreviewUrl}">
+						<img [src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'" alt="">
 					</div>
 
 					<div class="custom-item-photo "></div>
