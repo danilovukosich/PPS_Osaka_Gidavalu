@@ -63,7 +63,6 @@ export class ClientesService {
 
 			const cliente: Cliente = {
 				email: formData.email,
-				esAnonimo: false,
 				estadoAprobacion: undefined,
 				id: userId,
 				numeroDocumento: formData.numeroDocumento,

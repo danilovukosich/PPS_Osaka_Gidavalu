@@ -246,20 +246,24 @@ export class SupabaseService {
 	}
 
 	async registroAnonimoEnAuth() {
-		return await this.supabase.auth.signInAnonymously();
+		return await this.supabase.auth.signInAnonymously({
+			options: {
+				data: {
+					displayName: ERolUsuario.ClienteAnonimo,
+				},
+			},
+		});
 	}
 
+	async existeReservaActiva(clienteId: string): Promise<boolean> {
+		const { data, error } = await this.supabase
+			.from("reservas")
+			.select("id")
+			.eq("clienteId", clienteId)
+			.in("estado", [1, 2]);
 
-    async existeReservaActiva(clienteId: string): Promise<boolean> {
-        const { data, error } = await this.supabase
-            .from('reservas')
-            .select('id')
-            .eq('clienteId', clienteId)
-            .in('estado', [1, 2]);
+		if (error) throw error;
 
-        if (error) throw error;
-
-        return data.length > 0;
-    }
-    
+		return data.length > 0;
+	}
 }

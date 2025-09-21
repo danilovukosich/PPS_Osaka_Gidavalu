@@ -63,6 +63,45 @@
 								<div class="titulo-modal ion-text-center">
 									Alta empleado
 								</div>
+
+								<ion-item class="custom-item">
+									<ion-input
+										formControlName="email"
+										label="Email"
+										labelPlacement="floating"
+										placeholder="Ingrese email"
+										type="string"
+									></ion-input>
+								</ion-item>
+								@if(empleadoForm.get('email')?.invalid &&
+								empleadoForm.get('email')?.touched) {
+								<div class="text-danger">Email inválido</div>
+								}
+
+								<ion-item class="custom-item">
+									<ion-input
+										formControlName="password"
+										label="Contraseña"
+										labelPlacement="floating"
+										placeholder="Ingrese contraseña"
+										type="string"
+									></ion-input>
+								</ion-item>
+								@if(empleadoForm.get('password')?.invalid &&
+								empleadoForm.get('password')?.touched) {
+								<div class="text-danger">
+									Contraseña inválida
+								</div>
+								}
+
+								<hr
+									style="
+										border: none;
+										border-top: 2px solid orange;
+										margin: 16px 0;
+									"
+								/>
+
 								<ion-item class="custom-item">
 									<ion-input
 										formControlName="apellidos"
@@ -135,20 +174,6 @@
 								&& empleadoForm.get('numeroDocumento')?.touched)
 								{
 								<div class="text-danger">DNI inválido</div>
-								}
-
-								<ion-item class="custom-item">
-									<ion-input
-										formControlName="email"
-										label="Email"
-										labelPlacement="floating"
-										placeholder="Ingrese email"
-										type="string"
-									></ion-input>
-								</ion-item>
-								@if(empleadoForm.get('email')?.invalid &&
-								empleadoForm.get('email')?.touched) {
-								<div class="text-danger">Email inválido</div>
 								}
 
 								<ion-item class="custom-item">

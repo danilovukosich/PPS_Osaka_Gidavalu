@@ -64,20 +64,19 @@ export const routes: Routes = [
 					),
 			},
 			{
-				path: "usuarios",
+				path: "empleados",
 				loadComponent: () =>
-					import("./components/usuarios/usuarios.component").then(
-						(m) => m.UsuariosComponent
+					import("./components/empleados/empleados.component").then(
+						(m) => m.EmpleadosComponent
 					),
 			},
-            {
-                path: "ingreso-cliente",
-                loadComponent: () =>
-                    import("./components/ingreso-cliente/ingreso-cliente.component").then(
-                        (m) => m.IngresoClienteComponent
-                    ),
-            },
-
+			{
+				path: "ingreso-cliente",
+				loadComponent: () =>
+					import(
+						"./components/ingreso-cliente/ingreso-cliente.component"
+					).then((m) => m.IngresoClienteComponent),
+			},
 		],
 	},
 
