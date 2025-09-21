@@ -1,8 +1,6 @@
 import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { EPerfilEmpleado } from "src/app/enums/EPerfilEmpleado";
 import { EmpleadoCompleto } from "../../models/empleado-completo";
-import { Usuario } from "../../models/usuario";
-import { Empleado } from "../../models/empleado";
 import { CommonModule } from "@angular/common";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
@@ -12,18 +10,11 @@ import {
 	ReactiveFormsModule,
 	Validators,
 } from "@angular/forms";
-import {
-	Camera,
-	CameraResultType,
-	CameraSource,
-	Photo,
-} from "@capacitor/camera";
+import { Photo } from "@capacitor/camera";
 import {
 	IonContent,
 	IonFab,
-	IonFabList,
 	IonFabButton,
-	IonIcon,
 	IonInput,
 	IonItem,
 	IonModal,
@@ -35,17 +26,13 @@ import {
 	IonAvatar,
 	IonLabel,
 	IonList,
-	IonNote,
 	IonCard,
-	IonCardHeader,
 	IonSelect,
 	IonSelectOption,
 	IonCardContent,
 	IonToggle,
 } from "@ionic/angular/standalone";
 import { NgToastComponent, NgToastService } from "ng-angular-popup";
-import { TABLA_EMPLEADOS } from "src/app/constantes";
-import { TABLA_USUARIOS } from "src/app/constantes";
 import { PhotoService } from "src/app/services/photo-service";
 import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
@@ -53,9 +40,9 @@ import { SpinnerComponent } from "../spinner/spinner.component";
 import { EmpleadoService } from "src/app/services/empleado-service";
 
 @Component({
-	selector: "app-usuarios",
-	templateUrl: "./usuarios.component.html",
-	styleUrls: ["./usuarios.component.scss"],
+	selector: "app-empleados",
+	templateUrl: "./empleados.component.html",
+	styleUrls: ["./empleados.component.scss"],
 	imports: [
 		IonToggle,
 		IonCard,
@@ -83,7 +70,7 @@ import { EmpleadoService } from "src/app/services/empleado-service";
 		SpinnerComponent,
 	],
 })
-export class UsuariosComponent implements OnInit {
+export class EmpleadosComponent implements OnInit {
 	@ViewChild(IonModal) modal!: IonModal;
 
 	empleadoForm: FormGroup;
@@ -109,6 +96,7 @@ export class UsuariosComponent implements OnInit {
 			perfilEmpleado: ["", Validators.required],
 			numeroDocumento: ["", Validators.required],
 			email: ["", [Validators.required, Validators.email]],
+			password: ["", Validators.required],
 			cuil: ["", Validators.required],
 			foto: ["", Validators.required],
 		});
@@ -143,6 +131,7 @@ export class UsuariosComponent implements OnInit {
 				perfilEmpleado,
 				numeroDocumento,
 				email,
+				password,
 				cuil,
 			} = this.empleadoForm.value;
 			const date = new Date();
@@ -170,10 +159,12 @@ export class UsuariosComponent implements OnInit {
 
 			const data = await this.empleadoService.altaEmpleado(
 				empleado,
-				"123123"
+				password
 			);
 
 			this.toast.success("Empleado creado!");
+			this.empleados =
+				await this.empleadoService.obtenerTodosLosEmpleados();
 
 			this.cancel();
 		} catch (error) {
@@ -191,6 +182,7 @@ export class UsuariosComponent implements OnInit {
 			perfilEmpleado: "",
 			numeroDocumento: "",
 			email: "",
+			password: "",
 			cuil: "",
 			foto: "",
 		});
