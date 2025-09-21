@@ -17,13 +17,9 @@ import {
   IonButton,
   IonCardHeader,
   IonCard,
-  IonCardTitle,
-  IonCardSubtitle,
-  IonCardContent,
   IonMenu,
-  IonButtons,
-  IonMenuButton,
   IonAvatar,
+  IonMenuToggle,
 } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 // import { SpinnerService } from 'src/app/services/spinner-service';
@@ -31,6 +27,7 @@ import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
+import { NombreRolPipe } from 'src/app/pipes/nombre-rol-pipe';
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -50,10 +47,10 @@ import { ERolUsuario } from 'src/app/enums/ERolUsuario';
     IonMenu,
     IonToolbar,
     IonButton,
-    IonButtons,
-    IonMenuButton,
     IonLabel,
     IonAvatar,
+    IonMenuToggle,
+    NombreRolPipe,
   ],
 })
 export class LoginPage implements OnInit {
@@ -62,11 +59,18 @@ export class LoginPage implements OnInit {
 
   public users = [
     {
+      email: 'mormont@yopmail.com',
+      password: '123456',
+      src: 'assets/mormont.jpg',
+      nombre: 'Jeor Mormont',
+      rol: ERolUsuario.Duenio,
+    },
+    {
       email: 'jonsnow@yopmail.com',
       password: '123456',
       src: 'assets/jonsnow.jpg',
       nombre: 'Jon Snow',
-      rol: ERolUsuario.Duenio,
+      rol: ERolUsuario.Supervisor,
     },
     {
       email: 'leomessi@yopmail.com',
@@ -165,12 +169,12 @@ export class LoginPage implements OnInit {
     });
   }
 
-  usuariosPorRol(rol: ERolUsuario) {
-    return this.users.filter((u) => u.rol === rol);
+  usuariosPorRol(roles: ERolUsuario[]) {
+    return this.users.filter((u) => roles.includes(u.rol));
   }
 
-  onAutocompletar(index: number, rol: ERolUsuario) {
-    const user = this.usuariosPorRol(rol)[index];
+  onAutocompletar(index: number, roles: ERolUsuario[]) {
+    const user = this.usuariosPorRol(roles)[index];
     this.loginForm.patchValue({
       email: user.email,
       password: user.password,

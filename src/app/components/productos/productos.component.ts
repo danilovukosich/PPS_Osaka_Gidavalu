@@ -1,4 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -36,6 +41,7 @@ import { SpinnerService } from 'src/app/services/spinner-service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { PhotoService } from 'src/app/services/photo-service';
+import { IonicSlides } from '@ionic/angular';
 
 @Component({
   selector: 'app-productos',
@@ -67,6 +73,7 @@ import { PhotoService } from 'src/app/services/photo-service';
     NgToastComponent,
     CommonModule,
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ProductosComponent implements OnInit {
   protected imagenesPreview: string[] = [];
@@ -75,7 +82,7 @@ export class ProductosComponent implements OnInit {
   productoForm: FormGroup;
   protected imagePreviewUrl: string | null = null;
   ETipoProducto = ETipoProducto;
-
+  swiperModules = [IonicSlides];
   constructor(
     private fb: FormBuilder,
     private toast: NgToastService,
@@ -165,6 +172,7 @@ export class ProductosComponent implements OnInit {
       );
       this.productos.unshift(producto);
       this.toast.success('Producto creado!');
+      this.resetForm();
       this.modal.dismiss(null, 'success');
     } catch (err: any) {
       this.toast.danger(err.message);
@@ -216,5 +224,16 @@ export class ProductosComponent implements OnInit {
     } catch (err: any) {
       this.toast.danger(err);
     }
+  }
+
+  nextImage(producto: any) {
+    producto.currentIndex =
+      (producto.currentIndex + 1) % producto.imagenes.length;
+  }
+
+  prevImage(producto: any) {
+    producto.currentIndex =
+      (producto.currentIndex - 1 + producto.imagenes.length) %
+      producto.imagenes.length;
   }
 }
