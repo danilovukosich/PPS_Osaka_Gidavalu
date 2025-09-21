@@ -38,6 +38,8 @@ import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
 import { SpinnerComponent } from "../spinner/spinner.component";
 import { EmpleadoService } from "src/app/services/empleado-service";
+import { DniService, DatosDNI } from "../../services/dni-service";
+import { QrService } from "../../services/qr-service";
 
 @Component({
 	selector: "app-empleados",
@@ -88,7 +90,9 @@ export class EmpleadosComponent implements OnInit {
 		private supabaseService: SupabaseService,
 		private photoService: PhotoService,
 		private spinner: SpinnerService,
-		private empleadoService: EmpleadoService
+		private empleadoService: EmpleadoService,
+		private qrService: QrService,
+		private dniService: DniService
 	) {
 		this.empleadoForm = this.fb.group({
 			apellidos: ["", [Validators.required]],
@@ -198,6 +202,23 @@ export class EmpleadosComponent implements OnInit {
 			this.imagePreviewUrl = image.webPath;
 			this.empleadoForm.get("foto")?.setValue(image.webPath);
 			this.imageSelected = image;
+		}
+	}
+
+	async scanDniQr() {
+		try {
+			const dataDni = await this.qrService.scanQrRawValue();
+			if (dataDni == null && dataDni == undefined)
+				throw new Error("No se pudieron leer los datos del DNI. ");
+
+			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
+			this.empleadoForm.patchValue({
+				nombres: datosDNI.nombres,
+				apellidos: datosDNI.apellidos,
+				numeroDocumento: datosDNI.numeroDocumento,
+			});
+		} catch (err: any) {
+			this.toast.danger(err.message);
 		}
 	}
 }
