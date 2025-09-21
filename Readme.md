@@ -117,7 +117,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - La landing me gusta pero no tiene sentido el botón de la barra de navegación como cerrar sesión si no esta logueado en la app ✅
   - Los accesos rápidos del login los agrandaría y le pondría el icono de la app encima del formulario para que no quede tan vacía la pantalla ✅
   - En la home los textos agrandar las fuentes, lo de Bienvenido bajarlo un poco y no dejar tanto espacio libre ✅
-  - En productos las fotos se ven un poco chicas, por ahí podría haber un carrusel que sea mas grande y que sea vea una imagen por vez. La otra seria dejar una imagen y que si se hace clic en el producto nos lleve a otra pantalla con los datos bien grandes y ahí si el carrusel (Al estilo pedidos ya)
+  - En productos las fotos se ven un poco chicas, por ahí podría haber un carrusel que sea mas grande y que sea vea una imagen por vez. La otra seria dejar una imagen y que si se hace clic en el producto nos lleve a otra pantalla con los datos bien grandes y ahí si el carrusel (Al estilo pedidos ya) ✅
   - Mesas la veo OK, solo agrandarle un poco las fuentes.
   - Alta de mesa la veo OK solo centraría el formulario.
   - Empleados esta OK, solo agrandarle un poco las fuentes
