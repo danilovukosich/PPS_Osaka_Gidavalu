@@ -70,6 +70,14 @@ export const routes: Routes = [
 						(m) => m.UsuariosComponent
 					),
 			},
+            {
+                path: "ingreso-cliente",
+                loadComponent: () =>
+                    import("./components/ingreso-cliente/ingreso-cliente.component").then(
+                        (m) => m.IngresoClienteComponent
+                    ),
+            },
+
 		],
 	},
 

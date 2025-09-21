@@ -40,19 +40,23 @@ export class QrService {
   //     });
   // }
 
-  isSupported = false;
-
   async scanRedirectUrl(): Promise<void> {
     const data = await this.scanQrRawValue();
-    this.router.navigate([`/${data}`]);
+    if (data==null)
+    {
+        return;
+    }
+    this.router.navigate([`/home/${data}`]);
   }
+
+
 
   async scanQrRawValue() {
     const granted = await this.requestPermissions();
     if (!granted) 
     {
         this.presentAlert();
-        return;
+        return null;
     }
         
     try {
@@ -68,7 +72,10 @@ export class QrService {
     } 
     catch (error:any) {
         console.log(error);
-        throw error;
+        return null;
+    }
+    finally{
+        BarcodeScanner.stopScan();
     }
   }
 
@@ -85,4 +92,6 @@ export class QrService {
     });
     await alert.present();
   }
+
+
 }

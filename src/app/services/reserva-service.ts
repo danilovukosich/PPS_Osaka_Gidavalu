@@ -13,19 +13,38 @@ export class ReservaService {
     async realizarReserva(clienteId: string) 
     {
 
-        const reserva:Reserva = {
-            clienteId:clienteId,
-            mesaId:null,
-            estado:1
+        try {
+
+            const existe = await this.supabaseService.existeReservaActiva(clienteId);
+            if (existe) {
+                return false;
+            }
+
+            const reserva: Reserva = {
+                clienteId: clienteId,
+                mesaId: null,
+                estado: 1
+            }
+            
+            const data = await this.supabaseService.insertar(reserva, TABLA_RESERVAS);
+            return data;
+
+        } catch (error) {
+            return error;
         }
 
-        const data = await this.supabaseService.insertar(reserva, TABLA_RESERVAS);
 
     }
 
     async modificarReserva(reservaId: string, campos:any) 
     {
-        const data = await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
+        try {
+            
+            const data = await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
+            
+        } catch (error) {
+            throw error;
+        }
     }
 
     
