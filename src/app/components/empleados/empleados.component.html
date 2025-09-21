@@ -64,6 +64,20 @@
 									Alta empleado
 								</div>
 
+								<div class="ion-text-center ion-margin-bottom">
+									<ion-button
+										color="primary"
+										(click)="scanDniQr()"
+									>
+										<span class="material-symbols-outlined">
+											barcode_scanner
+										</span>
+										<div class="texto-boton-escaneo">
+											Escanear DNI
+										</div>
+									</ion-button>
+								</div>
+
 								<ion-item class="custom-item">
 									<ion-input
 										formControlName="email"
@@ -238,7 +252,7 @@
 							</form>
 						</ion-card-content>
 					</ion-card>
-
+					<div style="padding-top: 5%"></div>
 					<ng-toast class="toast" />
 					<app-spinner></app-spinner>
 				</section>
