@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
-import { FormsModule } from "@angular/forms";
+import { Component } from "@angular/core";
 import { Observable } from "rxjs";
 import { SpinnerService } from "src/app/services/spinner-service";
 
