@@ -1,0 +1,73 @@
+.container{
+    padding: 1.5rem;
+    height: 100%;
+        background-image: url("../../../assets/images/fondo-app.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        background-position: center; // centra la imagen
+}
+
+.osaka{
+    font-family: var(--ion-font-family-heading);
+    font-weight: 500;
+}
+
+.cards{
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+}
+
+.card-1{
+   height: 100%;
+    background-image: url("../../../assets/images/solicitar-mesa.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    display: flex;
+        flex-direction: column;
+        justify-content:right;
+}
+
+.card-2{
+    height: 100%;
+        background-image: url("../../../assets/images/ver-encuestas.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+}
+
+.card-wrap{
+    overflow: hidden;
+    height: 12rem;
+        border: 2px, solid var(--ion-text-color-step-100);
+        border-radius: 15px;
+        padding-top: 10px;
+        padding-left: 10px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        background-color: var(--ion-background-color);
+}
+
+.botones-1 {
+    margin-top: auto;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}
+
+.botones-2 {
+    margin-top: auto;
+    text-align: end;
+    padding-bottom: 10px;
+    padding-right: 20px;
+  
+}
+
+
+.titulo{
+    font-size: x-large;
+    font-weight: 500;
+    padding-bottom: 20px;
+}
+
+
+
+

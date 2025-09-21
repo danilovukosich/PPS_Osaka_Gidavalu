@@ -248,4 +248,18 @@ export class SupabaseService {
 	async registroAnonimoEnAuth() {
 		return await this.supabase.auth.signInAnonymously();
 	}
+
+
+    async existeReservaActiva(clienteId: string): Promise<boolean> {
+        const { data, error } = await this.supabase
+            .from('reservas')
+            .select('id')
+            .eq('clienteId', clienteId)
+            .in('estado', [1, 2]);
+
+        if (error) throw error;
+
+        return data.length > 0;
+    }
+    
 }
