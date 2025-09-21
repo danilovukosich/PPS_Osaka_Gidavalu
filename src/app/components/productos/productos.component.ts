@@ -1,6 +1,38 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonContent, IonFab, IonFabButton, IonInput, IonItem, IonModal, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonCard, IonCardHeader, IonSelectOption, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol, IonTextarea } from "@ionic/angular/standalone";
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonInput,
+  IonItem,
+  IonModal,
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonButton,
+  IonTitle,
+  IonCard,
+  IonCardHeader,
+  IonSelectOption,
+  IonCardTitle,
+  IonCardContent,
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonTextarea,
+} from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
 import { Producto } from 'src/app/models/Producto';
@@ -9,47 +41,77 @@ import { SpinnerService } from 'src/app/services/spinner-service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { PhotoService } from 'src/app/services/photo-service';
+import { IonicSlides } from '@ionic/angular';
 
 @Component({
   selector: 'app-productos',
   templateUrl: './productos.component.html',
   styleUrls: ['./productos.component.scss'],
-  imports: [IonTextarea, IonCol, IonRow, IonGrid, IonCardContent, IonCardTitle, IonCardHeader, IonCard, IonTitle, IonButton, IonButtons, IonToolbar, IonHeader, IonItem, IonInput, IonFabButton, IonFab, IonContent, IonModal, IonSelectOption, ReactiveFormsModule, SpinnerComponent, NgToastComponent, CommonModule]
+  imports: [
+    IonTextarea,
+    IonCol,
+    IonRow,
+    IonGrid,
+    IonCardContent,
+    IonCardTitle,
+    IonCardHeader,
+    IonCard,
+    IonTitle,
+    IonButton,
+    IonButtons,
+    IonToolbar,
+    IonHeader,
+    IonItem,
+    IonInput,
+    IonFabButton,
+    IonFab,
+    IonContent,
+    IonModal,
+    IonSelectOption,
+    ReactiveFormsModule,
+    SpinnerComponent,
+    NgToastComponent,
+    CommonModule,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class ProductosComponent  implements OnInit {
-
+export class ProductosComponent implements OnInit {
   protected imagenesPreview: string[] = [];
   protected productos: Producto[] = [];
   @ViewChild(IonModal) modal!: IonModal;
   productoForm: FormGroup;
   protected imagePreviewUrl: string | null = null;
   ETipoProducto = ETipoProducto;
-
-  constructor(private fb: FormBuilder, private toast: NgToastService, private spinner: SpinnerService, private productosService: ProductosService, private photo: PhotoService) {
+  swiperModules = [IonicSlides];
+  constructor(
+    private fb: FormBuilder,
+    private toast: NgToastService,
+    private spinner: SpinnerService,
+    private productosService: ProductosService,
+    private photo: PhotoService
+  ) {
     this.productoForm = this.fb.group({
-			nombre: ["", Validators.required],
-			descripcion: ["", Validators.required],
-			precio: [null, [Validators.required, Validators.min(0)]],
-			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
-		  imagenes: this.fb.array([
+      nombre: ['', Validators.required],
+      descripcion: ['', Validators.required],
+      precio: [null, [Validators.required, Validators.min(0)]],
+      tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
+      imagenes: this.fb.array([
         this.fb.control(null, Validators.required),
         this.fb.control(null, Validators.required),
-        this.fb.control(null, Validators.required)
+        this.fb.control(null, Validators.required),
       ]),
       tipoProducto: [0, Validators.required],
-		});
+    });
   }
 
   async ngOnInit() {
     try {
       this.spinner.show();
       this.productos = await this.productosService.obtenerTodosProductos();
-    }
-    catch (err: any) {
-      this.toast.danger("No se pudieron obtener los productos: " + err.message);
+    } catch (err: any) {
+      this.toast.danger('No se pudieron obtener los productos: ' + err.message);
       console.log(err);
-    }
-    finally {
+    } finally {
       this.spinner.hide();
     }
   }
@@ -62,13 +124,13 @@ export class ProductosComponent  implements OnInit {
   get imagenes(): FormArray {
     return this.productoForm.get('imagenes') as FormArray;
   }
-  
+
   resetForm() {
     this.productoForm.patchValue({
-      nombre: "",
-      descripcion: "",
-      precio: "",
-      tiempoElaboracion: "",
+      nombre: '',
+      descripcion: '',
+      precio: '',
+      tiempoElaboracion: '',
     });
     this.limpiarImagenes();
 
@@ -86,70 +148,92 @@ export class ProductosComponent  implements OnInit {
   }
 
   async guardarProducto() {
-    if (this.productoForm.invalid){
-      
+    if (this.productoForm.invalid) {
       console.log(this.productoForm.value);
       this.productoForm.markAllAsTouched();
-      this.toast.danger("Por favor, revisá todos los campos");
+      this.toast.danger('Por favor, revisá todos los campos');
       return;
     }
     try {
       this.spinner.show();
-      const {nombre, descripcion, precio ,tiempoElaboracion, tipoProducto} = this.productoForm.value;
-      
-      let producto: Producto = this.mapProductoFromDatos(nombre, descripcion, precio ,tiempoElaboracion, tipoProducto);
-      producto = await this.productosService.crearProducto(producto, this.imagenes);
+      const { nombre, descripcion, precio, tiempoElaboracion, tipoProducto } =
+        this.productoForm.value;
+
+      let producto: Producto = this.mapProductoFromDatos(
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto
+      );
+      producto = await this.productosService.crearProducto(
+        producto,
+        this.imagenes
+      );
       this.productos.unshift(producto);
-      this.toast.success("Producto creado!");
+      this.toast.success('Producto creado!');
+      this.resetForm();
       this.modal.dismiss(null, 'success');
-    }
-    catch (err: any)
-    {
+    } catch (err: any) {
       this.toast.danger(err.message);
       console.log(err);
-    }
-    finally {
+    } finally {
       this.spinner.hide();
     }
   }
 
   mapProductoFromForm(form: any): Producto {
     return {
-        nombre: form.get('nombre')!.value,
-        descripcion: form.get('descripcion')!.value,
-        precio: form.get('precio')!.value,
-        tiempoElaboracion: form.get('tiempoElaboracion')!.value,
-        id: undefined,
-        created_at: undefined,
-        imagenes: [],
-        tipoProducto: form.get('tipoProducto')!.value
-      };
-    }
+      nombre: form.get('nombre')!.value,
+      descripcion: form.get('descripcion')!.value,
+      precio: form.get('precio')!.value,
+      tiempoElaboracion: form.get('tiempoElaboracion')!.value,
+      id: undefined,
+      created_at: undefined,
+      imagenes: [],
+      tipoProducto: form.get('tipoProducto')!.value,
+    };
+  }
 
-  mapProductoFromDatos(nombre: any,descripcion: any,precio: any,tiempoElaboracion: any, tipoProducto: any): Producto {
+  mapProductoFromDatos(
+    nombre: any,
+    descripcion: any,
+    precio: any,
+    tiempoElaboracion: any,
+    tipoProducto: any
+  ): Producto {
     return {
-        nombre: nombre,
-        descripcion: descripcion,
-        precio: precio,
-        tiempoElaboracion: tiempoElaboracion,
-        id: undefined,
-        created_at: undefined,
-        imagenes: [],
-        tipoProducto: tipoProducto
-      };
-    }
+      nombre: nombre,
+      descripcion: descripcion,
+      precio: precio,
+      tiempoElaboracion: tiempoElaboracion,
+      id: undefined,
+      created_at: undefined,
+      imagenes: [],
+      tipoProducto: tipoProducto,
+    };
+  }
 
   async takePicture(index: number) {
     try {
       const image = await this.photo.takePhoto();
-  
+
       if (!image) return;
       this.imagenes.at(index).setValue(image);
       this.imagenesPreview[index] = image.webPath!;
-    }
-    catch(err: any) {
+    } catch (err: any) {
       this.toast.danger(err);
     }
   }
-}
 
+  nextImage(producto: any) {
+    producto.currentIndex =
+      (producto.currentIndex + 1) % producto.imagenes.length;
+  }
+
+  prevImage(producto: any) {
+    producto.currentIndex =
+      (producto.currentIndex - 1 + producto.imagenes.length) %
+      producto.imagenes.length;
+  }
+}
