@@ -12,14 +12,11 @@ import { Photo } from "@capacitor/camera";
 import {
 	IonContent,
 	IonItem,
-	IonHeader,
-	IonTitle,
-	IonToolbar,
 	IonLabel,
 	IonInput,
 	IonButton,
 	IonCard,
-	IonCardHeader, IonFabButton, IonIcon } from "@ionic/angular/standalone";
+	IonFabButton } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
 import { ClientesService } from "src/app/services/clientes-service";
 import { DatosDNI, DniService } from "src/app/services/dni-service";
@@ -31,7 +28,7 @@ import { SpinnerService } from "src/app/services/spinner-service";
 	selector: "app-register",
 	templateUrl: "./register.page.html",
 	styleUrls: ["./register.page.scss"],
-	imports: [IonIcon, IonFabButton, 
+	imports: [ IonFabButton, 
 		IonCard,
 		IonContent,
 		IonItem,

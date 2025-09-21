@@ -243,4 +243,18 @@ export class SupabaseService {
       },
     });
   }
+
+
+    async existeReservaActiva(clienteId: string): Promise<boolean> {
+        const { data, error } = await this.supabase
+            .from('reservas')
+            .select('id')
+            .eq('clienteId', clienteId)
+            .in('estado', [1, 2]);
+
+        if (error) throw error;
+
+        return data.length > 0;
+    }
+    
 }

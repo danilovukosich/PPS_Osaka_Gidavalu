@@ -2,8 +2,8 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+    overflow: auto;
 	/* centra verticalmente */
-	height: 100%;
 	background-image: url("../../../../assets/images/fondo-app.png");
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 1rem; /* espacio entre botón y preview */
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 
   ion-fab-button {
     --background: var(--ion-color-secondary); /* colorcito acorde */
@@ -74,4 +74,9 @@
     display: flex;
     align-items: center;
     text-align: center;
+}
+
+
+.texto-boton-escaneo{
+    padding-left: 1rem;
 }
