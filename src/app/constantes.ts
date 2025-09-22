@@ -6,9 +6,9 @@ export const TABLA_PRODUCTOS = "productos";
 export const TABLA_IMAGENES_PRODUCTOS = "imagenesProductos";
 export const TABLA_CLIENTES = "clientes";
 
-export const CLAVE_CREATED_AT = 'created_at';
+export const CLAVE_CREATED_AT = "created_at";
 export const CLAVE_ID = "id";
-export const OBJECT_ORDEN = {ascending: false};
+export const OBJECT_ORDEN = { ascending: false };
 export const SELECT_EMPLEADO_COMPLETO = `
   id,
   apellidos,
@@ -22,7 +22,6 @@ export const SELECT_EMPLEADO_COMPLETO = `
     cuil
   )
 `;
-
 
 export const QUERY_PRODUCTOS = `
     id,
@@ -39,3 +38,15 @@ export const QUERY_PRODUCTOS = `
     )
   `;
 
+export const SELECT_CLIENTE_COMPLETO = `
+  id,
+  apellidos,
+  nombres,
+  rol,
+  foto,
+  clientes:clientes (
+    email,
+    numeroDocumento,
+    estadoAprobacion
+  )
+`;
