@@ -1,0 +1,43 @@
+<ion-content>
+	<section class="contenido-principal ion-padding">
+		<h1>Empleados</h1>
+		<div>
+			<ion-list>
+				@for (cliente of clientes; track $index) {
+
+				<ion-item>
+					<ion-avatar aria-hidden="true" slot="start">
+						<img
+							alt=""
+							[src]="
+								cliente.foto ??
+								'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
+							"
+						/>
+					</ion-avatar>
+					<ion-label>
+						<h2>DNI. {{ cliente.numeroDocumento ?? "---" }}</h2>
+						<p>
+							<strong>Perfil: </strong>
+							{{ EPerfilEmpleado[cliente.rol ?? "0"] }}
+						</p>
+						<p>
+							<strong>Email: </strong>
+							{{ cliente.email }}
+						</p>
+					</ion-label>
+					<div>
+						<ion-toggle
+							labelPlacement="stacked"
+							[(ngModel)]="cliente.estadoAprobacion"
+							(ionChange)="onToggleEstado(cliente)"
+						>
+							Estado
+						</ion-toggle>
+					</div>
+				</ion-item>
+				}
+			</ion-list>
+		</div>
+	</section>
+</ion-content>
