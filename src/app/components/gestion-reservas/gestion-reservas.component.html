@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="titulo">Lista de espera</div>
+
+    <section class="lista-reservas">
+
+            <ion-list>
+                @for (reserva of reservas; track $index) 
+                {
+                    <ion-item>
+                       <ion-avatar aria-hidden="true" slot="start">
+                          <span class="material-icons icono">timer</span>
+                       </ion-avatar>
+   
+                       <ion-label>
+                           <h2><strong>Cliente: </strong> {{reserva.usuarios.nombres ?? ""}} {{reserva.usuarios.apellidos ?? ""}}</h2>
+                           <p>
+                               <strong>Estado:</strong>  {{reserva.estado | estadoReserva }}
+                           </p>
+                           <p>
+                               <strong>Horario de solicitud:</strong>  {{reserva.created_at | horarioReserva }}
+                           </p>
+                       </ion-label>
+                       <div>
+                        <ion-button color="primary" class="boton-asignar" >
+                            Asignar mesa
+					    </ion-button>
+                       </div>
+                    </ion-item>
+                }
+            </ion-list>
+        
+    </section>
+</div>
+

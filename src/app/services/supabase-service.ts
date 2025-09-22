@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, RealtimeChannel } from "@supabase/supabase-js";
 import { NgToastService } from "ng-angular-popup";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
@@ -11,6 +11,9 @@ import { ERolUsuario } from "../enums/ERolUsuario";
 export class SupabaseService {
 	// modificar las opciones de auth para que guarde o no la sesion en localstorage
 	// ERROR Acquiring an exclusive Navigator LockManager lock
+
+    private channel: RealtimeChannel | null = null;
+
 	private supabase = createClient(
 		environment.apiUrl,
 		environment.publicAnonKey,
@@ -120,6 +123,11 @@ export class SupabaseService {
 	async obtenerUsuarioLogueado() {
 		return await this.supabase.auth.getUser();
 	}
+
+    async estadoSesionActiva(){
+        const { data } = await this.supabase.auth.getUser();
+        return !!data.user;
+    }
 
 	async obtenerRolUsuarioLogueado() {
 		let usuario = await this.obtenerUsuarioLogueado();
@@ -251,6 +259,7 @@ export class SupabaseService {
 
 
     async existeReservaActiva(clienteId: string): Promise<boolean> {
+        
         const { data, error } = await this.supabase
             .from('reservas')
             .select('id')
@@ -258,8 +267,26 @@ export class SupabaseService {
             .in('estado', [1, 2]);
 
         if (error) throw error;
-
+        
         return data.length > 0;
     }
+
+    subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
+        this.channel = this.supabase.channel(`${table}-channel`)
+            .on('postgres_changes', {
+                event: '*',
+                schema: 'public',
+                table: table
+            }, (payload) => {
+                const newChange = payload.new as any;
+                onNewChange(newChange);
+            }).subscribe((status) => {
+                console.log('Realtime subscription status:', status);
+            });
+
+        return this.channel!;
+    }
+
+
     
 }

@@ -1,3 +1,4 @@
+import { GestionReservasComponent } from './components/gestion-reservas/gestion-reservas.component';
 import { Routes } from "@angular/router";
 
 export const routes: Routes = [
@@ -77,6 +78,14 @@ export const routes: Routes = [
                         (m) => m.IngresoClienteComponent
                     ),
             },
+            {
+                path: "gestion-reservas",
+                loadComponent: () =>
+                    import("./components/gestion-reservas/gestion-reservas.component").then(
+                        (m) => m.GestionReservasComponent
+                    ),
+            },
+
 
 		],
 	},

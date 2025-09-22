@@ -32,6 +32,10 @@ export class AuthService {
 		return await this.supabaseService.obtenerUsuarioLogueado();
 	}
 
+    async getEstadoSesionActiva() {
+        return await this.supabaseService.estadoSesionActiva();
+    }
+
 	async getRolUsuarioActual() {
 		return await this.supabaseService.obtenerRolUsuarioLogueado();
 	}

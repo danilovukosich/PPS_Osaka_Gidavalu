@@ -9,7 +9,7 @@ import { ReservaService } from 'src/app/services/reserva-service';
     templateUrl: './ingreso-cliente.component.html',
     styleUrls: ['./ingreso-cliente.component.scss'],
     standalone: true,
-    imports: [IonButton, IonContent]
+    imports: [IonButton]
 })
 export class IngresoClienteComponent implements OnInit {
 
@@ -35,7 +35,7 @@ export class IngresoClienteComponent implements OnInit {
         try 
         {
             const mesaSolicitada=await this.reservaService.realizarReserva(this.idClienteActual);
-            if (mesaSolicitada ==false)
+            if (mesaSolicitada == false)
             {
                 this.toast.danger('¡Ya existe una solicitud a su nombre!')
             }
