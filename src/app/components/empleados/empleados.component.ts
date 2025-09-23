@@ -1,8 +1,6 @@
 import { ERolUsuario } from "src/app/enums/ERolUsuario";
 import { EPerfilEmpleado } from "src/app/enums/EPerfilEmpleado";
 import { EmpleadoCompleto } from "../../models/empleado-completo";
-import { Usuario } from "../../models/usuario";
-import { Empleado } from "../../models/empleado";
 import { CommonModule } from "@angular/common";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import {
@@ -12,18 +10,11 @@ import {
 	ReactiveFormsModule,
 	Validators,
 } from "@angular/forms";
-import {
-	Camera,
-	CameraResultType,
-	CameraSource,
-	Photo,
-} from "@capacitor/camera";
+import { Photo } from "@capacitor/camera";
 import {
 	IonContent,
 	IonFab,
-	IonFabList,
 	IonFabButton,
-	IonIcon,
 	IonInput,
 	IonItem,
 	IonModal,
@@ -35,27 +26,25 @@ import {
 	IonAvatar,
 	IonLabel,
 	IonList,
-	IonNote,
 	IonCard,
-	IonCardHeader,
 	IonSelect,
 	IonSelectOption,
 	IonCardContent,
 	IonToggle,
 } from "@ionic/angular/standalone";
 import { NgToastComponent, NgToastService } from "ng-angular-popup";
-import { TABLA_EMPLEADOS } from "src/app/constantes";
-import { TABLA_USUARIOS } from "src/app/constantes";
 import { PhotoService } from "src/app/services/photo-service";
 import { SpinnerService } from "src/app/services/spinner-service";
 import { SupabaseService } from "src/app/services/supabase-service";
 import { SpinnerComponent } from "../spinner/spinner.component";
 import { EmpleadoService } from "src/app/services/empleado-service";
+import { DniService, DatosDNI } from "../../services/dni-service";
+import { QrService } from "../../services/qr-service";
 
 @Component({
-	selector: "app-usuarios",
-	templateUrl: "./usuarios.component.html",
-	styleUrls: ["./usuarios.component.scss"],
+	selector: "app-empleados",
+	templateUrl: "./empleados.component.html",
+	styleUrls: ["./empleados.component.scss"],
 	imports: [
 		IonToggle,
 		IonCard,
@@ -83,7 +72,7 @@ import { EmpleadoService } from "src/app/services/empleado-service";
 		SpinnerComponent,
 	],
 })
-export class UsuariosComponent implements OnInit {
+export class EmpleadosComponent implements OnInit {
 	@ViewChild(IonModal) modal!: IonModal;
 
 	empleadoForm: FormGroup;
@@ -101,7 +90,9 @@ export class UsuariosComponent implements OnInit {
 		private supabaseService: SupabaseService,
 		private photoService: PhotoService,
 		private spinner: SpinnerService,
-		private empleadoService: EmpleadoService
+		private empleadoService: EmpleadoService,
+		private qrService: QrService,
+		private dniService: DniService
 	) {
 		this.empleadoForm = this.fb.group({
 			apellidos: ["", [Validators.required]],
@@ -109,6 +100,7 @@ export class UsuariosComponent implements OnInit {
 			perfilEmpleado: ["", Validators.required],
 			numeroDocumento: ["", Validators.required],
 			email: ["", [Validators.required, Validators.email]],
+			password: ["", Validators.required],
 			cuil: ["", Validators.required],
 			foto: ["", Validators.required],
 		});
@@ -143,6 +135,7 @@ export class UsuariosComponent implements OnInit {
 				perfilEmpleado,
 				numeroDocumento,
 				email,
+				password,
 				cuil,
 			} = this.empleadoForm.value;
 			const date = new Date();
@@ -170,10 +163,12 @@ export class UsuariosComponent implements OnInit {
 
 			const data = await this.empleadoService.altaEmpleado(
 				empleado,
-				"123123"
+				password
 			);
 
 			this.toast.success("Empleado creado!");
+			this.empleados =
+				await this.empleadoService.obtenerTodosLosEmpleados();
 
 			this.cancel();
 		} catch (error) {
@@ -191,6 +186,7 @@ export class UsuariosComponent implements OnInit {
 			perfilEmpleado: "",
 			numeroDocumento: "",
 			email: "",
+			password: "",
 			cuil: "",
 			foto: "",
 		});
@@ -206,6 +202,23 @@ export class UsuariosComponent implements OnInit {
 			this.imagePreviewUrl = image.webPath;
 			this.empleadoForm.get("foto")?.setValue(image.webPath);
 			this.imageSelected = image;
+		}
+	}
+
+	async scanDniQr() {
+		try {
+			const dataDni = await this.qrService.scanQrRawValue();
+			if (dataDni == null && dataDni == undefined)
+				throw new Error("No se pudieron leer los datos del DNI. ");
+
+			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
+			this.empleadoForm.patchValue({
+				nombres: datosDNI.nombres,
+				apellidos: datosDNI.apellidos,
+				numeroDocumento: datosDNI.numeroDocumento,
+			});
+		} catch (err: any) {
+			this.toast.danger(err.message);
 		}
 	}
 }

@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
-import { IonContent, IonButton } from "@ionic/angular/standalone";
-import { NgToastService } from 'ng-angular-popup';
-import { AuthService } from 'src/app/services/auth-service';
-import { ReservaService } from 'src/app/services/reserva-service';
+import { Component, OnInit } from "@angular/core";
+import { IonButton } from "@ionic/angular/standalone";
+import { NgToastService } from "ng-angular-popup";
+import { AuthService } from "src/app/services/auth-service";
+import { ReservaService } from "src/app/services/reserva-service";
 
 @Component({
     selector: 'app-ingreso-cliente',
@@ -12,22 +12,24 @@ import { ReservaService } from 'src/app/services/reserva-service';
     imports: [IonButton]
 })
 export class IngresoClienteComponent implements OnInit {
+	constructor(
+		private reservaService: ReservaService,
+		private authService: AuthService,
+		private toast: NgToastService
+	) {}
 
-    constructor(private reservaService: ReservaService, private authService:AuthService, private toast: NgToastService) { }
-
-    idClienteActual:any;
-    ngOnInit() 
-    {
-        this.authService.getUsuarioActual()
-            .then(({ data: { user } }) => {
-                if (user) {
-                    console.log('Usuario ID:', user.id);
-                    this.idClienteActual=user.id;
-                }
-            })
-            .catch(error => console.error(error));
-        
-    }
+	idClienteActual: any;
+	ngOnInit() {
+		this.authService
+			.getUsuarioActual()
+			.then(({ data: { user } }) => {
+				if (user) {
+					console.log("Usuario ID:", user.id);
+					this.idClienteActual = user.id;
+				}
+			})
+			.catch((error) => console.error(error));
+	}
 
 
     async solicitarMesa()

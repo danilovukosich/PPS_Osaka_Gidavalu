@@ -7,6 +7,9 @@ import { Photo } from "@capacitor/camera";
 import { PhotoService } from "./photo-service";
 import { TABLA_CLIENTES, TABLA_USUARIOS } from "../constantes";
 import { Cliente } from "../models/cliente";
+import { ClienteCompleto } from "../models/cliente-completo";
+import { SELECT_CLIENTE_COMPLETO } from "../constantes";
+import { EEstadoAprobacion } from "../enums/EEstadoAprobacion";
 
 @Injectable({
 	providedIn: "root",
@@ -63,8 +66,7 @@ export class ClientesService {
 
 			const cliente: Cliente = {
 				email: formData.email,
-				esAnonimo: false,
-				estadoAprobacion: undefined,
+				estadoAprobacion: EEstadoAprobacion.Pendiente,
 				id: userId,
 				numeroDocumento: formData.numeroDocumento,
 				created_at: undefined,
@@ -157,5 +159,35 @@ export class ClientesService {
 			}
 			throw new Error(`Alta cliente anónimo fallida: ${err.message}`);
 		}
+	}
+
+	async obtenerTodosLosClientesRegistrados(): Promise<ClienteCompleto[]> {
+		const data = await this.supabaseService.obtenerConFiltro(
+			TABLA_USUARIOS,
+			SELECT_CLIENTE_COMPLETO,
+			"rol",
+			ERolUsuario.ClienteRegistrado
+		);
+
+		return data?.map((u) => this.mapToClienteCompleto(u)) ?? [];
+	}
+
+	private mapToClienteCompleto(u: any): ClienteCompleto {
+		return {
+			id: u.id,
+			apellidos: u.apellidos,
+			nombres: u.nombres,
+			rol: u.rol,
+			foto: u.foto,
+			email: u.clientes?.email,
+			numeroDocumento: u.clientes?.numeroDocumento,
+			estadoAprobacion: u.clientes?.estadoAprovacion,
+		};
+	}
+
+	async cambiarEstadoCliente(id: number | string, estado: EEstadoAprobacion) {
+		return await this.supabaseService.actualizarPorId(TABLA_CLIENTES, id, {
+			estadoAprobacion: estado,
+		});
 	}
 }

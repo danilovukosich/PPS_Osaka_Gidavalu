@@ -4,10 +4,7 @@
     "@ionic/angular"
   ],
   "workbench.colorCustomizations": {
-    "terminal.background": "#00000000",
-    "activityBar.background": "#000000",
-    "titleBar.activeBackground": "#000000",
-    "titleBar.activeForeground": "#FDF9F8"
+	"terminal.background": "#00000000"
 },
 "vscode-pets.petSize": "medium"
 }

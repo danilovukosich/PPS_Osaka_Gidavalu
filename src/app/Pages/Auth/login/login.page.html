@@ -1,66 +1,143 @@
-<div class="ion-padding">
-	<!-- <ion-toolbar>
-    <ion-title>Iniciar Sesión</ion-title>
-  </ion-toolbar> -->
-	<ion-button (click)="goToLanding()" color="secondary">
-		<span class="material-icons">arrow_back</span>
-	</ion-button>
+<ion-menu side="end" contentId="main-content" menuId="quick-access">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Accesos rápidos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <div class="grupo">
+      <h2 class="grupo-titulo">Administrador</h2>
+      @for (user of usuariosPorRol([ERolUsuario.Duenio,
+      ERolUsuario.Supervisor]); track $index) {
+      <ion-menu-toggle>
+        <ion-item
+          button
+          menuClose
+          (click)="onAutocompletar($index, [ERolUsuario.Duenio, ERolUsuario.Supervisor])"
+        >
+          <ion-avatar slot="start">
+            <img [src]="user.src" alt="{{ user.nombre }}" />
+          </ion-avatar>
+          <ion-label>{{ user.nombre }} ({{ user.rol | nombreRol }})</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+      }
+    </div>
+
+    <div class="grupo">
+      <h2 class="grupo-titulo">Empleado</h2>
+      @for (user of usuariosPorRol([ERolUsuario.Empleado]); track $index) {
+      <ion-menu-toggle>
+        <ion-item
+          button
+          (click)="onAutocompletar($index, [ERolUsuario.Empleado])"
+        >
+          <ion-avatar slot="start">
+            <img [src]="user.src" alt="{{ user.nombre }}" />
+          </ion-avatar>
+          <ion-label>{{ user.nombre }} ({{ user.rol | nombreRol }})</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+      }
+    </div>
+
+    <div class="grupo">
+      <h2 class="grupo-titulo">Cliente</h2>
+      @for (user of usuariosPorRol([ERolUsuario.ClienteRegistrado]); track
+      $index) {
+      <ion-menu-toggle>
+        <ion-item
+          button
+          menuClose
+          (click)="onAutocompletar($index, [ERolUsuario.ClienteRegistrado])"
+        >
+          <ion-avatar slot="start">
+            <img [src]="user.src" alt="{{ user.nombre }}" />
+          </ion-avatar>
+          <ion-label>{{ user.nombre }} ({{ user.rol | nombreRol }})</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+      }
+    </div>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <div class="ion-padding" slot="start">
+        <ion-button (click)="goToLanding()" color="secondary">
+          <span class="material-icons">arrow_back</span>
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content
+    class="ion-padding ion-justify-content-center ion-align-items-center"
+  >
+    <section class="login-container">
+      <ion-card class="ion-padding custom-bg">
+        <ion-card-header>
+          <div class="titulo ion-text-center">Inicio de sesión</div>
+        </ion-card-header>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="ion-padding">
+          <ion-item class="custom-item">
+            <ion-input
+              shape="soft"
+              label="Correo"
+              labelPlacement="floating"
+              placeholder="Ingrese correo"
+              formControlName="email"
+              type="email"
+            ></ion-input>
+          </ion-item>
+          @if(loginForm.get('email')?.invalid &&
+          loginForm.get('email')?.touched) {
+          <div class="text-danger">Correo inválido</div>
+          }
+
+          <ion-item class="custom-item">
+            <ion-input
+              label="Clave"
+              labelPlacement="floating"
+              placeholder="Ingrese clave"
+              formControlName="password"
+              type="password"
+            ></ion-input>
+          </ion-item>
+          @if (loginForm.get('password')?.invalid &&
+          loginForm.get('password')?.touched) {
+          <div class="text-danger">La contraseña es obligatoria</div>
+          }
+
+          <section class="ion-margin botones-primarios">
+            <ion-button expand="block" type="submit"> Ingresar </ion-button>
+
+            <ion-button
+              expand="block"
+              color="secondary"
+              type="button"
+              (click)="goToRegister()"
+            >
+              Crear cuenta
+            </ion-button>
+          </section>
+
+          <div class="autocomplete-label ion-text-center">Autocompletar</div>
+
+          <!-- imagen de perfil autocomplete -->
+          <div class="social-buttons ion-padding ion-text-center">
+            <ion-menu-toggle>
+              <ion-button fill="clear">
+                <span class="material-icons">account_circle</span>
+              </ion-button>
+            </ion-menu-toggle>
+          </div>
+        </form>
+      </ion-card>
+    </section>
+  </ion-content>
 </div>
-
-<ion-content
-	class="ion-padding ion-justify-content-center ion-align-items-center">
-	<section class="login-container">
-		<ion-card class="ion-padding custom-bg">
-			<ion-card-header>
-				<div class="titulo ion-text-center">Inicio de sesión</div>
-			</ion-card-header>
-
-			<form [formGroup]="loginForm" (ngSubmit)="login()" class="ion-padding">
-                <ion-item class="custom-item">
-                    <ion-input shape="soft" label="Correo" labelPlacement="floating" placeholder="Ingrese correo" formControlName="email" type="email"></ion-input>
-                </ion-item>
-				@if(loginForm.get('email')?.invalid &&
-				loginForm.get('email')?.touched) {
-				<div class="text-danger">Correo inválido</div>
-				}
-
-                <ion-item class="custom-item">
-                    <ion-input label="Clave" labelPlacement="floating" placeholder="Ingrese clave" formControlName="password" type="password"></ion-input>
-                </ion-item>
-				@if (loginForm.get('password')?.invalid &&
-				loginForm.get('password')?.touched) {
-				<div class="text-danger">La contraseña es obligatoria</div>
-				}
-
-				<section class="ion-margin botones-primarios">
-					<ion-button expand="block" type="submit">
-						Ingresar
-					</ion-button>
-
-					<ion-button
-						expand="block"
-						color="secondary"
-						type="button"
-						(click)="goToRegister()"
-					>
-						Crear cuenta
-					</ion-button>
-				</section>
-
-				<div class="autocomplete-label ion-text-center">
-					Autocompletar
-				</div>
-
-				<!-- imagen de perfil autocomplete -->
-				<div class="social-buttons ion-padding ion-text-center">
-					@for (user of users; track $index) {
-					<ion-button fill="clear" (click)="autocomplete(user)">
-						<span class="material-icons">account_circle</span>
-						<!-- <img [src]="user.src" alt="Foto perfil" /> -->
-					</ion-button>
-					}
-				</div>
-			</form>
-		</ion-card>
-	</section>
-</ion-content>

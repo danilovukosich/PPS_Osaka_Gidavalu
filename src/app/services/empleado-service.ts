@@ -15,11 +15,11 @@ export class EmpleadoService {
 	constructor(private supabaseService: SupabaseService) {}
 
 	async obtenerTodosLosEmpleados(): Promise<EmpleadoCompleto[]> {
-		const data = await this.supabaseService.obtenerTodosConOrden(
-			"usuarios",
+		const data = await this.supabaseService.obtenerConFiltro(
+			TABLA_USUARIOS,
 			SELECT_EMPLEADO_COMPLETO,
-			"created_at",
-			{ ascending: true }
+			"rol",
+			ERolUsuario.Empleado
 		);
 
 		return data?.map((u) => this.mapToEmpleadoCompleto(u)) ?? [];

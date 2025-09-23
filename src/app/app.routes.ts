@@ -65,10 +65,10 @@ export const routes: Routes = [
 					),
 			},
 			{
-				path: "usuarios",
+				path: "empleados",
 				loadComponent: () =>
-					import("./components/usuarios/usuarios.component").then(
-						(m) => m.UsuariosComponent
+					import("./components/empleados/empleados.component").then(
+						(m) => m.EmpleadosComponent
 					),
 			},
             {
@@ -87,6 +87,13 @@ export const routes: Routes = [
             },
 
 
+			{
+				path: "clientes",
+				loadComponent: () =>
+					import("./components/clientes/clientes.component").then(
+						(m) => m.ClientesComponent
+					),
+			},
 		],
 	},
 
