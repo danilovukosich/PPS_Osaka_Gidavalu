@@ -36,7 +36,10 @@
           <ion-avatar slot="start">
             <img [src]="user.src" alt="{{ user.nombre }}" />
           </ion-avatar>
-          <ion-label>{{ user.nombre }} ({{ user.rol | nombreRol }})</ion-label>
+          <ion-label
+            >{{ user.nombre }} ({{ user.perfil != undefined ? (user.perfil! |
+            nombrePerfil) :( user.rol | nombreRol) }})</ion-label
+          >
         </ion-item>
       </ion-menu-toggle>
       }

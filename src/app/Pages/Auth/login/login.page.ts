@@ -28,6 +28,8 @@ import { AuthService } from 'src/app/services/auth-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { NombreRolPipe } from 'src/app/pipes/nombre-rol-pipe';
+import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { NombrePerfilPipe } from 'src/app/pipes/nombre-perfil-pipe';
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -51,6 +53,7 @@ import { NombreRolPipe } from 'src/app/pipes/nombre-rol-pipe';
     IonAvatar,
     IonMenuToggle,
     NombreRolPipe,
+    NombrePerfilPipe,
   ],
 })
 export class LoginPage implements OnInit {
@@ -64,6 +67,7 @@ export class LoginPage implements OnInit {
       src: 'assets/mormont.jpg',
       nombre: 'Jeor Mormont',
       rol: ERolUsuario.Duenio,
+      perfil: undefined,
     },
     {
       email: 'jonsnow@yopmail.com',
@@ -71,13 +75,23 @@ export class LoginPage implements OnInit {
       src: 'assets/jonsnow.jpg',
       nombre: 'Jon Snow',
       rol: ERolUsuario.Supervisor,
+      perfil: undefined,
     },
     {
       email: 'leomessi@yopmail.com',
-      password: '123456',
+      password: '123123',
       src: 'assets/leomessi.jpg',
       nombre: 'Leo Messi',
       rol: ERolUsuario.Empleado,
+      perfil: EPerfilEmpleado.Bartender,
+    },
+    {
+      email: 'chefsito@yopmail.com',
+      password: '123456',
+      src: 'assets/remy.jpg',
+      nombre: 'Remy Ratatouille',
+      rol: ERolUsuario.Empleado,
+      perfil: EPerfilEmpleado.Cocinero,
     },
     {
       email: 'katniss@yopmail.com',
@@ -85,6 +99,7 @@ export class LoginPage implements OnInit {
       src: 'assets/katniss.jpg',
       nombre: 'Katniss',
       rol: ERolUsuario.ClienteRegistrado,
+      perfil: undefined,
     },
   ];
 
