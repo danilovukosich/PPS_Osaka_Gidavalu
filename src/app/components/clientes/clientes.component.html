@@ -1,41 +1,83 @@
 <ion-content>
 	<section class="contenido-principal ion-padding">
-		<h1>Empleados</h1>
+		<h1>Clientes</h1>
 		<div>
 			<ion-list>
 				@for (cliente of clientes; track $index) {
 
-				<ion-item>
-					<ion-avatar aria-hidden="true" slot="start">
-						<img
-							alt=""
-							[src]="
-								cliente.foto ??
-								'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
+				<ion-item-sliding #slidingItem>
+					<ion-item>
+						<ion-avatar aria-hidden="true" slot="start">
+							<img
+								alt=""
+								[src]="
+									cliente.foto ??
+									'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
+								"
+							/>
+						</ion-avatar>
+						<ion-label>
+							<h2>DNI. {{ cliente.numeroDocumento ?? "---" }}</h2>
+							<p>
+								<strong>Perfil: </strong>
+								{{ EPerfilEmpleado[cliente.rol ?? "0"] }}
+							</p>
+							<p>
+								<strong>Email: </strong>
+								{{ cliente.email }}
+							</p>
+							<p>
+								<strong>Estado: </strong>
+								{{
+									EEstadoAprobacion[
+										cliente.estadoAprobacion ?? "0"
+									]
+								}}
+							</p>
+						</ion-label>
+						<div style="padding: 0px">
+							<ion-icon
+								slot="icon-only"
+								name="chevron-forward"
+								color="primary"
+								size="large"
+							></ion-icon>
+						</div>
+					</ion-item>
+
+					<ion-item-options side="end">
+						<ion-item-option
+							color="success"
+							class="icon-option"
+							(click)="aceptarCliente(cliente, slidingItem)"
+							[disabled]="
+								cliente.estadoAprobacion ===
+								EEstadoAprobacion.Aprobado
 							"
-						/>
-					</ion-avatar>
-					<ion-label>
-						<h2>DNI. {{ cliente.numeroDocumento ?? "---" }}</h2>
-						<p>
-							<strong>Perfil: </strong>
-							{{ EPerfilEmpleado[cliente.rol ?? "0"] }}
-						</p>
-						<p>
-							<strong>Email: </strong>
-							{{ cliente.email }}
-						</p>
-					</ion-label>
-					<div>
-						<ion-toggle
-							labelPlacement="stacked"
-							[(ngModel)]="cliente.estadoAprobacion"
-							(ionChange)="onToggleEstado(cliente)"
 						>
-							Estado
-						</ion-toggle>
-					</div>
-				</ion-item>
+							<ion-icon
+								slot="icon-only"
+								name="checkmark"
+								style="padding: 2px; color: #ffffff"
+							></ion-icon>
+						</ion-item-option>
+						<ion-item-option
+							color="danger"
+							class="icon-option"
+							(click)="rechazarCliente(cliente, slidingItem)"
+							[disabled]="
+								cliente.estadoAprobacion ===
+								EEstadoAprobacion.Rechazado
+							"
+						>
+							<ion-icon
+								slot="icon-only"
+								name="trash"
+								style="padding: 2px; color: #ffffff"
+							></ion-icon>
+						</ion-item-option>
+					</ion-item-options>
+				</ion-item-sliding>
 				}
 			</ion-list>
 		</div>
