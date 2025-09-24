@@ -10,7 +10,6 @@ import {
 	IonAvatar,
 	IonLabel,
 	IonList,
-	IonToggle,
 	IonIcon,
 	IonItemOption,
 	IonItemOptions,
@@ -26,7 +25,6 @@ import { checkmark, trash, chevronForward } from "ionicons/icons";
 	templateUrl: "./clientes.component.html",
 	styleUrls: ["./clientes.component.scss"],
 	imports: [
-		IonToggle,
 		IonLabel,
 		IonAvatar,
 		IonItem,
