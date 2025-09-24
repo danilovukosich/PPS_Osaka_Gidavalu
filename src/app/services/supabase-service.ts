@@ -6,7 +6,6 @@ import {
   CLAVE_CREATED_AT,
   CLAVE_ID,
   OBJECT_ORDEN,
-  QUERY_USUARIO_DISPOSITIVO,
   TABLA_USUARIO_DISPOSITIVO,
 } from '../constantes';
 import { ERolUsuario } from '../enums/ERolUsuario';
