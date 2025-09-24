@@ -7,7 +7,7 @@ export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 
-export const CLAVE_CREATED_AT = 'created_at';
+export const CLAVE_CREATED_AT = "created_at";
 export const CLAVE_ID = 'id';
 export const OBJECT_ORDEN = { ascending: false };
 export const TAG_ROL = 'rolUsario';
@@ -43,18 +43,15 @@ export const QUERY_PRODUCTOS = `
     )
   `;
 
-export const QUERY_USUARIO_DISPOSITIVO = `
-    id,
-    created_at,
-    usuarioId,
-    pushToken,
-    usuario:usuarios (
-      id,
-      nombre,
-      email,
-      rol,
-      empleados (
-        perfil
-      )
-    )
-  `;
+export const SELECT_CLIENTE_COMPLETO = `
+  id,
+  apellidos,
+  nombres,
+  rol,
+  foto,
+  clientes:clientes (
+    email,
+    numeroDocumento,
+    estadoAprobacion
+  )
+`;

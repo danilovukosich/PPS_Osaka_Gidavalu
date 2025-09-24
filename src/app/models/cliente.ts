@@ -1,7 +1,9 @@
+import { EEstadoAprobacion } from "../enums/EEstadoAprobacion";
+
 export interface Cliente {
 	id: string;
 	numeroDocumento: string;
-	estadoAprobacion: number | undefined;
+	estadoAprobacion: EEstadoAprobacion;
 	email: string;
 	created_at: Date | undefined;
 }

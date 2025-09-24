@@ -38,6 +38,8 @@ import { SpinnerService } from 'src/app/services/spinner-service';
 import { SupabaseService } from 'src/app/services/supabase-service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { EmpleadoService } from 'src/app/services/empleado-service';
+import { DniService, DatosDNI } from "../../services/dni-service";
+import { QrService } from "../../services/qr-service";
 
 @Component({
   selector: 'app-empleados',
@@ -87,26 +89,28 @@ export class EmpleadosComponent implements OnInit {
       value: EPerfilEmpleado[key as keyof typeof EPerfilEmpleado],
     }));
 
-  constructor(
-    private fb: FormBuilder,
-    private toast: NgToastService,
-    private photo: PhotoService,
-    private supabaseService: SupabaseService,
-    private photoService: PhotoService,
-    private spinner: SpinnerService,
-    private empleadoService: EmpleadoService
-  ) {
-    this.empleadoForm = this.fb.group({
-      apellidos: ['', [Validators.required]],
-      nombres: ['', Validators.required],
-      perfilEmpleado: ['', Validators.required],
-      numeroDocumento: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
-      cuil: ['', Validators.required],
-      foto: ['', Validators.required],
-    });
-  }
+	constructor(
+		private fb: FormBuilder,
+		private toast: NgToastService,
+		private photo: PhotoService,
+		private supabaseService: SupabaseService,
+		private photoService: PhotoService,
+		private spinner: SpinnerService,
+		private empleadoService: EmpleadoService,
+		private qrService: QrService,
+		private dniService: DniService
+	) {
+		this.empleadoForm = this.fb.group({
+			apellidos: ["", [Validators.required]],
+			nombres: ["", Validators.required],
+			perfilEmpleado: ["", Validators.required],
+			numeroDocumento: ["", Validators.required],
+			email: ["", [Validators.required, Validators.email]],
+			password: ["", Validators.required],
+			cuil: ["", Validators.required],
+			foto: ["", Validators.required],
+		});
+	}
 
   async ngOnInit() {
     this.empleados = await this.empleadoService.obtenerTodosLosEmpleados();
@@ -201,4 +205,21 @@ export class EmpleadosComponent implements OnInit {
       this.imageSelected = image;
     }
   }
+
+	async scanDniQr() {
+		try {
+			const dataDni = await this.qrService.scanQrRawValue();
+			if (dataDni == null && dataDni == undefined)
+				throw new Error("No se pudieron leer los datos del DNI. ");
+
+			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
+			this.empleadoForm.patchValue({
+				nombres: datosDNI.nombres,
+				apellidos: datosDNI.apellidos,
+				numeroDocumento: datosDNI.numeroDocumento,
+			});
+		} catch (err: any) {
+			this.toast.danger(err.message);
+		}
+	}
 }

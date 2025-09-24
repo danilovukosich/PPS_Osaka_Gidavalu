@@ -5,35 +5,34 @@
       <ion-list>
         @for (empleado of empleados; track $index) {
 
-        <ion-item>
-          <ion-avatar aria-hidden="true" slot="start">
-            <img
-              alt=""
-              [src]="
-                empleado.foto ??
-                'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
-              "
-            />
-          </ion-avatar>
-          <ion-label>
-            <h2>DNI. {{ empleado.numeroDocumento ?? "---" }}</h2>
-            <p>
-              <strong>Perfil: </strong>
-              {{ EPerfilEmpleado[empleado.perfilEmpleado ?? "0"] }}
-            </p>
-            <p>
-              <strong>Email: </strong>
-              {{ empleado.email }}
-            </p>
-          </ion-label>
-          <div>
-            <ion-toggle labelPlacement="stacked"> Estado </ion-toggle>
-          </div>
-        </ion-item>
-        }
-      </ion-list>
-    </div>
-  </section>
+				<ion-item>
+					<ion-avatar aria-hidden="true" slot="start">
+						<img
+							alt=""
+							[src]="
+								empleado.foto ??
+								'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
+							"
+						/>
+					</ion-avatar>
+					<ion-label>
+						<h2>DNI. {{ empleado.numeroDocumento ?? "---" }}</h2>
+						<p>
+							<strong>Perfil: </strong>
+							{{
+								EPerfilEmpleado[empleado.perfilEmpleado ?? "0"]
+							}}
+						</p>
+						<p>
+							<strong>Email: </strong>
+							{{ empleado.email }}
+						</p>
+					</ion-label>
+				</ion-item>
+				}
+			</ion-list>
+		</div>
+	</section>
 
   <ion-modal trigger="open-modal">
     <ng-template>
@@ -210,7 +209,7 @@
               </form>
             </ion-card-content>
           </ion-card>
-
+					<div style="padding-top: 5%"></div>
           <ng-toast class="toast" />
           <app-spinner></app-spinner>
         </section>
