@@ -30,7 +30,6 @@ import {
 	IonSelect,
 	IonSelectOption,
 	IonCardContent,
-	IonToggle,
 } from "@ionic/angular/standalone";
 import { NgToastComponent, NgToastService } from "ng-angular-popup";
 import { PhotoService } from "src/app/services/photo-service";
@@ -46,7 +45,6 @@ import { QrService } from "../../services/qr-service";
 	templateUrl: "./empleados.component.html",
 	styleUrls: ["./empleados.component.scss"],
 	imports: [
-		IonToggle,
 		IonCard,
 		IonLabel,
 		IonAvatar,
