@@ -2,8 +2,15 @@ import { createClient } from '@supabase/supabase-js';
 import { NgToastService } from 'ng-angular-popup';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN } from '../constantes';
+import {
+  CLAVE_CREATED_AT,
+  CLAVE_ID,
+  OBJECT_ORDEN,
+  TABLA_USUARIO_DISPOSITIVO,
+} from '../constantes';
 import { ERolUsuario } from '../enums/ERolUsuario';
+import { UsuarioDispositivoRolPerfil } from '../models/usuario-dispositivo';
+import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 
 @Injectable({
   providedIn: 'root',
@@ -103,10 +110,19 @@ export class SupabaseService {
   //EJEMPLO DE USO
   //await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
   async actualizarPorId(tabla: string, id: number | string, cambios: any) {
+    return await this.actualizarPorClave(tabla, 'id', id, cambios);
+  }
+
+  async actualizarPorClave(
+    tabla: string,
+    clave: string,
+    valor: number | string,
+    cambios: any
+  ) {
     let { data, error } = await this.supabase
       .from(tabla)
       .update(cambios)
-      .eq('id', id)
+      .eq(clave, valor)
       .select();
 
     if (error) {
@@ -119,22 +135,6 @@ export class SupabaseService {
 
   async obtenerUsuarioLogueado() {
     return await this.supabase.auth.getUser();
-  }
-
-  async obtenerRolUsuarioLogueado() {
-    let usuario = await this.obtenerUsuarioLogueado();
-    return this.parseRolUsuario(
-      usuario.data.user!.user_metadata['displayName']
-    );
-  }
-
-  parseRolUsuario(rol: string | number): ERolUsuario | undefined {
-    const num = typeof rol === 'string' ? Number(rol) : rol;
-    return Object.values(ERolUsuario)
-      .filter((v) => typeof v === 'number')
-      .includes(num)
-      ? (num as ERolUsuario)
-      : undefined;
   }
 
   async obtenerTodos(tabla: string, query: string): Promise<any[]> {
@@ -166,6 +166,15 @@ export class SupabaseService {
       );
     }
     return data;
+  }
+
+  async obtenerColeccionPorClave<T>(
+    clave: string,
+    valor: string,
+    query: string,
+    tabla: string
+  ) {
+    return (await this.obtenerPorClave(clave, valor, query, tabla)) as T[];
   }
 
   async obtenerPorId(tabla: string, query: string, id: number): Promise<any> {
@@ -234,25 +243,36 @@ export class SupabaseService {
     return true;
   }
 
-	async registroAnonimoEnAuth() {
-		return await this.supabase.auth.signInAnonymously({
-			options: {
-				data: {
-					displayName: ERolUsuario.ClienteAnonimo,
-				},
-			},
-		});
-	}
+  async registroAnonimoEnAuth() {
+    return await this.supabase.auth.signInAnonymously({
+      options: {
+        data: {
+          displayName: ERolUsuario.ClienteAnonimo,
+        },
+      },
+    });
+  }
 
-	async existeReservaActiva(clienteId: string): Promise<boolean> {
-		const { data, error } = await this.supabase
-			.from("reservas")
-			.select("id")
-			.eq("clienteId", clienteId)
-			.in("estado", [1, 2]);
+  async existeReservaActiva(clienteId: string): Promise<boolean> {
+    const { data, error } = await this.supabase
+      .from('reservas')
+      .select('id')
+      .eq('clienteId', clienteId)
+      .in('estado', [1, 2]);
 
-		if (error) throw error;
+    if (error) throw error;
 
-		return data.length > 0;
-	}
+    return data.length > 0;
+  }
+
+  async obtenerColeccion<T>(query: string, tabla: string) {
+    const { data, error } = await this.supabase.from(tabla).select(query);
+    if (error) {
+      console.log(error);
+      throw new Error(
+        `Se produjo un error al obtener objeto por filtro: ${error.message}`
+      );
+    }
+    return data as T[];
+  }
 }

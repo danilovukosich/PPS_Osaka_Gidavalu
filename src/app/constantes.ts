@@ -1,14 +1,19 @@
-export const TABLA_MESAS = "mesas";
-export const TABLA_RESERVAS = "reservas";
-export const TABLA_USUARIOS = "usuarios";
-export const TABLA_EMPLEADOS = "empleados";
-export const TABLA_PRODUCTOS = "productos";
-export const TABLA_IMAGENES_PRODUCTOS = "imagenesProductos";
-export const TABLA_CLIENTES = "clientes";
+export const TABLA_MESAS = 'mesas';
+export const TABLA_RESERVAS = 'reservas';
+export const TABLA_USUARIOS = 'usuarios';
+export const TABLA_EMPLEADOS = 'empleados';
+export const TABLA_PRODUCTOS = 'productos';
+export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
+export const TABLA_CLIENTES = 'clientes';
+export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 
 export const CLAVE_CREATED_AT = "created_at";
-export const CLAVE_ID = "id";
+export const CLAVE_ID = 'id';
 export const OBJECT_ORDEN = { ascending: false };
+export const TAG_ROL = 'rolUsario';
+export const TAG_PERFIL = 'perfilUsario';
+
+export const QUERY_TODO = '*';
 export const SELECT_EMPLEADO_COMPLETO = `
   id,
   apellidos,

@@ -4,6 +4,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { register } from 'swiper/element/bundle';
+import { NotificacionesService } from './services/notificaciones-service';
 
 register();
 @Component({
@@ -12,8 +13,9 @@ register();
   imports: [IonApp, IonRouterOutlet, NgToastComponent, SpinnerComponent],
 })
 export class AppComponent {
-  constructor() {
+  constructor(private notificacionesService: NotificacionesService) {
     this.configureStatusBar();
+    this.notificacionesService.init();
   }
 
   async configureStatusBar() {
