@@ -40,9 +40,9 @@ export class AuthService {
         return await this.supabaseService.estadoSesionActiva();
     }
 
-	async getRolUsuarioActual() {
-		return await this.supabaseService.obtenerRolUsuarioLogueado();
-	}
+	// async getRolUsuarioActual() {
+	// 	return await this.supabaseService.obtenerRolUsuarioLogueado();
+	// }
 
 
 }
