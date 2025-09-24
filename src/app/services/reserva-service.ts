@@ -38,14 +38,8 @@ export class ReservaService {
     }
 
     async modificarReserva(reservaId: string, campos:any) 
-    {
-        try {
-            
-            await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
-            
-        } catch (error) {
-            throw error;
-        }
+    { 
+        await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
     }
 
     async traerReservasPendientes() {
@@ -55,6 +49,8 @@ export class ReservaService {
             'estado', 
             1);
     }
+
+    
 
   
 }

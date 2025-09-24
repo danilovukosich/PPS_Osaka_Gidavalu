@@ -52,6 +52,9 @@ export class HomePage implements OnInit {
 	logout() {
 		localStorage.removeItem("user");
 		this.auth.cerrarSesion();
+        const audio = new Audio("../../../assets/sounds/outro.mp3");
+        audio.volume = 0.1;
+        audio.play();
 		this.router.navigateByUrl("/landing");
 	}
 

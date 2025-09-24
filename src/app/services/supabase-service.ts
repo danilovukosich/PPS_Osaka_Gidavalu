@@ -1,9 +1,12 @@
+import { MesasComponent } from './../components/mesas/mesas.component';
 import { createClient, RealtimeChannel } from "@supabase/supabase-js";
 import { NgToastService } from "ng-angular-popup";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN } from "../constantes";
 import { ERolUsuario } from "../enums/ERolUsuario";
+import { Mesa } from '../models/mesa';
+import { Reserva } from '../models/reserva';
 
 @Injectable({
   providedIn: 'root',
@@ -281,5 +284,26 @@ export class SupabaseService {
     }
 
 
-    
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase
+            .from('mesas')
+            .select(`
+            *,
+            reservas(*)
+            `);
+
+        if (error) {
+            console.error(error);
+            throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+        }
+
+        const mesas = data as Mesa[];
+
+        const disponibles = mesas.filter(mesa =>
+            !mesa.reservas?.some((r: Reserva) => r.estado === 2)
+        );
+
+        return disponibles;
+    }
+
 }

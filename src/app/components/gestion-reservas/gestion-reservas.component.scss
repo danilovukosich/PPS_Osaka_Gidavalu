@@ -25,3 +25,11 @@ p{
 .boton-asignar{
     max-width: 85px
 }
+
+.contenido-modal {
+    text-align: center;
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+}

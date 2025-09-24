@@ -46,4 +46,8 @@ export class MesaService {
 			{ ascending: true }
 		);
 	}
+
+    async obtenerMesasDisponibles() {
+        return await this.supabaseService.obtenerMesasDisponibles()
+    }
 }
