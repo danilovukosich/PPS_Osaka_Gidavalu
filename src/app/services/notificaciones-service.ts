@@ -1,39 +1,36 @@
 import { Injectable, OnInit } from '@angular/core';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { SupabaseService } from './supabase-service';
-import { UserResponse } from '@supabase/supabase-js';
-import {
-  QUERY_TODO,
-  QUERY_USUARIO_DISPOSITIVO,
-  TABLA_USUARIO_DISPOSITIVO,
-} from '../constantes';
-import {
-  UsuarioDispositivo,
-  UsuarioDispositivoRolPerfil,
-} from '../models/usuario-dispositivo';
+import { TAG_PERFIL, TAG_ROL } from '../constantes';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
-import { Capacitor, CapacitorHttp } from '@capacitor/core';
+import { Capacitor, CapacitorHttp, HttpResponse } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import OneSignal from 'onesignal-cordova-plugin';
 import { environment } from 'src/environments/environment';
+import { NgToastService } from 'ng-angular-popup';
+import { Notificacion } from '../models/notificacion';
+import { RolPerfilService } from './rol-perfil-service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NotificacionesService implements OnInit {
-  constructor(private supabaseService: SupabaseService) {}
+  constructor(
+    private supabaseService: SupabaseService,
+    private toast: NgToastService,
+    private rolPerfilService: RolPerfilService
+  ) {}
 
   ngOnInit(): void {}
 
-  init() {
+  async init() {
     const isPushNotificationsAvailable =
       Capacitor.isPluginAvailable('PushNotifications');
 
     if (isPushNotificationsAvailable) {
-      PushNotifications.requestPermissions().then((result) => {
+      PushNotifications.requestPermissions().then(async (result) => {
         if (result.receive) {
           OneSignal.initialize(environment.oneSignalId);
-
           OneSignal.Notifications.addEventListener('click', (e) => {
             console.log(e);
           });
@@ -42,70 +39,109 @@ export class NotificacionesService implements OnInit {
     }
   }
 
-  async enviarNotificacionParaRoles(
-    titulo: string,
-    cuerpo: string,
-    roles: ERolUsuario[]
-  ) {
-    let tokens = await this.obtenerTokensPorRoles(roles);
-    await this.enviarNotificacionesADestinatarios(
-      tokens.map((t) => t.pushToken),
-      titulo,
-      cuerpo
+  async registrarRolNotificaciones() {
+    const user = await this.supabaseService.obtenerUsuarioLogueado();
+
+    const rol = await this.rolPerfilService.parseRolUsuario(
+      user.data.user!.user_metadata['displayName']
     );
-  }
 
-  async enviarNotificacionParaRol(
-    titulo: string,
-    cuerpo: string,
-    roles: ERolUsuario
-  ) {
-    await this.enviarNotificacionParaRoles(titulo, cuerpo, [roles]);
-  }
-
-  async enviarNotificacionesADestinatarios(
-    expoPushTokens: string[],
-    titulo: string,
-    cuerpo: string
-  ) {
-    for (let token of expoPushTokens) {
-      const message = {
-        to: token,
-        sound: 'default',
-        title: titulo,
-        body: cuerpo,
-      };
-      await this.sendPushNotification(message);
+    OneSignal.User.addTag(TAG_ROL, rol?.toString()!);
+    if (rol == ERolUsuario.Empleado) {
+      this.toast.info('El rol es empleado');
+      try {
+        const perfil =
+          await this.rolPerfilService.obtenerPerfilEmpleadoLogueado(
+            user.data.user?.id!
+          );
+        this.toast.info(perfil?.toString()!);
+        OneSignal.User.addTag(TAG_PERFIL, perfil?.toString()!);
+      } catch (err: any) {
+        this.toast.danger(
+          `Error en obtencion y carga de perfil: ${err.message}`
+        );
+      }
     }
   }
 
-  async sendPushNotification(message: any) {
+  async sendPushNotification(notificacion: Notificacion) {
     return CapacitorHttp.post({
       url: 'https://onesignal.com/api/v1/notifications',
       params: {},
-      data: {},
+      data: {
+        app_id: environment.oneSignalId,
+        filters: [{ field: 'tag', relation: '=', key: TAG_ROL }],
+      },
     });
   }
 
-  async obtenerTokensPorRoles(roles: ERolUsuario[]) {
-    const usuariosDispositivos =
-      await this.supabaseService.obtenerColeccion<UsuarioDispositivoRolPerfil>(
-        QUERY_USUARIO_DISPOSITIVO,
-        TABLA_USUARIO_DISPOSITIVO
-      );
-
-    return usuariosDispositivos.filter((u) => roles.includes(u.rol));
+  async sendPushNotificationPorRoles(
+    notificacion: Notificacion,
+    roles: ERolUsuario[]
+  ) {
+    for (let rol of roles) {
+      this.sendPushNotificationPorRol(notificacion, rol);
+    }
   }
 
-  async obtenerTokensPorPerfiles(perfiles: EPerfilEmpleado[]) {
-    const usuariosDispositivos =
-      await this.supabaseService.obtenerColeccion<UsuarioDispositivoRolPerfil>(
-        QUERY_USUARIO_DISPOSITIVO,
-        TABLA_USUARIO_DISPOSITIVO
-      );
+  async sendPushNotificationPorRol(
+    notificacion: Notificacion,
+    rol: ERolUsuario
+  ) {
+    const filtroRol = [
+      { field: 'tag', relation: '=', key: TAG_ROL, value: rol },
+    ];
+    return await this.sendPushNotificationPorFiltro(notificacion, filtroRol);
+  }
 
-    return usuariosDispositivos.filter(
-      (u) => u.perfil != undefined && perfiles.includes(u.perfil)
-    );
+  async sendPushNotificationPorPerfilesEmpleados(
+    notificacion: Notificacion,
+    perfiles: EPerfilEmpleado[]
+  ) {
+    for (let perfil of perfiles) {
+      this.sendPushNotificationPorPerfilEmpleado(notificacion, perfil);
+    }
+  }
+
+  async sendPushNotificationPorPerfilEmpleado(
+    notificacion: Notificacion,
+    perfil: EPerfilEmpleado
+  ) {
+    const filtroRol = [
+      {
+        field: 'tag',
+        relation: '=',
+        key: TAG_ROL,
+        value: ERolUsuario.Empleado,
+      },
+      { operator: 'AND' },
+      { field: 'tag', relation: '=', key: TAG_PERFIL, value: perfil },
+    ];
+    return await this.sendPushNotificationPorFiltro(notificacion, filtroRol);
+  }
+
+  async sendPushNotificationPorFiltro(
+    notificacion: Notificacion,
+    filtro: any[]
+  ) {
+    return await CapacitorHttp.post({
+      url: 'https://onesignal.com/api/v1/notifications',
+      params: {},
+      data: {
+        app_id: environment.oneSignalId,
+        filters: filtro,
+        headings: { en: notificacion.titulo },
+        contents: { en: notificacion.contenido },
+      },
+      headers: {
+        'Content-type': 'application/json',
+        Authorization: `Basic ${environment.oneSignalRestAPIKey}`,
+      },
+    }).then((response: HttpResponse) => {
+      console.log(response);
+      if (response.status == 200)
+        this.toast.success('Notificacion enviada con éxito!');
+      else this.toast.danger('No se pudo enviar la notificación.');
+    });
   }
 }

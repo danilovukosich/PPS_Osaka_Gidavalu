@@ -138,22 +138,6 @@ export class SupabaseService {
     return await this.supabase.auth.getUser();
   }
 
-  async obtenerRolUsuarioLogueado() {
-    let usuario = await this.obtenerUsuarioLogueado();
-    return this.parseRolUsuario(
-      usuario.data.user!.user_metadata['displayName']
-    );
-  }
-
-  parseRolUsuario(rol: string | number): ERolUsuario | undefined {
-    const num = typeof rol === 'string' ? Number(rol) : rol;
-    return Object.values(ERolUsuario)
-      .filter((v) => typeof v === 'number')
-      .includes(num)
-      ? (num as ERolUsuario)
-      : undefined;
-  }
-
   async obtenerTodos(tabla: string, query: string): Promise<any[]> {
     const { data, error } = await this.supabase.from(tabla).select(query);
     if (error) {
