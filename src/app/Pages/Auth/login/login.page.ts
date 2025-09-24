@@ -141,6 +141,10 @@ export class LoginPage implements OnInit {
         this.toast.success('Bienvenido ' + data.user?.email);
         localStorage.setItem('user', JSON.stringify(data.user));
         this.resetForm();
+
+          const audio = new Audio("../../../assets/sounds/intro.mp3");
+          audio.volume = 0.1;
+          audio.play();
         this.router.navigateByUrl('/home/welcome');
       }
     } catch (ex: any) {

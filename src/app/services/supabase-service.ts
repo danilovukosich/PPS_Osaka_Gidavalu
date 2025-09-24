@@ -1,34 +1,42 @@
-import { createClient } from '@supabase/supabase-js';
-import { NgToastService } from 'ng-angular-popup';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
+
+import { MesasComponent } from './../components/mesas/mesas.component';
+import { createClient, RealtimeChannel } from "@supabase/supabase-js";
+import { NgToastService } from "ng-angular-popup";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
 import {
   CLAVE_CREATED_AT,
   CLAVE_ID,
   OBJECT_ORDEN,
   TABLA_USUARIO_DISPOSITIVO,
 } from '../constantes';
-import { ERolUsuario } from '../enums/ERolUsuario';
+import { ERolUsuario } from "../enums/ERolUsuario";
+import { Mesa } from '../models/mesa';
+import { Reserva } from '../models/reserva';
 import { UsuarioDispositivoRolPerfil } from '../models/usuario-dispositivo';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class SupabaseService {
-  // modificar las opciones de auth para que guarde o no la sesion en localstorage
-  // ERROR Acquiring an exclusive Navigator LockManager lock
-  private supabase = createClient(
-    environment.apiUrl,
-    environment.publicAnonKey,
-    {
-      auth: {
-        detectSessionInUrl: false,
-        persistSession: true,
-        autoRefreshToken: true,
-      },
-    }
-  );
+	// modificar las opciones de auth para que guarde o no la sesion en localstorage
+	// ERROR Acquiring an exclusive Navigator LockManager lock
+
+    private channel: RealtimeChannel | null = null;
+
+	private supabase = createClient(
+		environment.apiUrl,
+		environment.publicAnonKey,
+		{
+			auth: {
+				detectSessionInUrl: false,
+				persistSession: true,
+				autoRefreshToken: true,
+			},
+		}
+	);
 
   private supabaseAdmin = createClient(
     environment.apiUrl,
@@ -133,9 +141,14 @@ export class SupabaseService {
     }
   }
 
-  async obtenerUsuarioLogueado() {
-    return await this.supabase.auth.getUser();
-  }
+	async obtenerUsuarioLogueado() {
+		return await this.supabase.auth.getUser();
+	}
+
+    async estadoSesionActiva(){
+        const { data } = await this.supabase.auth.getUser();
+        return !!data.user;
+    }
 
   async obtenerTodos(tabla: string, query: string): Promise<any[]> {
     const { data, error } = await this.supabase.from(tabla).select(query);
@@ -243,27 +256,66 @@ export class SupabaseService {
     return true;
   }
 
-  async registroAnonimoEnAuth() {
-    return await this.supabase.auth.signInAnonymously({
-      options: {
-        data: {
-          displayName: ERolUsuario.ClienteAnonimo,
-        },
-      },
-    });
-  }
+	async registroAnonimoEnAuth() {
+		return await this.supabase.auth.signInAnonymously({
+			options: {
+				data: {
+					displayName: ERolUsuario.ClienteAnonimo,
+				},
+			},
+		});
+	}
 
-  async existeReservaActiva(clienteId: string): Promise<boolean> {
-    const { data, error } = await this.supabase
-      .from('reservas')
-      .select('id')
-      .eq('clienteId', clienteId)
-      .in('estado', [1, 2]);
+    async existeReservaActiva(clienteId: string): Promise<boolean> {
+        const { data, error } = await this.supabase
+            .from('reservas')
+            .select('id')
+            .eq('clienteId', clienteId)
+            .in('estado', [1, 2]);
 
-    if (error) throw error;
+        if (error) throw error;
+        
+        return data.length > 0;
+    }
 
-    return data.length > 0;
-  }
+    subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
+        this.channel = this.supabase.channel(`${table}-channel`)
+            .on('postgres_changes', {
+                event: '*',
+                schema: 'public',
+                table: table
+            }, (payload) => {
+                const newChange = payload.new as any;
+                onNewChange(newChange);
+            }).subscribe((status) => {
+                console.log('Realtime subscription status:', status);
+            });
+
+        return this.channel!;
+    }
+
+
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase
+            .from('mesas')
+            .select(`
+            *,
+            reservas(*)
+            `);
+
+        if (error) {
+            console.error(error);
+            throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+        }
+
+        const mesas = data as Mesa[];
+
+        const disponibles = mesas.filter(mesa =>
+            !mesa.reservas?.some((r: Reserva) => r.estado === 2)
+        );
+
+        return disponibles;
+    }
 
   async obtenerColeccion<T>(query: string, tabla: string) {
     const { data, error } = await this.supabase.from(tabla).select(query);
@@ -275,4 +327,5 @@ export class SupabaseService {
     }
     return data as T[];
   }
+
 }

@@ -50,18 +50,18 @@
     </div>
   </section>
 
-  <ion-modal trigger="open-modal">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-buttons slot="start">
-            <ion-button (click)="cancel()" color="secondary">
-              <span class="material-icons">arrow_back</span>
-            </ion-button>
-          </ion-buttons>
-          <ion-title>Agregar producto</ion-title>
-        </ion-toolbar>
-      </ion-header>
+    <ion-modal trigger="open-modal-producto" >
+        <ng-template>
+            <ion-header>
+                <ion-toolbar>
+                <ion-buttons slot="start">
+                    <ion-button (click)="cancel()" color="secondary">
+                        <span class="material-icons">arrow_back</span>
+                    </ion-button>
+                </ion-buttons>
+                <ion-title >Agregar producto</ion-title>
+                </ion-toolbar>
+            </ion-header>
 
       <ion-content class="ion-padding">
         <section class="modal-container">
@@ -217,8 +217,9 @@
     </ng-template>
   </ion-modal>
 
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button id="open-modal">
+
+	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button id="open-modal-producto">
       <span class="material-icons">add</span>
     </ion-fab-button>
   </ion-fab>

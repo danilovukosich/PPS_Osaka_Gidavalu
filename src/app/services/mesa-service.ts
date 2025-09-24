@@ -37,6 +37,7 @@ export class MesaService {
 
 		const data = await this.supabaseService.insertar(mesa, TABLA_MESAS);
 	}
+    
 	async obtenerTodasLasMesas() {
 		return await this.supabaseService.obtenerTodosConOrden(
 			TABLA_MESAS,
@@ -45,4 +46,8 @@ export class MesaService {
 			{ ascending: true }
 		);
 	}
+
+    async obtenerMesasDisponibles() {
+        return await this.supabaseService.obtenerMesasDisponibles()
+    }
 }

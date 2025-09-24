@@ -4,7 +4,7 @@ import { Reserva } from '../models/reserva';
 import { TABLA_RESERVAS } from '../constantes';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ReservaService {
 
@@ -12,11 +12,10 @@ export class ReservaService {
 
     async realizarReserva(clienteId: string) 
     {
-
         try {
-
             const existe = await this.supabaseService.existeReservaActiva(clienteId);
-            if (existe) {
+            if (existe) 
+            {
                 return false;
             }
 
@@ -27,6 +26,8 @@ export class ReservaService {
             }
             
             const data = await this.supabaseService.insertar(reserva, TABLA_RESERVAS);
+            console.log("DATA",data);
+            
             return data;
 
         } catch (error) {
@@ -37,16 +38,19 @@ export class ReservaService {
     }
 
     async modificarReserva(reservaId: string, campos:any) 
-    {
-        try {
-            
-            const data = await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
-            
-        } catch (error) {
-            throw error;
-        }
+    { 
+        await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
+    }
+
+    async traerReservasPendientes() {
+        return await this.supabaseService.obtenerConFiltro(
+            TABLA_RESERVAS, 
+            "*, usuarios:clienteId ( nombres, apellidos )",
+            'estado', 
+            1);
     }
 
     
+
   
 }

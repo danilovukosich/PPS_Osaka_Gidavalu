@@ -33,29 +33,31 @@
 			</ion-list>
 		</div>
 	</section>
-
-  <ion-modal trigger="open-modal">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-buttons slot="start">
-            <ion-button (click)="cancel()" color="secondary">
-              <span class="material-icons">arrow_back</span>
-            </ion-button>
-          </ion-buttons>
-          <ion-title>Agregar empleado</ion-title>
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="ion-padding">
-        <section class="modal-container">
-          <ion-card class="ion-padding custom-bg">
-            <ion-card-content>
-              <form
-                [formGroup]="empleadoForm"
-                (ngSubmit)="altaEmpleado()"
-                class="ion-padding"
-              >
-                <div class="titulo-modal ion-text-center">Alta empleado</div>
+  
+	<ion-modal trigger="open-modal-usuarios">
+		<ng-template>
+			<ion-header>
+				<ion-toolbar>
+					<ion-buttons slot="start">
+						<ion-button (click)="cancel()" color="secondary">
+							<span class="material-icons">arrow_back</span>
+						</ion-button>
+					</ion-buttons>
+					<ion-title>Agregar empleado</ion-title>
+				</ion-toolbar>
+			</ion-header>
+			<ion-content class="ion-padding">
+				<section class="modal-container">
+					<ion-card class="ion-padding custom-bg">
+						<ion-card-content>
+							<form
+								[formGroup]="empleadoForm"
+								(ngSubmit)="altaEmpleado()"
+								class="ion-padding"
+							>
+								<div class="titulo-modal ion-text-center">
+									Alta empleado
+								</div>
 
                 <ion-item class="custom-item">
                   <ion-input
@@ -217,9 +219,10 @@
     </ng-template>
   </ion-modal>
 
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button id="open-modal">
-      <span class="material-icons">add</span>
-    </ion-fab-button>
-  </ion-fab>
+	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+		<ion-fab-button id="open-modal-usuarios">
+			<span class="material-icons">add</span>
+		</ion-fab-button>
+	</ion-fab>
+
 </ion-content>

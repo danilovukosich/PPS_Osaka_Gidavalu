@@ -1,3 +1,4 @@
+import { GestionReservasComponent } from './components/gestion-reservas/gestion-reservas.component';
 import { Routes } from "@angular/router";
 
 export const routes: Routes = [
@@ -70,19 +71,28 @@ export const routes: Routes = [
 						(m) => m.EmpleadosComponent
 					),
 			},
+            {
+                path: "ingreso-cliente",
+                loadComponent: () =>
+                    import("./components/ingreso-cliente/ingreso-cliente.component").then(
+                        (m) => m.IngresoClienteComponent
+                    ),
+            },
+            {
+                path: "gestion-reservas",
+                loadComponent: () =>
+                    import("./components/gestion-reservas/gestion-reservas.component").then(
+                        (m) => m.GestionReservasComponent
+                    ),
+            },
+
+
 			{
 				path: "clientes",
 				loadComponent: () =>
 					import("./components/clientes/clientes.component").then(
 						(m) => m.ClientesComponent
 					),
-			},
-			{
-				path: "ingreso-cliente",
-				loadComponent: () =>
-					import(
-						"./components/ingreso-cliente/ingreso-cliente.component"
-					).then((m) => m.IngresoClienteComponent),
 			},
 		],
 	},

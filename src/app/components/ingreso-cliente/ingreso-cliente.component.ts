@@ -5,11 +5,11 @@ import { AuthService } from "src/app/services/auth-service";
 import { ReservaService } from "src/app/services/reserva-service";
 
 @Component({
-	selector: "app-ingreso-cliente",
-	templateUrl: "./ingreso-cliente.component.html",
-	styleUrls: ["./ingreso-cliente.component.scss"],
-	standalone: true,
-	imports: [IonButton],
+    selector: 'app-ingreso-cliente',
+    templateUrl: './ingreso-cliente.component.html',
+    styleUrls: ['./ingreso-cliente.component.scss'],
+    standalone: true,
+    imports: [IonButton]
 })
 export class IngresoClienteComponent implements OnInit {
 	constructor(
@@ -31,18 +31,25 @@ export class IngresoClienteComponent implements OnInit {
 			.catch((error) => console.error(error));
 	}
 
-	async solicitarMesa() {
-		try {
-			const mesaSolicitada = await this.reservaService.realizarReserva(
-				this.idClienteActual
-			);
-			if (mesaSolicitada == false) {
-				this.toast.danger("¡Ya existe una solicitud a su nombre!");
-			} else {
-				this.toast.success("¡Mesa solicitada con exito!");
-			}
-		} catch (error) {
-			throw error;
-		}
-	}
+
+    async solicitarMesa()
+    {
+        try 
+        {
+            const mesaSolicitada=await this.reservaService.realizarReserva(this.idClienteActual);
+            if (mesaSolicitada == false)
+            {
+                this.toast.danger('¡Ya existe una solicitud a su nombre!')
+            }
+            else
+            {
+                this.toast.success('¡Mesa solicitada con exito!')
+            }
+
+
+        } catch (error) {
+            throw error;
+        }
+    }
+
 }

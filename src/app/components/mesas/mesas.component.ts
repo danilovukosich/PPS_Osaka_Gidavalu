@@ -75,7 +75,7 @@ import { QRCodeComponent } from "angularx-qrcode";
 	],
 })
 export class MesasComponent implements OnInit {
-	@ViewChild(IonModal) modal!: IonModal;
+	@ViewChild(IonModal) modalCrearMesa!: IonModal;
 
 	mesaform: FormGroup;
 	mesas: any[] = [];
@@ -103,15 +103,26 @@ export class MesasComponent implements OnInit {
 	}
 
 	async ngOnInit() {
-		this.mesas = await this.mesaService.obtenerTodasLasMesas();
-		console.log(this.mesas);
+        try {
+            this.spinner.show();
+            this.mesas = await this.mesaService.obtenerTodasLasMesas();
+            console.log(this.mesas);
+        }
+        catch (err: any) {
+            this.toast.danger("No se pudieron obtener las mesas: " + err.message);
+            console.log(err);
+        }
+        finally {
+            this.spinner.hide();
+        }
+		
 	}
 
 	cancel() {
 		this.resetForm();
 		this.imageSelected = undefined;
 		this.imagePreviewUrl = null;
-		this.modal.dismiss(null, "cancel");
+        this.modalCrearMesa.dismiss(null, "cancel");
 	}
 
 	async altaMesa() {
