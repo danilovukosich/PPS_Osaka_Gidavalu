@@ -1,7 +1,7 @@
 import { Injectable, OnInit } from '@angular/core';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { SupabaseService } from './supabase-service';
-import { TAG_PERFIL, TAG_ROL } from '../constantes';
+import { TAG_ID, TAG_PERFIL, TAG_ROL } from '../constantes';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 import { Capacitor, CapacitorHttp, HttpResponse } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
@@ -39,28 +39,34 @@ export class NotificacionesService implements OnInit {
     }
   }
 
-  async registrarRolNotificaciones() {
+  async registrarNotificacionesTags() {
     const user = await this.supabaseService.obtenerUsuarioLogueado();
 
     const rol = await this.rolPerfilService.parseRolUsuario(
       user.data.user!.user_metadata['displayName']
     );
 
+    OneSignal.User.addTag(TAG_ID, user.data.user?.id?.toString()!);
+
     OneSignal.User.addTag(TAG_ROL, rol?.toString()!);
     if (rol == ERolUsuario.Empleado) {
-      this.toast.info('El rol es empleado');
+      
       try {
         const perfil =
           await this.rolPerfilService.obtenerPerfilEmpleado(
             user.data.user?.id!
           );
-        this.toast.info(perfil?.toString()!);
+        
         OneSignal.User.addTag(TAG_PERFIL, perfil?.toString()!);
       } catch (err: any) {
         this.toast.danger(
           `Error en obtencion y carga de perfil: ${err.message}`
         );
       }
+    }
+    else
+    {
+        OneSignal.User.removeTag(TAG_PERFIL);
     }
   }
 
@@ -74,6 +80,16 @@ export class NotificacionesService implements OnInit {
       },
     });
   }
+
+    async sendPushNotificationPorId(
+        notificacion: Notificacion,
+        id : string
+    ) {
+        const filtroId = [
+            { field: 'tag', relation: '=', key: TAG_ID, value: id },
+        ];
+        return await this.sendPushNotificationPorFiltro(notificacion, filtroId);
+    }
 
   async sendPushNotificationPorRoles(
     notificacion: Notificacion,

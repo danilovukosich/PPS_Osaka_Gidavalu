@@ -10,8 +10,9 @@ export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 export const CLAVE_CREATED_AT = "created_at";
 export const CLAVE_ID = 'id';
 export const OBJECT_ORDEN = { ascending: false };
-export const TAG_ROL = 'rolUsario';
-export const TAG_PERFIL = 'perfilUsario';
+export const TAG_ROL = 'rolUsuario';
+export const TAG_PERFIL = 'perfilUsuario';
+export const TAG_ID = 'idUsuario';
 
 export const QUERY_TODO = '*';
 export const SELECT_EMPLEADO_COMPLETO = `

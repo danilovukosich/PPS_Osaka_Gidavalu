@@ -1,3 +1,4 @@
+import { NotificacionesService } from './../../../services/notificaciones-service';
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -14,6 +15,10 @@ import {
 } from "@ionic/angular/standalone";
 import { Router, RouterLink, RouterOutlet } from "@angular/router";
 import { AuthService } from "src/app/services/auth-service";
+import { EPerfilEmpleado } from "src/app/enums/EPerfilEmpleado";
+import { ERolUsuario } from "src/app/enums/ERolUsuario";
+import { MostrarSiEsPerfil } from "src/app/directives/mostrar-si-es-perfil";
+import { MostrarSiEsRol } from "src/app/directives/mostrar-si-es-rol";
 
 @Component({
 	selector: "app-home",
@@ -21,32 +26,39 @@ import { AuthService } from "src/app/services/auth-service";
 	styleUrls: ["./home.page.scss"],
 	standalone: true,
 	imports: [
-		IonButtons,
-		IonTabBar,
-		IonTabButton,
-		IonButton,
-		IonContent,
-		IonHeader,
-		IonTitle,
-		IonToolbar,
-		CommonModule,
-		FormsModule,
-		RouterOutlet,
-		IonBadge,
-		RouterLink,
-	],
+    IonButtons,
+    IonTabBar,
+    IonTabButton,
+    IonButton,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    RouterOutlet,
+    IonBadge,
+    RouterLink,
+    MostrarSiEsPerfil,
+    MostrarSiEsRol
+],
 })
 export class HomePage implements OnInit {
 	userEmail: string | null = null;
+    ERolUsuario =ERolUsuario;
+    EPerfilEmpleado=EPerfilEmpleado;
 
-	constructor(private router: Router, private auth: AuthService) {}
+	constructor(private router: Router, private auth: AuthService, private notificacionesService:NotificacionesService) {}
 
-	ngOnInit() {
+	async ngOnInit() {
 		const userData = localStorage.getItem("user");
 		if (userData) {
 			const user = JSON.parse(userData);
 			this.userEmail = user.email ?? "Usuario";
 		}
+
+        await this.notificacionesService.registrarNotificacionesTags();
+
 	}
 
 	logout() {

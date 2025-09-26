@@ -23,31 +23,31 @@
 	</div>
 </ion-content>
 <ion-tab-bar slot="bottom">
-	<ion-tab-button routerLink="mesas">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="mesas">
 		<span class="material-icons">table_bar</span>
 		Mesas
 	</ion-tab-button>
-	<ion-tab-button routerLink="productos">
+	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" routerLink="productos">
 		<span class="material-icons">restaurant</span>
 		Comidas
 	</ion-tab-button>
-    <ion-tab-button routerLink="gestion-reservas">
+    <ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" routerLink="gestion-reservas">
 		<span class="material-icons">timer</span>
 		Lista de espera
 	</ion-tab-button>
 	<ion-button color="primary" shape="round" routerLink="welcome">
 		<span class="material-icons">qr_code_scanner</span>
 	</ion-button>
-	<ion-tab-button routerLink="empleados">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="empleados">
 		<span class="material-icons">person_add</span>
 		Empleados
 	</ion-tab-button>
-	<ion-tab-button routerLink="clientes">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"  routerLink="clientes">
 		<span class="material-icons">person_add</span>
 		Clientes
 	</ion-tab-button>
-	<ion-tab-button routerLink="ingreso-cliente">
+	<!-- <ion-tab-button  routerLink="ingreso-cliente">
 		<span class="material-icons">menu</span>
 		Más
-	</ion-tab-button>
+	</ion-tab-button> -->
 </ion-tab-bar>
