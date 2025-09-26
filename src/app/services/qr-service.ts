@@ -49,6 +49,14 @@ export class QrService {
     this.router.navigate([`/home/${data}`]);
   }
 
+    async scanRedirectUrlWithParams(param:any): Promise<void> {
+        const data = await this.scanQrRawValue();
+        if (data == null) {
+            return;
+        }
+        this.router.navigate([`/home/${data}/${param}`]);
+    }
+
 
 
   async scanQrRawValue() {

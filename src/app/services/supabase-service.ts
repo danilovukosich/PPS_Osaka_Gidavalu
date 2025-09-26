@@ -266,17 +266,20 @@ export class SupabaseService {
 		});
 	}
 
-    async existeReservaActiva(clienteId: string): Promise<boolean> {
+    async existeReservaEstados(clienteId: string, estados:any[]): Promise<any> {
         const { data, error } = await this.supabase
             .from('reservas')
             .select('id')
             .eq('clienteId', clienteId)
-            .in('estado', [1, 2]);
+            .in('estado', estados);
 
         if (error) throw error;
         
-        return data.length > 0;
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
     }
+
+
 
     subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
         this.channel = this.supabase.channel(`${table}-channel`)
