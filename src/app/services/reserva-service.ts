@@ -13,9 +13,11 @@ export class ReservaService {
     async realizarReserva(clienteId: string) 
     {
         try {
-            const existe = await this.supabaseService.existeReservaActiva(clienteId);
+            const existe = await this.supabaseService.existeReservaEstados(clienteId, [1,2]);
             if (existe) 
             {
+                console.log("Existe: ",existe);
+                
                 return false;
             }
 
@@ -50,7 +52,6 @@ export class ReservaService {
             1);
     }
 
-    
 
   
 }

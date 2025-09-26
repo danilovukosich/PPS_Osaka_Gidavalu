@@ -94,6 +94,20 @@ export const routes: Routes = [
 						(m) => m.ClientesComponent
 					),
 			},
+            {
+                path: "pedidos",
+                loadComponent: () =>
+                    import("./components/pedidos/pedidos.component").then(
+                        (m) => m.PedidosComponent
+                    ),
+            },
+            {
+                path: "pedido-cliente/:reservaId",
+                loadComponent: () =>
+                    import("./components/pedido-cliente/pedido-cliente.component").then(
+                        (m) => m.PedidoClienteComponent
+                    ),
+            },
 		],
 	},
 
