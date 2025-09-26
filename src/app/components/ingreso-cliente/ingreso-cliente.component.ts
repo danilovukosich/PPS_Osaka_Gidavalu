@@ -1,7 +1,8 @@
 import { Reserva } from './../../models/reserva';
 import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
-import { IonButton, IonContent, IonFabButton, IonFab  } from "@ionic/angular/standalone";
+import { Router } from '@angular/router';
+import { IonButton, IonContent, IonFab  } from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
 import { TABLA_RESERVAS } from "src/app/constantes";
 import { AuthService } from "src/app/services/auth-service";
@@ -14,7 +15,7 @@ import { SupabaseService } from "src/app/services/supabase-service";
     templateUrl: './ingreso-cliente.component.html',
     styleUrls: ['./ingreso-cliente.component.scss'],
     standalone: true,
-    imports: [IonContent, IonButton, IonFabButton,
+    imports: [IonContent, IonButton,
     IonFab, CommonModule]
 })
 export class IngresoClienteComponent implements OnInit {
@@ -27,7 +28,8 @@ export class IngresoClienteComponent implements OnInit {
 		private authService: AuthService,
 		private toast: NgToastService,
         private supabaseService:SupabaseService,
-        private qrService:QrService
+        private qrService:QrService,
+        private router:Router
 	) {}
 
 	
@@ -48,8 +50,6 @@ export class IngresoClienteComponent implements OnInit {
         this.supabaseService.subscribeToChanges((change: any) => {
             this.supabaseService.existeReservaEstados(this.idClienteActual, [2]).then(res => {
                 this.reservaActiva = res;
-                console.log(res);
-                
             });
         }, TABLA_RESERVAS);
 	}
@@ -76,10 +76,20 @@ export class IngresoClienteComponent implements OnInit {
     }
 
 
-    async escanearQrMesa() {
+    async escanearQrMesa() 
+    {
         if(this.reservaActiva)
         {
-            await this.qrService.scanRedirectUrlWithParams(this.reservaActiva[0].id);
+            const data = await this.qrService.scanQrRawValue();
+            
+            if(data==this.reservaActiva[0].mesaId)
+            {
+                this.router.navigate([`/home/pedido-cliente/${data}`]);
+            }
+            else
+            {
+                this.toast.danger("¡No tenes asignada esta mesa!");
+            }
         }
         else
         {

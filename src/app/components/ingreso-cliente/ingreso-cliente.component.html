@@ -11,14 +11,14 @@
                         @if(!reservaActiva) 
                         {
                             <ion-button (click)="solicitarMesa()" color="primary"  class="boton-agregar">
-                               Hacer pedido
+                               Solicitar mesa
                             </ion-button>
                         }
                         @else 
                         {
                             <ion-button (click)="escanearQrMesa()" color="primary"  class="boton-agregar">
                                 <span class="material-symbols-outlined">qr_code_scanner</span>
-                                <div class="texto-boton">Solicitar mesa</div>
+                                <div class="texto-boton">Hacer pedido</div>
                             </ion-button>
                         }
                     </div>

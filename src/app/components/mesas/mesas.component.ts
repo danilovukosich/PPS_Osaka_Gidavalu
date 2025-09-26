@@ -183,7 +183,7 @@ export class MesasComponent implements OnInit {
 
 	// Abrir QR modal
 	abrirQR(mesaId: string) {
-		this.qrAbierto = `/detalle-mesa/${mesaId}`;
+		this.qrAbierto =mesaId;
 		setTimeout(() => {
 			this.mostrarQR = true; // activa la clase .show
 		}, 10); // pequeño delay para que la transición funcione

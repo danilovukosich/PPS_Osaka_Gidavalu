@@ -4,7 +4,7 @@
     </div>
 
 
-    <!-- CLIENTE -->
+    <!-- CLIENTE y MAITRE-->
     <section class="qr-container">
         <div>
             <img class="imagen"
@@ -12,20 +12,28 @@
                 alt="descripcion"
                 width="280"
             />
-            <ion-button size="medium" color="primary" (click)="escanearQrEntrada()" class="boton-escaneo">
-                Escaneá aquí
-            </ion-button>
-            <div class="texto-boton">
-                Escaneá los codigos QR del local.
+            <div *appMostrarSiEsPerfil="EPerfilEmpleado.Maitre" >
+                <ion-button size="medium" color="primary" (click)="escanearQrMesa()" class="boton-escaneo">
+                    Escaneá aquí
+                </ion-button>
+                <div class="texto-boton">
+                    Escaneá los codigos QR de las mesas.
+                </div>
+            </div>
+
+            <div *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]">
+                <ion-button size="medium" color="primary" (click)="escanearQrEntrada()" class="boton-escaneo">
+                    Escaneá aquí
+                </ion-button>
+                <div class="texto-boton">
+                    Escanea para solicitar tu mesa
+                </div>
             </div>
         </div>
     </section>
-    <!-- <ion-card class="ion-padding card-escaneo">
-        <ion-card-title class="titulo-app">Escanear Qrs</ion-card-title>
-         <ion-card-content>
-         </ion-card-content>
 
-    </ion-card> -->
+   
+
+    <!-- GRAL -->
     
-
 </div>
