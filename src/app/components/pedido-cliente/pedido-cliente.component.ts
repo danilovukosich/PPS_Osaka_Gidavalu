@@ -11,15 +11,15 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class PedidoClienteComponent  implements OnInit {
 
-    reservaId!:any;
+    mesaId!:any;
 
     constructor(private route: ActivatedRoute) { }
 
     ngOnInit() 
     {
         this.route.paramMap.subscribe(params => {
-            this.reservaId = params.get('reservaId');
-            console.log("ID Reserva:", this.reservaId);
+            this.mesaId = params.get('mesaId');
+            console.log("ID Reserva:", this.mesaId);
         });
     }
 

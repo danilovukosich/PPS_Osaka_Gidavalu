@@ -269,7 +269,7 @@ export class SupabaseService {
     async existeReservaEstados(clienteId: string, estados:any[]): Promise<any> {
         const { data, error } = await this.supabase
             .from('reservas')
-            .select('id')
+            .select('*')
             .eq('clienteId', clienteId)
             .in('estado', estados);
 

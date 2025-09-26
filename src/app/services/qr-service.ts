@@ -14,31 +14,6 @@ export class QrService {
     private toast:NgToastService
   ) {}
 
-  // async escanearQrUrl() {
-  //     const perm = await BarcodeScanner.requestPermissions();
-  //     if (perm.camera !== 'granted') {
-  //         console.log('Permiso de cámara denegado');
-  //         return;
-  //     }
-
-  //     // Inicia escaneo en vivo
-  //     await BarcodeScanner.scan();
-
-  //     // Escuchar evento correcto: "barcodesScanned"
-  //     const listener = await BarcodeScanner.addListener('barcodesScanned', result => {
-  //         if (result.barcodes.length > 0) {
-  //             const qrValue = result.barcodes[0].rawValue;
-  //             console.log('QR leído:', qrValue);
-
-  //             // Navegar a la ruta
-  //             this.router.navigate([`/${qrValue}`]);
-
-  //             // Cerrar escaneo y limpiar listener
-  //             BarcodeScanner.stopScan();
-  //             listener.remove();
-  //         }
-  //     });
-  // }
 
   async scanRedirectUrl(): Promise<void> {
     const data = await this.scanQrRawValue();
@@ -77,7 +52,7 @@ export class QrService {
         const rawValue = barcodes[0].rawValue;
 
         return rawValue;
-    } 
+    }
     catch (error:any) {
         console.log(error);
         return null;

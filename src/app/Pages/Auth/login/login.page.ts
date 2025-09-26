@@ -93,6 +93,14 @@ export class LoginPage implements OnInit {
       rol: ERolUsuario.Empleado,
       perfil: EPerfilEmpleado.Cocinero,
     },
+      {
+        email: 'maitre@yopmail.com',
+        password: '123456',
+        src: 'https://xtmhojeaavxqiggzpuvb.supabase.co/storage/v1/object/public/imagenes/empleado_Maitre_1758924094984',
+        nombre: 'Maitre Maitruli',
+        rol: ERolUsuario.Empleado,
+        perfil: EPerfilEmpleado.Maitre,
+      },
     {
       email: 'katniss@yopmail.com',
       password: '123456',

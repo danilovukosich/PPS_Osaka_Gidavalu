@@ -51,7 +51,7 @@ export class NotificacionesService implements OnInit {
       this.toast.info('El rol es empleado');
       try {
         const perfil =
-          await this.rolPerfilService.obtenerPerfilEmpleadoLogueado(
+          await this.rolPerfilService.obtenerPerfilEmpleado(
             user.data.user?.id!
           );
         this.toast.info(perfil?.toString()!);

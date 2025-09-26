@@ -102,10 +102,17 @@ export const routes: Routes = [
                     ),
             },
             {
-                path: "pedido-cliente/:reservaId",
+                path: "pedido-cliente/:mesaId",
                 loadComponent: () =>
                     import("./components/pedido-cliente/pedido-cliente.component").then(
                         (m) => m.PedidoClienteComponent
+                    ),
+            },
+            {
+                path: "detalle-mesa/:mesaId",
+                loadComponent: () =>
+                    import("./components/detalle-mesa/detalle-mesa.component").then(
+                        (m) => m.DetalleMesaComponent
                     ),
             },
 		],

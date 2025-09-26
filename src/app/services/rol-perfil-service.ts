@@ -24,17 +24,22 @@ export class RolPerfilService {
       usuario.data.user!.user_metadata['displayName']
     );
   }
-  async obtenerPerfilEmpleadoLogueado(empleadoId: string) {
-    let empleado =
-      await this.supabaseService.obtenerColeccionPorClave<Empleado>(
-        CLAVE_ID,
-        empleadoId,
-        QUERY_TODO,
-        TABLA_EMPLEADOS
-      );
-    if (empleado.length > 0) {
-      let objEmpleado = empleado[0] as Empleado;
-      return objEmpleado.perfilEmpleado;
-    } else return undefined;
+  async obtenerPerfilEmpleadoLogueado() {
+      let usuario = await this.supabaseService.obtenerUsuarioLogueado();
+      return await this.obtenerPerfilEmpleado(usuario.data.user?.id!);
   }
+
+    async obtenerPerfilEmpleado(empleadoId: string) {
+        let empleado =
+            await this.supabaseService.obtenerColeccionPorClave<Empleado>(
+                CLAVE_ID,
+                empleadoId,
+                QUERY_TODO,
+                TABLA_EMPLEADOS
+            );
+        if (empleado.length > 0) {
+            let objEmpleado = empleado[0] as Empleado;
+            return objEmpleado.perfilEmpleado;
+        } else return undefined;
+    }
 }
