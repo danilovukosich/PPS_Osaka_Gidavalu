@@ -44,9 +44,10 @@
 		<span class="material-icons">timer</span>
 		Lista de espera
 	</ion-tab-button>
-	<ion-button color="primary" shape="round" routerLink="welcome">
+	<ion-tab-button routerLink="welcome">
 		<span class="material-icons">qr_code_scanner</span>
-	</ion-button>
+        Escaner QR
+	</ion-tab-button>
 	<ion-tab-button
 		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"
 		routerLink="empleados"
