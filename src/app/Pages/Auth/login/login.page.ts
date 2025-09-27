@@ -145,13 +145,11 @@ export class LoginPage implements OnInit {
 					this.toast.danger('Error: ' + 'Credenciales invalidas');
 				}
 			} else {
-				const rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
-				console.log('Rol usuario logueado:', rolUsuario);
+				const rolUsuario = this.rolPerfilService.parseRolUsuario(data.user?.user_metadata['displayName']);
 				let validado = true;
 
 				if (rolUsuario === ERolUsuario.ClienteRegistrado) {
 					const usuarioCompleto = await this.auth.obtenerClienteCompletoPorId(data.user?.id!);
-					console.log('Usuario completo:', usuarioCompleto);
 					if (
 						usuarioCompleto?.estadoAprobacion === EEstadoAprobacion.Pendiente ||
 						usuarioCompleto?.estadoAprobacion === EEstadoAprobacion.Rechazado
