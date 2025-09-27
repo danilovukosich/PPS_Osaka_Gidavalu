@@ -1,4 +1,4 @@
-import { GestionReservasComponent } from './components/gestion-reservas/gestion-reservas.component';
+import { GestionReservasComponent } from "./components/gestion-reservas/gestion-reservas.component";
 import { Routes } from "@angular/router";
 
 export const routes: Routes = [
@@ -39,6 +39,13 @@ export const routes: Routes = [
 			),
 	},
 	{
+		path: "confirmacion",
+		loadComponent: () =>
+			import("./Pages/Auth/confirmacion/confirmacion.page").then(
+				(m) => m.ConfirmacionPage
+			),
+	},
+	{
 		path: "home",
 		loadComponent: () =>
 			import("./Pages/Layouts/home/home.page").then((m) => m.HomePage),
@@ -71,21 +78,20 @@ export const routes: Routes = [
 						(m) => m.EmpleadosComponent
 					),
 			},
-            {
-                path: "ingreso-cliente",
-                loadComponent: () =>
-                    import("./components/ingreso-cliente/ingreso-cliente.component").then(
-                        (m) => m.IngresoClienteComponent
-                    ),
-            },
-            {
-                path: "gestion-reservas",
-                loadComponent: () =>
-                    import("./components/gestion-reservas/gestion-reservas.component").then(
-                        (m) => m.GestionReservasComponent
-                    ),
-            },
-
+			{
+				path: "ingreso-cliente",
+				loadComponent: () =>
+					import(
+						"./components/ingreso-cliente/ingreso-cliente.component"
+					).then((m) => m.IngresoClienteComponent),
+			},
+			{
+				path: "gestion-reservas",
+				loadComponent: () =>
+					import(
+						"./components/gestion-reservas/gestion-reservas.component"
+					).then((m) => m.GestionReservasComponent),
+			},
 
 			{
 				path: "clientes",
@@ -94,27 +100,27 @@ export const routes: Routes = [
 						(m) => m.ClientesComponent
 					),
 			},
-            {
-                path: "pedidos",
-                loadComponent: () =>
-                    import("./components/pedidos/pedidos.component").then(
-                        (m) => m.PedidosComponent
-                    ),
-            },
-            {
-                path: "pedido-cliente/:mesaId",
-                loadComponent: () =>
-                    import("./components/pedido-cliente/pedido-cliente.component").then(
-                        (m) => m.PedidoClienteComponent
-                    ),
-            },
-            {
-                path: "detalle-mesa/:mesaId",
-                loadComponent: () =>
-                    import("./components/detalle-mesa/detalle-mesa.component").then(
-                        (m) => m.DetalleMesaComponent
-                    ),
-            },
+			{
+				path: "pedidos",
+				loadComponent: () =>
+					import("./components/pedidos/pedidos.component").then(
+						(m) => m.PedidosComponent
+					),
+			},
+			{
+				path: "pedido-cliente/:mesaId",
+				loadComponent: () =>
+					import(
+						"./components/pedido-cliente/pedido-cliente.component"
+					).then((m) => m.PedidoClienteComponent),
+			},
+			{
+				path: "detalle-mesa/:mesaId",
+				loadComponent: () =>
+					import(
+						"./components/detalle-mesa/detalle-mesa.component"
+					).then((m) => m.DetalleMesaComponent),
+			},
 		],
 	},
 

@@ -16,19 +16,24 @@ import {
 	IonInput,
 	IonButton,
 	IonCard,
-	IonFabButton } from "@ionic/angular/standalone";
+	IonFabButton,
+} from "@ionic/angular/standalone";
 import { NgToastService } from "ng-angular-popup";
 import { ClientesService } from "src/app/services/clientes-service";
 import { DatosDNI, DniService } from "src/app/services/dni-service";
 import { PhotoService } from "src/app/services/photo-service";
 import { QrService } from "src/app/services/qr-service";
 import { SpinnerService } from "src/app/services/spinner-service";
+import { NotificacionesService } from "src/app/services/notificaciones-service";
+import { Notificacion } from "src/app/models/notificacion";
+import { ERolUsuario } from "src/app/enums/ERolUsuario";
 
 @Component({
 	selector: "app-register",
 	templateUrl: "./register.page.html",
 	styleUrls: ["./register.page.scss"],
-	imports: [ IonFabButton, 
+	imports: [
+		IonFabButton,
 		IonCard,
 		IonContent,
 		IonItem,
@@ -37,15 +42,19 @@ import { SpinnerService } from "src/app/services/spinner-service";
 		IonButton,
 		ReactiveFormsModule,
 		FormsModule,
-		CommonModule
+		CommonModule,
 	],
 })
 export class RegisterPage {
-
 	registerForm: FormGroup;
 	selectedImageName: string | null = null;
 	protected imageSelected?: Photo;
 	protected imagePreviewUrl: string | null = null;
+
+	notificacion: Notificacion = {
+		titulo: "Nuevo Usuario Registrado",
+		contenido: "Ingrese a la app para verificar el nuevo usuario.",
+	};
 
 	constructor(
 		private fb: FormBuilder,
@@ -55,15 +64,16 @@ export class RegisterPage {
 		private spinner: SpinnerService,
 		private photo: PhotoService,
 		private qrService: QrService,
-		private dniService: DniService
+		private dniService: DniService,
+		private notificacionesService: NotificacionesService
 	) {
 		this.registerForm = this.fb.group({
-		nombres: ["", Validators.required],
-		apellidos: ["", Validators.required],
-		numeroDocumento: ["", Validators.required],
-		email: ["", [Validators.required, Validators.email]],
-		password: ["", Validators.required],
-		foto: [null, Validators.required]
+			nombres: ["", Validators.required],
+			apellidos: ["", Validators.required],
+			numeroDocumento: ["", Validators.required],
+			email: ["", [Validators.required, Validators.email]],
+			password: ["", Validators.required],
+			foto: [null, Validators.required],
 		});
 	}
 
@@ -86,12 +96,15 @@ export class RegisterPage {
 			this.spinner.show();
 			if (this.registerForm.valid) {
 				const formData = this.registerForm.value;
-				const data = await this.clientesService.crearClienteRegistrado(formData, this.imageSelected!);
+				const data = await this.clientesService.crearClienteRegistrado(
+					formData,
+					this.imageSelected!
+				);
 				this.toast.success("Usuario registrado!");
 
 				localStorage.setItem("user", JSON.stringify(data));
 				this.registerForm.reset();
-				this.router.navigate(["/home"]);
+				this.router.navigate(["/confirmacion"]);
 			}
 		} catch (err: any) {
 			this.toast.danger(
@@ -99,6 +112,10 @@ export class RegisterPage {
 			);
 		} finally {
 			this.spinner.hide();
+			this.notificacionesService.sendPushNotificationPorRoles(
+				this.notificacion,
+				[ERolUsuario.Duenio, ERolUsuario.Supervisor]
+			);
 		}
 	}
 
@@ -112,7 +129,7 @@ export class RegisterPage {
 			apellidos: "",
 			numeroDocumento: "",
 			email: "",
-			password: ""
+			password: "",
 		});
 		this.imagePreviewUrl = null;
 		this.imageSelected = undefined;
@@ -128,15 +145,14 @@ export class RegisterPage {
 			const dataDni = await this.qrService.scanQrRawValue();
 			if (dataDni == null && dataDni == undefined)
 				throw new Error("No se pudieron leer los datos del DNI. ");
-			
+
 			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
 			this.registerForm.patchValue({
 				nombres: datosDNI.nombres,
 				apellidos: datosDNI.apellidos,
-				numeroDocumento: datosDNI.numeroDocumento
+				numeroDocumento: datosDNI.numeroDocumento,
 			});
-		}
-		catch(err: any) {
+		} catch (err: any) {
 			this.toast.danger(err.message);
 		}
 	}

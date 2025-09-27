@@ -1,0 +1,30 @@
+<ion-header [translucent]="true">
+	<ion-toolbar>
+		<ion-title>Confirmación de Cuenta</ion-title>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+	<div class="confirmation-container">
+		<div class="icon-container">
+			<ion-icon name="hourglass-outline" size="large" color="warning"></ion-icon>
+		</div>
+
+		<h1 class="confirmation-title">Cuenta Sin Confirmación</h1>
+
+		<p class="confirmation-message">Tu cuenta ha sido registrada exitosamente, pero aún no ha sido validada por un administrador.</p>
+
+		<p class="confirmation-submessage">
+			Por favor, espera que un administrador valide tu cuenta. Recibirás una notificación cuando tu cuenta sea activada.
+		</p>
+
+		<div class="info-card">
+			<ion-icon name="information-circle-outline" color="primary"></ion-icon>
+			<p>Mientras tanto, no podrás acceder a la aplicación. Si tienes alguna pregunta, contacta con el administrador del sistema.</p>
+		</div>
+
+		<ion-button expand="block" color="primary" routerLink="/login" class="back-button">
+			<ion-icon name="arrow-back-outline" slot="start"></ion-icon>Volver al Login</ion-button
+		>
+	</div>
+</ion-content>

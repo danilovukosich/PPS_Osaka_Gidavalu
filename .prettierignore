@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+www/
+build/
+
+# Android
+android/
+
+# Logs
+*.log
+
+# Generated files
+*.generated.*
+
+# Package manager files
+package-lock.json
+yarn.lock
+
+# Environment files
+.env*
+
+# IDE files
+.vscode/
+.idea/
+
+# Capacitor
+ios/
+android/
