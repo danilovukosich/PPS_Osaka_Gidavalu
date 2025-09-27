@@ -6,8 +6,11 @@ export const TABLA_PRODUCTOS = 'productos';
 export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
+export const TABLA_PEDIDOS = 'pedidos';
+export const TABLA_COMANDAS = 'comandas';
+export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
 
-export const CLAVE_CREATED_AT = "created_at";
+export const CLAVE_CREATED_AT = 'created_at';
 export const CLAVE_ID = 'id';
 export const OBJECT_ORDEN = { ascending: false };
 export const TAG_ROL = 'rolUsuario';
