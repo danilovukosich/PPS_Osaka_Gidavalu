@@ -181,7 +181,7 @@ export class ClientesService {
 			foto: u.foto,
 			email: u.clientes?.email,
 			numeroDocumento: u.clientes?.numeroDocumento,
-			estadoAprobacion: u.clientes?.estadoAprovacion,
+			estadoAprobacion: u.clientes?.estadoAprobacion,
 		};
 	}
 

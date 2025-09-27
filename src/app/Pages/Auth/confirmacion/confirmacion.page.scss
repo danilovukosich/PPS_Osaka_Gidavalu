@@ -1,0 +1,115 @@
+.confirmation-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	min-height: 70vh;
+	padding: 20px;
+
+	.icon-container {
+		margin-bottom: 30px;
+
+		ion-icon {
+			font-size: 80px;
+			opacity: 0.8;
+		}
+	}
+
+	.confirmation-title {
+		font-size: 28px;
+		font-weight: bold;
+		color: var(--ion-color-warning);
+		margin-bottom: 20px;
+		text-align: center;
+	}
+
+	.confirmation-message {
+		font-size: 18px;
+		color: var(--ion-color-medium-shade);
+		margin-bottom: 15px;
+		line-height: 1.5;
+		max-width: 400px;
+	}
+
+	.confirmation-submessage {
+		font-size: 16px;
+		color: var(--ion-color-medium);
+		margin-bottom: 30px;
+		line-height: 1.4;
+		max-width: 350px;
+	}
+
+	.info-card {
+		background: var(--ion-color-light);
+		border-radius: 12px;
+		padding: 20px;
+		margin-bottom: 30px;
+		display: flex;
+		align-items: flex-start;
+		text-align: left;
+		max-width: 400px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+		ion-icon {
+			margin-right: 12px;
+			margin-top: 2px;
+			font-size: 20px;
+		}
+
+		p {
+			margin: 0;
+			font-size: 14px;
+			color: var(--ion-color-dark);
+			line-height: 1.4;
+		}
+	}
+
+	.back-button {
+		margin-top: 20px;
+		--border-radius: 25px;
+		font-weight: 600;
+		max-width: 300px;
+	}
+}
+
+// Responsive design
+@media (max-width: 768px) {
+	.confirmation-container {
+		min-height: 60vh;
+		padding: 15px;
+
+		.confirmation-title {
+			font-size: 24px;
+		}
+
+		.confirmation-message {
+			font-size: 16px;
+		}
+
+		.confirmation-submessage {
+			font-size: 15px;
+		}
+
+		.info-card {
+			padding: 15px;
+
+			p {
+				font-size: 13px;
+			}
+		}
+	}
+}
+
+// Dark theme support
+@media (prefers-color-scheme: dark) {
+	.confirmation-container {
+		.info-card {
+			background: var(--ion-color-dark-tint);
+
+			p {
+				color: var(--ion-color-light);
+			}
+		}
+	}
+}
