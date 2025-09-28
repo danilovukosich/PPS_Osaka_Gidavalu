@@ -4,4 +4,46 @@
     background-image: url("../../../assets/images/fondo-app.png");
     background-size: cover; // ajusta la imagen al contenedor
     background-position: center; // centra la imagen
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+    
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+h1{
+    font-weight: 600;
+    color: var(--ion-background-color);
+    padding-bottom: 8px;
+}
+
+.titulo{
+    padding: 1.5%;
+    border: 5px, solid var(--ion-color-primary);
+    border-radius: 15px;
+    background-color: var(--ion-background-color);
+    
+}
+
+.titulo-2{
+    height: 100%;
+    text-align: center;
+    border: 5px, solid var(--ion-color-secondary);
+    border-radius: 15px;
+    background-color: var(--ion-color-primary-tint);
+}
+
+.texto{
+    display: flex;
+    gap: 0.5rem;
+}
+
+ion-card-content{
+    font-size: medium;
 }
