@@ -44,14 +44,15 @@ export class IngresoClienteComponent implements OnInit {
 			})
 			.catch((error) => console.error(error));
 
-        this.reservaActiva= await this.supabaseService.existeReservaEstados(this.idClienteActual, [2]);
-            console.log("Tiene reserva activa: ",this.reservaActiva);
+        // this.reservaActiva= await this.supabaseService.existeReservaEstados(this.idClienteActual, [2]);
+        //     console.log("Tiene reserva activa: ",this.reservaActiva);
             
-        this.supabaseService.subscribeToChanges((change: any) => {
-            this.supabaseService.existeReservaEstados(this.idClienteActual, [2]).then(res => {
-                this.reservaActiva = res;
-            });
-        }, TABLA_RESERVAS);
+        // this.supabaseService.subscribeToChanges((change: any) => {
+        //     this.supabaseService.existeReservaEstados(this.idClienteActual, [2]).then(res => {
+        //         this.reservaActiva = res;
+        //     });
+        // }, TABLA_RESERVAS);
+
 	}
 
 

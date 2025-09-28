@@ -23,7 +23,7 @@ export class MostrarSiEsRol {
 
     private async verificarRolAsync() {
         const rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
-        console.log("ROL USUARIO",rolUsuario);
+        //console.log("ROL USUARIO",rolUsuario);
         
         if (this.rolesPermitidos.includes(rolUsuario!)) {
             this.viewContainer.createEmbeddedView(this.templateRef);

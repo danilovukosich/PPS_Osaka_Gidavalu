@@ -1,34 +1,28 @@
 <div class="welcome">
     <div class="texto-bienvenida">
-        <strong>👋 Bienvenido</strong> {{ userName }}!
+        <strong>👋 Bienvenido</strong> !
     </div>
 
 
     <!-- CLIENTE y MAITRE-->
     <section class="qr-container">
         <div>
+
             <img class="imagen"
                 src="assets/images/qr-image.png"
                 alt="descripcion"
                 width="280"
             />
-            <div *appMostrarSiEsPerfil="EPerfilEmpleado.Maitre" >
-                <ion-button size="medium" color="primary" (click)="escanearQrMesa()" class="boton-escaneo">
+
+            <div>
+                <ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo">
                     Escaneá aquí
                 </ion-button>
                 <div class="texto-boton">
-                    Escaneá los codigos QR de las mesas.
+                    Escaneá los codigos QR del local.
                 </div>
             </div>
 
-            <div *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]">
-                <ion-button size="medium" color="primary" (click)="escanearQrEntrada()" class="boton-escaneo">
-                    Escaneá aquí
-                </ion-button>
-                <div class="texto-boton">
-                    Escanea para solicitar tu mesa
-                </div>
-            </div>
         </div>
     </section>
 
