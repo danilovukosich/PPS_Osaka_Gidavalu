@@ -79,7 +79,7 @@ export class MesasComponent implements OnInit {
 
 	mesaform: FormGroup;
 	mesas: any[] = [];
-	qrAbierto: string | null = null;
+	qrAbierto: any | null = null;
 	mostrarQR: boolean = false;
 
 	protected imageSelected?: Photo;
@@ -183,7 +183,10 @@ export class MesasComponent implements OnInit {
 
 	// Abrir QR modal
 	abrirQR(mesaId: string) {
-		this.qrAbierto =mesaId;
+        this.qrAbierto = JSON.stringify({
+            type: 'qr-mesa',
+            data: mesaId ?? ''
+        });
 		setTimeout(() => {
 			this.mostrarQR = true; // activa la clase .show
 		}, 10); // pequeño delay para que la transición funcione
@@ -196,4 +199,12 @@ export class MesasComponent implements OnInit {
 			this.qrAbierto = null;
 		}, 300); // coincide con la duración de la transición
 	}
+
+    getQrMesa(mesaId:string)
+    {
+        return JSON.stringify({
+            type: 'qr-mesa',
+            data: mesaId ?? ''
+        });
+    }
 }
