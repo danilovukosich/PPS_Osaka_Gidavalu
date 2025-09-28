@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Pedido } from '../models/pedido';
 import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
-import { TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 
 @Injectable({
@@ -14,11 +14,10 @@ export class PedidosService {
 	async crearPedido(pedido: Pedido) {
 		const pedidoBd = await this.supabaseService.insertar(
 			{
-				clienteId: pedido.reserva.clienteId,
 				estado: EEstadoPedido.Pendiente,
 				monto: pedido.monto,
 				tiempoElaboracion: pedido.tiempoElaboracion,
-				mesaId: pedido.reserva.mesaId,
+				reservaId: pedido.reservaId,
 			},
 			TABLA_PEDIDOS
 		);
@@ -36,10 +35,19 @@ export class PedidosService {
 			c.productos.map(p => ({
 				productoId: p.productoId,
 				cantidad: p.cantidad,
-				comandaId: comandasBd[i].id, // el id asignado en BD
+				comandaId: comandasBd[i].id,
 			}))
 		);
 
 		await this.supabaseService.insertarMultiples(comandaProductos, TABLA_COMANDA_PRODUCTO);
+		return pedidoBd.id;
+	}
+
+	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
+		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+	}
+
+	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
+		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { estado: estado });
 	}
 }

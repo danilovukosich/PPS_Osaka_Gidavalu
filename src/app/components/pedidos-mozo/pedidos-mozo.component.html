@@ -1,0 +1,41 @@
+<ion-content>
+	<div class="container">
+		<div class="content">
+			<h1 class="titulo">Pedidos pendientes</h1>
+
+			@for (pedido of pedidos; track pedido.id) {
+			<ion-card class="pedido-card">
+				<ion-card-header>
+					<ion-card-title> Pedido #{{ pedido.id }} </ion-card-title>
+				</ion-card-header>
+
+				<ion-card-content>
+					<div class="texto"><strong>Mesa:</strong> {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa asignada' }}</div>
+					<div class="texto"><strong>Estado:</strong> {{ EEstadoPedido[pedido.estado] }}</div>
+					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
+					<div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
+
+					<div class="comandas">
+						@for (comanda of pedido.comandas; track comanda.id) {
+						<div class="comanda">
+							<h3>Sector: {{ comanda.sectorPreparacion }}</h3>
+							<ul>
+								@for (prod of comanda.productos; track prod.id) {
+								<li>{{ prod.cantidad }}x {{ prod.producto?.nombre }} - ${{ prod.producto?.precio }}</li>
+								}
+							</ul>
+						</div>
+						}
+					</div>
+					@if (pedido.estado == EEstadoPedido.Pendiente) {
+					<div class="acciones">
+						<ion-button color="success" (click)="aprobarPedido(pedido)"> Aprobar </ion-button>
+						<ion-button color="danger" (click)="rechazarPedido(pedido)"> Rechazar </ion-button>
+					</div>
+					}
+				</ion-card-content>
+			</ion-card>
+			}
+		</div>
+	</div>
+</ion-content>

@@ -47,6 +47,54 @@ export const QUERY_PRODUCTOS = `
     )
   `;
 
+export const QUERY_PEDIDOS = `
+  id,
+  tiempoElaboracion,
+  monto,
+  estado,
+  reserva:reservaId (
+    id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )
+  ),
+  comandas:comandas (
+    id,
+    sectorPreparacion,
+    productos:comandaProducto (
+      id,
+      cantidad,
+      producto:productoId (
+        id,
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto,
+        imagenes:imagenesProductos (
+          id,
+          urlImagen
+        )
+      )
+    )
+  )
+`;
+
+export const QUERY_RESERVA = `
+id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )`;
 export const SELECT_CLIENTE_COMPLETO = `
   id,
   apellidos,

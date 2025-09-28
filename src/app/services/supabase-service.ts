@@ -3,7 +3,7 @@ import { createClient, RealtimeChannel } from '@supabase/supabase-js';
 import { NgToastService } from 'ng-angular-popup';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN, TABLA_USUARIO_DISPOSITIVO } from '../constantes';
+import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN, QUERY_RESERVA, TABLA_USUARIO_DISPOSITIVO } from '../constantes';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { Mesa } from '../models/mesa';
 import { Reserva } from '../models/reserva';
@@ -211,7 +211,7 @@ export class SupabaseService {
 	}
 
 	async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
-		const { data, error } = await this.supabase.from('reservas').select('*').eq('mesaId', mesaId).in('estado', estados);
+		const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
 
 		if (error) throw error;
 
@@ -261,6 +261,15 @@ export class SupabaseService {
 
 	async obtenerColeccion<T>(query: string, tabla: string) {
 		const { data, error } = await this.supabase.from(tabla).select(query);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);
+		}
+		return data as T[];
+	}
+
+	async obtenerColeccionContains<T>(query: string, tabla: string, clave: string, valores: any[]) {
+		const { data, error } = await this.supabase.from(tabla).select(query).in(clave, valores);
 		if (error) {
 			console.log(error);
 			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);

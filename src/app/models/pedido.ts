@@ -1,3 +1,4 @@
+import { EEstadoPedido } from '../enums/EEstadoPedido';
 import { Comanda } from './comanda';
 import { Reserva } from './reserva';
 
@@ -8,4 +9,5 @@ export interface Pedido {
 	reserva: Reserva;
 	tiempoElaboracion: number;
 	monto: number;
+	estado: EEstadoPedido;
 }

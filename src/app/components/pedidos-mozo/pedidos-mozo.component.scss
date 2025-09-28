@@ -1,0 +1,59 @@
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 5rem;
+}
+
+h1 {
+	font-weight: 600;
+	padding-bottom: 8px;
+}
+
+.titulo {
+	padding: 1.5%;
+	border: 5px, solid var(--ion-color-primary);
+	border-radius: 15px;
+	background-color: var(--ion-background-color);
+}
+
+.titulo-2 {
+	height: 100%;
+	text-align: center;
+	border: 5px, solid var(--ion-color-secondary);
+	border-radius: 15px;
+	background-color: var(--ion-color-primary-tint);
+}
+
+.texto {
+	display: flex;
+	gap: 0.5rem;
+}
+
+ion-card-content {
+	font-size: medium;
+}
+.pedido-card {
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.comandas {
+	margin-top: 1rem;
+	text-align: left;
+}
+
+.comanda h3 {
+	margin: 0.5rem 0;
+	font-size: 1rem;
+	color: var(--ion-color-primary);
+}
+
+.comanda ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.comanda li {
+	margin-bottom: 0.3rem;
+}

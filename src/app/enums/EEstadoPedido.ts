@@ -7,5 +7,5 @@ export enum EEstadoPedido {
 	Entregado = 5,
 	CuentaSolicitada = 6,
 	PagoPendienteAprobacion = 7,
-	Finalziado = 8,
+	Finalizado = 8,
 }

@@ -23,6 +23,16 @@ import { ReservaService } from 'src/app/services/reserva-service';
 import { PedidosService } from 'src/app/services/pedidos-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { NgToastService } from 'ng-angular-popup';
+import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { Notificacion } from 'src/app/models/notificacion';
+import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+
+interface Categoria {
+	id: string; // usado como id en template / value del segment-button
+	label: string; // texto visible
+	productos: Producto[];
+}
 
 @Component({
 	selector: 'app-pedido-cliente',
@@ -37,6 +47,12 @@ export class PedidoClienteComponent implements OnInit {
 	protected cantidades: {
 		[productoId: string]: { producto: Producto; cantidad: number };
 	} = {};
+
+	categorias: Categoria[] = [
+		{ id: 'comidas', label: 'Comidas', productos: [] },
+		{ id: 'bebidas', label: 'Bebidas', productos: [] },
+		{ id: 'postres', label: 'Postres', productos: [] },
+	];
 	swiperModules = [IonicSlides];
 	productos: Producto[] = [];
 	constructor(
@@ -46,7 +62,8 @@ export class PedidoClienteComponent implements OnInit {
 		private pedidosService: PedidosService,
 		private spinner: SpinnerService,
 		private toast: NgToastService,
-		private router: Router
+		private router: Router,
+		private notificacionesService: NotificacionesService
 	) {}
 	async ngOnInit() {
 		this.route.paramMap.subscribe(params => {
@@ -54,6 +71,11 @@ export class PedidoClienteComponent implements OnInit {
 		});
 
 		this.productos = await this.productosService.obtenerTodosProductos();
+		this.categorias = [
+			{ id: 'comidas', label: 'Comidas', productos: this.comidas },
+			{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
+			{ id: 'postres', label: 'Postres', productos: this.postres },
+		];
 	}
 
 	agregar(item: Producto) {
@@ -92,6 +114,10 @@ export class PedidoClienteComponent implements OnInit {
 		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Bebida);
 	}
 
+	get postres() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
+	}
+
 	async confirmarPedido() {
 		try {
 			this.spinner.show();
@@ -115,7 +141,6 @@ export class PedidoClienteComponent implements OnInit {
 					cantidad: item.cantidad,
 				});
 			});
-
 			const reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
 
 			const pedido: Pedido = {
@@ -124,10 +149,15 @@ export class PedidoClienteComponent implements OnInit {
 				tiempoElaboracion: this.tiempoTotal,
 				reserva,
 				reservaId: reserva.id,
+				estado: EEstadoPedido.Pendiente,
 			};
 
-			await this.pedidosService.crearPedido(pedido);
-
+			const pedidoId = await this.pedidosService.crearPedido(pedido);
+			const noti: Notificacion = {
+				titulo: `Nuevo pedido pendiente de aprobación`,
+				contenido: `Se creó un pedido para la mesa ${reserva.mesa.numeroMesa}`,
+			};
+			this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 			this.toast.success('¡Pedido creado con éxito!');
 			this.router.navigate(['/home/ingreso-cliente']);
 		} catch (err: any) {

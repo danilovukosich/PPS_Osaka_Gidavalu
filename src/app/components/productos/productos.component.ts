@@ -4,44 +4,39 @@ import {
 	IonContent,
 	IonFab,
 	IonFabButton,
-	IonInput,
-	IonItem,
 	IonModal,
-	IonHeader,
-	IonToolbar,
-	IonButtons,
-	IonButton,
-	IonTitle,
 	IonCard,
 	IonCardHeader,
-	IonSelectOption,
 	IonCardTitle,
 	IonCardContent,
 	IonGrid,
 	IonRow,
 	IonCol,
-	IonTextarea,
 } from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
 import { Producto } from 'src/app/models/Producto';
 import { ProductosService } from 'src/app/services/productos-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
-import { SpinnerComponent } from '../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { PhotoService } from 'src/app/services/photo-service';
 import { IonicSlides } from '@ionic/angular';
-import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { chevronForward, chevronBack } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+
+interface Categoria {
+	id: string;
+	label: string;
+	productos: Producto[];
+}
+
 @Component({
 	selector: 'app-productos',
 	templateUrl: './productos.component.html',
 	styleUrls: ['./productos.component.scss'],
 	imports: [
-		IonTextarea,
 		IonCol,
 		IonRow,
 		IonGrid,
@@ -49,23 +44,12 @@ import { addIcons } from 'ionicons';
 		IonCardTitle,
 		IonCardHeader,
 		IonCard,
-		IonTitle,
-		IonButton,
-		IonButtons,
-		IonToolbar,
-		IonHeader,
-		IonItem,
-		IonInput,
 		IonFabButton,
 		IonFab,
 		IonContent,
 		IonModal,
-		IonSelectOption,
 		ReactiveFormsModule,
-		SpinnerComponent,
-		NgToastComponent,
 		CommonModule,
-		MostrarSiEsPerfil,
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
@@ -79,6 +63,11 @@ export class ProductosComponent implements OnInit {
 	EPerfilEmpleado = EPerfilEmpleado;
 	swiperModules = [IonicSlides];
 
+	protected categorias: Categoria[] = [
+		{ id: 'comidas', label: 'Comidas', productos: [] },
+		{ id: 'bebidas', label: 'Bebidas', productos: [] },
+		{ id: 'postres', label: 'Postres', productos: [] },
+	];
 	constructor(
 		private fb: FormBuilder,
 		private toast: NgToastService,
@@ -108,7 +97,11 @@ export class ProductosComponent implements OnInit {
 			this.productos = await this.productosService.obtenerTodosProductos();
 
 			const perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
-
+			this.categorias = [
+				{ id: 'comidas', label: 'Comidas', productos: this.comidas },
+				{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
+				{ id: 'postres', label: 'Postres', productos: this.postres },
+			];
 			const tipoProductoControl = this.productoForm.get('tipoProducto');
 
 			if (perfilEmpleado === EPerfilEmpleado.Bartender) {
@@ -128,6 +121,17 @@ export class ProductosComponent implements OnInit {
 		}
 	}
 
+	get comidas() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Plato);
+	}
+
+	get bebidas() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Bebida);
+	}
+
+	get postres() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
+	}
 	cancel() {
 		this.resetForm();
 		this.modal.dismiss(null, 'cancel');
