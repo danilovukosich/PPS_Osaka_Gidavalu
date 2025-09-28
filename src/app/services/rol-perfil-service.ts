@@ -8,6 +8,7 @@ import { Empleado } from '../models/empleado';
   providedIn: 'root',
 })
 export class RolPerfilService {
+    
   constructor(private supabaseService: SupabaseService) {}
   parseRolUsuario(rol: string | number): ERolUsuario | undefined {
     const num = typeof rol === 'string' ? Number(rol) : rol;
@@ -41,5 +42,10 @@ export class RolPerfilService {
             let objEmpleado = empleado[0] as Empleado;
             return objEmpleado.perfilEmpleado;
         } else return undefined;
+    }
+
+    esCliente(userRol: any) 
+    {
+        return userRol == ERolUsuario.ClienteAnonimo || userRol == ERolUsuario.ClienteRegistrado;
     }
 }

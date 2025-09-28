@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { DetalleMesaComponent } from './detalle-mesa.component';
+import { MesaClienteComponent } from './mesa-cliente.component';
 
-describe('DetalleMesaComponent', () => {
-  let component: DetalleMesaComponent;
-  let fixture: ComponentFixture<DetalleMesaComponent>;
+describe('MesaClienteComponent', () => {
+  let component: MesaClienteComponent;
+  let fixture: ComponentFixture<MesaClienteComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DetalleMesaComponent ],
+      declarations: [ MesaClienteComponent ],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DetalleMesaComponent);
+    fixture = TestBed.createComponent(MesaClienteComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

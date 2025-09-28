@@ -1,3 +1,36 @@
-<p>
-  detalle-mesa works!
-</p>
+<ion-content>
+
+    <div class="container">
+        <div class="content">
+            <div class="titulo">
+                <div class="titulo-2">
+                    <h1>
+                        Información de mesa
+                    </h1>
+                </div>
+            </div>
+
+            <ion-card>
+                <img alt="Silhouette of mountains" [src]="mesa ? mesa[0].foto : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
+                <ion-card-header>
+                    <ion-card-title>Mesa Nro. {{mesa[0].numeroMesa ?? 0}}</ion-card-title>
+                    
+                </ion-card-header>
+    
+                <ion-card-content>
+                    <div class="texto">
+                        <strong>Tipo de mesa:</strong><p>{{ETipoMesa[mesa.tipoMesa ?? "0"]}}</p>
+                    </div>
+                    <div class="texto">
+                        <strong>Cantidad de comensales:</strong><p>{{mesa[0].cantidadComensales ?? 0}}</p>
+                    </div>
+                    <div class="texto">
+                        <strong>Estado:</strong><p>{{mesa[0].estado ?? 'nada'}}</p>
+                    </div>
+                    
+                </ion-card-content>
+            </ion-card>
+        </div>
+    </div>
+
+</ion-content>
