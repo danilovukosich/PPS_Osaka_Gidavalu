@@ -49,6 +49,8 @@ export class PedidosMozoComponent implements OnInit {
 				contenido: 'Tu pedido fue aprobado!',
 			};
 			await this.notificacionesService.sendPushNotificationPorId(noti, pedido.reserva.clienteId);
+			this.toast.success('Pedido aprobado correctamente!');
+			this.pedidos = this.pedidos.filter(p => p.id !== pedido.id);
 		} catch (error: any) {
 			this.toast.danger(`Error al actualizar pedido: ${error.message}`);
 		} finally {
@@ -65,6 +67,8 @@ export class PedidosMozoComponent implements OnInit {
 				contenido: 'Tu pedido fue rechazado, entrá y modificalo',
 			};
 			await this.notificacionesService.sendPushNotificationPorId(noti, pedido.reserva.clienteId);
+			this.toast.success('Pedido rechazado correctamente');
+			this.pedidos = this.pedidos.filter(p => p.id !== pedido.id);
 		} catch (error: any) {
 			this.toast.danger(`Error al actualizar pedido: ${error.message}`);
 		} finally {
