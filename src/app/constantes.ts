@@ -1,3 +1,5 @@
+import { query } from "@angular/animations";
+
 export const TABLA_MESAS = 'mesas';
 export const TABLA_RESERVAS = 'reservas';
 export const TABLA_USUARIOS = 'usuarios';
@@ -54,5 +56,12 @@ export const SELECT_CLIENTE_COMPLETO = `
     email,
     numeroDocumento,
     estadoAprobacion
+  )
+`;
+
+export const SELECT_MESA = `
+  *,
+  reservas (
+    *
   )
 `;

@@ -50,4 +50,8 @@ export class MesaService {
     async obtenerMesasDisponibles() {
         return await this.supabaseService.obtenerMesasDisponibles()
     }
+
+    async obtenerMesa(clave: string, valor: string, query:string, tabla:string) {
+        return await this.supabaseService.obtenerPorClave(clave, valor, query,tabla);
+    }
 }
