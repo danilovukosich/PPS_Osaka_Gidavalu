@@ -55,14 +55,18 @@ export class EmailService {
 		nombreSender: string,
 		emailDestino: string[],
 		subject: string,
-		message: string,
+		titulo: string,
+		mensaje1: string,
+		mensaje2: string,
 		emailsCC?: string[],
 		emailsBCC?: string[]
 	): Promise<EmailJSResponseStatus> {
 		const templateParams: FormatoEmail = {
 			from_name: nombreSender,
 			subject: subject,
-			message: message,
+			titulo: titulo,
+			mensaje1: mensaje1,
+			mensaje2: mensaje2,
 		};
 
 		if (emailDestino && emailDestino.length > 0) {
@@ -91,14 +95,16 @@ export class EmailService {
 		nombreSender: string,
 		emailsDestino: string[],
 		subject: string,
-		message: string,
+		titulo: string,
+		mensaje1: string,
+		mensaje2: string,
 		delayMs: number = 1000
 	): Promise<EmailJSResponseStatus[]> {
 		const resultados: EmailJSResponseStatus[] = [];
 
 		for (const email of emailsDestino) {
 			try {
-				const resultado = await this.enviarEmailPersonalizado(nombreSender, [email], subject, message);
+				const resultado = await this.enviarEmailPersonalizado(nombreSender, [email], subject, titulo, mensaje1, mensaje2);
 				resultados.push(resultado);
 				console.log(`Email enviado exitosamente a: ${email}`);
 
