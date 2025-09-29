@@ -88,7 +88,12 @@ export class ClienteAnonimoPage {
 
 				// Enviar email de notificación de registro
 				try {
-					await this.emailService.enviarEmailRegistroAnonimo(formData.nombres);
+					await this.emailService.enviarEmailPersonalizado(
+						'Osaka Restaurant',
+						['insua.guido@gmail.com', 'guido.agustin@pm.me'],
+						'Nuevo Registro de Cliente Anónimo',
+						`Se ha registrado un nuevo cliente anónimo con el nombre: ${formData.nombres}`
+					);
 					console.log('Email de notificación enviado correctamente');
 				} catch (emailError) {
 					console.error('Error enviando email de notificación:', emailError);
@@ -99,7 +104,7 @@ export class ClienteAnonimoPage {
 				localStorage.setItem('user', JSON.stringify(data));
 				this.resetImagePreview();
 				this.registerForm.reset();
-				this.router.navigate(['/home']);
+				this.router.navigateByUrl('/home/welcome');
 			}
 		} catch (err: any) {
 			this.toast.danger('Se produjo un error en el registro: ' + err.message);
@@ -125,28 +130,5 @@ export class ClienteAnonimoPage {
 	private resetImagePreview() {
 		this.imagePreviewUrl = null;
 		this.imageSelected = undefined;
-	}
-
-	// Métodos de ejemplo para demostrar el uso del EmailService
-	async enviarEmailPrueba() {
-		try {
-			await this.emailService.enviarEmailPersonalizado(
-				'test@example.com',
-				'Email de Prueba',
-				'Este es un email de prueba desde la aplicación Osaka'
-			);
-			this.toast.success('Email de prueba enviado');
-		} catch (error) {
-			this.toast.danger('Error enviando email de prueba');
-			console.error('Error:', error);
-		}
-	}
-
-	async verificarEstadoEmailJS() {
-		if (this.emailService.isEmailJSReady()) {
-			this.toast.success('EmailJS está listo para usar');
-		} else {
-			this.toast.warning('EmailJS no está inicializado');
-		}
 	}
 }
