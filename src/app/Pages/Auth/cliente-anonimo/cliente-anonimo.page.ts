@@ -92,7 +92,9 @@ export class ClienteAnonimoPage {
 						'Osaka Restaurant',
 						['insua.guido@gmail.com', 'guido.agustin@pm.me'],
 						'Nuevo Registro de Cliente Anónimo',
-						`Se ha registrado un nuevo cliente anónimo con el nombre: ${formData.nombres}`
+						'Se ha registrado un nuevo cliente anónimo',
+						'Estimado dueño y administrador, ',
+						`Se les informa que se realizó un nuevo registro anónimo con el nombre:  ${formData.nombres}`
 					);
 					console.log('Email de notificación enviado correctamente');
 				} catch (emailError) {
