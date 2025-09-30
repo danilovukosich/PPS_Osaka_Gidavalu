@@ -84,13 +84,10 @@ export const routes: Routes = [
 			{
 				path: 'selector',
 				loadComponent: () => import('./components/juegos/selector/selector.component').then(m => m.SelectorComponent),
-				children: [
-					{
-						path: 'busca-minas',
-						loadComponent: () =>
-							import('./components/juegos/busca-minas/busca-minas.component').then(m => m.BuscaMinasComponent),
-					},
-				],
+			},
+			{
+				path: 'busca-minas',
+				loadComponent: () => import('./components/juegos/busca-minas/busca-minas.component').then(m => m.BuscaMinasComponent),
 			},
 		],
 	},
