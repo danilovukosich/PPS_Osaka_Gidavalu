@@ -2,99 +2,82 @@
 	<ion-button (click)="goToLanding()" color="secondary">
 		<span class="material-icons">arrow_back</span>
 	</ion-button>
-    <div class="titulo ion-text-center">Registro</div>
-
+	<div class="titulo ion-text-center">Registro</div>
 </div>
 
 <ion-content class="ion-padding">
 	<section class="register-container">
 		<ion-card class="ion-padding custom-bg">
-
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
-
-				
-
 				<div class="ion-text-center ion-margin-bottom">
-				<ion-button color="primary" (click)="scanDniQr()">
-					<span class="material-symbols-outlined">
-                        barcode_scanner
-                    </span>
-                    <div class="texto-boton-escaneo">
-                        Escanear DNI
-                    </div>
-				</ion-button>
+					<ion-button color="primary" (click)="scanDniQr()">
+						<span class="material-symbols-outlined"> barcode_scanner </span>
+						<div class="texto-boton-escaneo">Escanear DNI</div>
+					</ion-button>
 				</div>
-				<ion-item  class="custom-item">
+				<ion-item class="custom-item">
 					<ion-input label="Nombres" labelPlacement="floating" formControlName="nombres" type="text"></ion-input>
-                </ion-item >
-					@if(registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched) {
-					<div class="text-danger">Los nombres son obligatorios</div>
-					}
+				</ion-item>
+				@if(registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched) {
+				<div class="text-danger">Los nombres son obligatorios</div>
+				}
 
-                <ion-item class="custom-item">
+				<ion-item class="custom-item">
 					<ion-input label="Apellidos" labelPlacement="floating" formControlName="apellidos" type="text"></ion-input>
-                </ion-item>
-					@if(registerForm.get('apellidos')?.invalid && registerForm.get('apellidos')?.touched) {
-					<div class="text-danger">Los apellidos son obligatorios</div>
-					}
+				</ion-item>
+				@if(registerForm.get('apellidos')?.invalid && registerForm.get('apellidos')?.touched) {
+				<div class="text-danger">Los apellidos son obligatorios</div>
+				}
 
-                <ion-item class="custom-item">
-					
-					<ion-input label="Número de Documento" labelPlacement="floating"  formControlName="numeroDocumento" type="text"></ion-input>
-                </ion-item>
-					@if(registerForm.get('numeroDocumento')?.invalid && registerForm.get('numeroDocumento')?.touched) {
-					<div class="text-danger">El número de documento es obligatorio</div>
-					}
+				<ion-item class="custom-item">
+					<ion-input
+						label="Número de Documento"
+						labelPlacement="floating"
+						formControlName="numeroDocumento"
+						type="number"
+					></ion-input>
+				</ion-item>
+				@if(registerForm.get('numeroDocumento')?.invalid && registerForm.get('numeroDocumento')?.touched) {
+				<div class="text-danger">El número de documento es obligatorio</div>
+				}
 
-                <ion-item class="custom-item">
-				
+				<ion-item class="custom-item">
 					<ion-input label="Correo" labelPlacement="floating" formControlName="email" type="email"></ion-input>
-                </ion-item>
-					@if(registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
-					<div class="text-danger">Correo inválido</div>
-					}
+				</ion-item>
+				@if(registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+				<div class="text-danger">Correo inválido</div>
+				}
 
-                <ion-item class="custom-item">
+				<ion-item class="custom-item">
 					<ion-input label="Clave" labelPlacement="floating" formControlName="password" type="password"></ion-input>
-                </ion-item>
-					@if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
-					<div class="text-danger">La contraseña es obligatoria</div>
-					}
+				</ion-item>
+				@if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+				<div class="text-danger">La contraseña es obligatoria</div>
+				}
 
 				<div class="camera">
 					<ion-fab-button (click)="takePicture()">
 						<span class="material-icons">photo_camera</span>
 					</ion-fab-button>
 					<div class="image-preview" [ngClass]="{'not-blank': imagePreviewUrl}">
-						<img [src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'" alt="">
+						<img
+							[src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'"
+							alt=""
+						/>
 					</div>
 
-					<div class="custom-item-photo "></div>
+					<div class="custom-item-photo"></div>
 					<div class="validators">
-						@if(registerForm.get('foto')?.invalid && registerForm.get('foto')?.touched)
-						{
-							<ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
+						@if(registerForm.get('foto')?.invalid && registerForm.get('foto')?.touched) {
+						<ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
 						}
 					</div>
 				</div>
-				
-				<section class="ion-margin botones-primarios">
-					<ion-button
-						expand="block"
-						type="submit"
-						[disabled]="registerForm.invalid"
-					>
-						Registrar
-					</ion-button>
 
-					<ion-button
-						expand="block"
-						color="secondary"
-						type="button"
-						(click)="goToLogin()"
-					>
-						Ya tengo cuenta
-					</ion-button>
+				<section class="ion-margin botones-primarios">
+					<ion-button expand="block" type="submit" [disabled]="registerForm.invalid"> Registrar </ion-button>
+
+					<ion-button expand="block" color="secondary" type="button" (click)="goToLogin()"> Ya tengo cuenta </ion-button>
 				</section>
 			</form>
 		</ion-card>
