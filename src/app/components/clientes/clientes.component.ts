@@ -1,4 +1,4 @@
-import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -48,7 +48,7 @@ export class ClientesComponent implements OnInit {
 	protected imageSelected?: Photo;
 	protected imagePreviewUrl: string | null = null;
 
-	EPerfilEmpleado = EPerfilEmpleado;
+	ERolUsuario = ERolUsuario;
 	EEstadoAprobacion = EEstadoAprobacion;
 
 	constructor(private clientesService: ClientesService, private emailService: EmailService) {
