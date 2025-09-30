@@ -1,0 +1,73 @@
+<ion-content class="ion-padding">
+	<div class="container">
+		<!-- Panel de información -->
+		<div class="header-interno">
+			<h1 class="titulo-juego">💣 Busca Minas</h1>
+			<ion-button fill="clear" color="secondary" (click)="volverAlSelector()" class="btn-volver">
+				<span class="material-icons">arrow_back</span>
+			</ion-button>
+		</div>
+		<div class="info-panel">
+			<div class="info-item">
+				<span class="material-icons">military_tech</span>
+				<span>{{ minasRestantes() }} minas</span>
+			</div>
+			<div class="info-item">
+				<span class="material-icons">timer</span>
+				<span>{{ tiempo() }}s</span>
+			</div>
+		</div>
+
+		<!-- Controles -->
+		<div class="controls-panel">
+			<ion-button color="secondary" (click)="iniciarJuego()" class="control-button">
+				<span class="material-icons">refresh</span>
+				Reiniciar
+			</ion-button>
+
+			<ion-button
+				[color]="modoBandera() ? 'warning' : 'medium'"
+				(click)="alternarModoBandera()"
+				class="control-button"
+				[class.active]="modoBandera()"
+			>
+				<span class="material-icons">flag</span>
+				{{ modoBandera() ? 'Bandera ON' : 'Bandera OFF' }}
+			</ion-button>
+		</div>
+
+		<!-- Tablero de juego -->
+		<div class="board">
+			<div *ngFor="let fila of tablero(); let i = index" class="row">
+				<div
+					*ngFor="let celda of fila; let j = index"
+					class="cell"
+					[class.revealed]="celda.revelada"
+					[class.flagged]="celda.marcada"
+					[class.mine]="celda.revelada && celda.mina"
+					tabindex="0"
+					role="button"
+					(click)="manejarClickCelda(i, j)"
+					(keydown)="manejarTecla($event, i, j)"
+				>
+					<span *ngIf="celda.revelada && celda.mina" class="mine-icon">💣</span>
+					<span *ngIf="celda.revelada && !celda.mina && celda.valor > 0" [class]="'number-' + celda.valor">{{
+						celda.valor
+					}}</span>
+					<span *ngIf="!celda.revelada && celda.marcada" class="flag-icon">🚩</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Mensaje final -->
+		<div
+			*ngIf="mensajeFinal()"
+			class="mensaje-final"
+			[class.victoria]="mensajeFinal()?.includes('Ganaste')"
+			[class.derrota]="mensajeFinal()?.includes('Perdiste')"
+		>
+			{{ mensajeFinal() }}
+			<ion-button color="primary" (click)="iniciarJuego()" class="btn-reiniciar"> Jugar de nuevo </ion-button>
+		</div>
+	</div>
+</ion-content>

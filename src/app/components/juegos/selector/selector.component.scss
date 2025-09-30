@@ -1,0 +1,165 @@
+.container {
+	padding: 1.5rem;
+	height: 100%;
+	background-image: url('../../../../assets/images/fondo-app.png');
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+}
+
+.titulo {
+	width: 100%;
+	text-align: center;
+	font-size: x-large;
+	color: var(--ion-color-secondary);
+	padding-bottom: 30px;
+	font-weight: 600;
+	margin-top: 20px;
+}
+
+.osaka {
+	font-family: var(--ion-font-family-heading);
+	font-weight: 500;
+}
+
+.juegos-container {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	width: 100%;
+	max-width: 400px;
+	padding: 20px;
+}
+
+.juego-card {
+	position: relative;
+	animation: slideInUp 0.6s ease-out;
+	border-radius: 25px;
+	overflow: hidden;
+}
+
+.juego-card:nth-child(1) {
+	animation-delay: 0.1s;
+	animation-fill-mode: both;
+}
+
+.juego-card:nth-child(2) {
+	animation-delay: 0.2s;
+	animation-fill-mode: both;
+}
+
+.juego-card:nth-child(3) {
+	animation-delay: 0.3s;
+	animation-fill-mode: both;
+}
+
+ion-button.boton-juego {
+	width: 100%;
+	height: 120px;
+	--border-radius: 25px;
+	--box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	font-size: 16px;
+	font-weight: 600;
+	transition: all 0.2s ease;
+	position: relative;
+	border-radius: 25px !important;
+}
+
+ion-button.boton-juego:active {
+	transform: scale(0.95);
+	--box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	transition: all 0.1s ease;
+}
+
+.contenido-boton {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	z-index: 1;
+	position: relative;
+}
+
+.icono-juego {
+	font-size: 32px;
+	animation: pulseIcon 2s infinite;
+}
+
+.texto-juego {
+	font-size: 18px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.descripcion-juego {
+	font-size: 12px;
+	opacity: 0.9;
+	text-align: center;
+	font-weight: 400;
+}
+
+/* Animaciones específicas por juego */
+ion-button.game-1 {
+	background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-primary-tint) 100%);
+}
+
+ion-button.game-2 {
+	background: linear-gradient(135deg, var(--ion-color-secondary) 0%, var(--ion-color-secondary-tint) 100%);
+}
+
+ion-button.game-3 {
+	background: linear-gradient(135deg, #8e24aa 0%, #ba68c8 100%);
+}
+
+/* Keyframes para animaciones */
+@keyframes slideInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes pulseIcon {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+	.container {
+		padding: 1rem;
+	}
+
+	.juegos-container {
+		gap: 1.5rem;
+		padding: 10px;
+	}
+
+	ion-button.boton-juego {
+		height: 100px;
+	}
+
+	.icono-juego {
+		font-size: 28px;
+	}
+
+	.texto-juego {
+		font-size: 16px;
+	}
+
+	.descripcion-juego {
+		font-size: 11px;
+	}
+}

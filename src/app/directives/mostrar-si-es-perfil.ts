@@ -23,7 +23,7 @@ export class MostrarSiEsPerfil {
 
     private async verificarRolAsync() {
         const perfilUsuario = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
-        console.log("perfil USUARIO", perfilUsuario);
+        //console.log("perfil USUARIO", perfilUsuario);
 
         if (perfilUsuario!=undefined && this.perfilesPermitidos.includes(perfilUsuario)) {
             this.viewContainer.createEmbeddedView(this.templateRef);
