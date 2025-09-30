@@ -1,0 +1,94 @@
+
+
+.container {
+    
+    height: 100%;
+    background-image: url("../../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.container-mensajes{
+    padding-top: 1rem;
+    padding-left: 1.5rem; 
+    padding-right: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    background: transparent;
+    display: flex;
+        flex-direction: column;
+}
+
+
+ion-heder{
+    width: 100%;
+}
+
+
+.mensaje,
+.mensajeUser {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 20px;
+    margin: 5px 0;
+    max-width: 75%; /* que no ocupen todo el ancho */
+    word-wrap: break-word; /* para cortar palabras largas */
+    font-size: 15px;
+}
+
+/* Mensajes de otros (izquierda) */
+.mensaje {
+    background: var(--ion-color-secondary);
+    color: #fff; /* texto blanco */
+    text-align: left;
+    border-bottom-left-radius: 0; /* esquina tipo burbuja */
+}
+
+/* Mensajes del usuario (derecha) */
+.mensajeUser {
+    background: var(--ion-color-primary);
+    color: #fff; /* texto blanco */
+    text-align: right;
+    align-self: flex-end; /* los manda a la derecha */
+    border-bottom-right-radius: 0; /* esquina tipo burbuja */
+}
+.container-envio-mensaje {
+   position:sticky;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 12px;
+    background-color: #505983;
+    /* opcional */
+    z-index: 10;
+}
+
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background-color: #ffffffcb;
+    border-radius: 40px;
+    border: 2px solid var(--ion-color-primary);
+    padding: 4px 10px;
+}
+
+.input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    
+    padding: 8px;
+    color: #000;
+}
+
+.icono-enviar{
+    color: var(--ion-color-primary);
+    padding-right: 0.5rem;
+    text-align: center;
+}

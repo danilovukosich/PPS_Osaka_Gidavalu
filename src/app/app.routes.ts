@@ -1,3 +1,4 @@
+import { ChatMozoComponent } from './components/Chat/chat-mozo/chat-mozo.component';
 import { GestionReservasComponent } from "./components/gestion-reservas/gestion-reservas.component";
 import { Routes } from "@angular/router";
 
@@ -121,6 +122,21 @@ export const routes: Routes = [
 						"./components/detalle-mesa/detalle-mesa.component"
 					).then((m) => m.DetalleMesaComponent),
 			},
+            // {
+            //     path: "mesa-cliente/:mesaId",
+            //     loadComponent: () =>
+            //         import(
+            //             "./components/mesa-cliente/mesa-cliente.component"
+            //         ).then((m) => m.MesaClienteComponent),
+            // },
+            {
+                path: "chat-mozo",
+                loadComponent: () =>
+                    import(
+                        "./components/Chat/chat-mozo/chat-mozo.component"
+                    ).then((m) => m.ChatMozoComponent),
+            },
+
 		],
 	},
 
