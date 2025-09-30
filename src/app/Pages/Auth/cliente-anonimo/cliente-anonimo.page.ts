@@ -3,27 +3,11 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Photo } from '@capacitor/camera';
-import {
-	IonContent,
-	IonItem,
-	IonHeader,
-	IonTitle,
-	IonToolbar,
-	IonLabel,
-	IonInput,
-	IonButton,
-	IonCard,
-	IonCardHeader,
-	IonFabButton,
-} from '@ionic/angular/standalone';
+import { IonContent, IonItem, IonLabel, IonInput, IonButton, IonCard, IonCardHeader, IonFabButton } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
-import { ERolUsuario } from 'src/app/enums/ERolUsuario';
-import { AuthService } from 'src/app/services/auth-service';
 import { ClientesService } from 'src/app/services/clientes-service';
 import { PhotoService } from 'src/app/services/photo-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
-import { SupabaseService } from 'src/app/services/supabase-service';
-import { EmailService } from 'src/app/services/email-service';
 
 @Component({
 	selector: 'app-cliente-anonimo',
@@ -56,8 +40,7 @@ export class ClienteAnonimoPage {
 		private toast: NgToastService,
 		private clientesService: ClientesService,
 		private spinner: SpinnerService,
-		private photo: PhotoService,
-		private emailService: EmailService
+		private photo: PhotoService
 	) {
 		this.registerForm = this.fb.group({
 			nombres: ['', Validators.required],
@@ -85,22 +68,6 @@ export class ClienteAnonimoPage {
 			if (this.registerForm.valid) {
 				const formData = this.registerForm.value;
 				const data = await this.clientesService.crearClienteAnonimo(formData.nombres, this.imageSelected!);
-
-				// Enviar email de notificación de registro
-				try {
-					await this.emailService.enviarEmailPersonalizado(
-						'Osaka Restaurant',
-						['insua.guido@gmail.com', 'guido.agustin@pm.me'],
-						'Nuevo Registro de Cliente Anónimo',
-						'Se ha registrado un nuevo cliente anónimo',
-						'Estimado dueño y administrador, ',
-						`Se les informa que se realizó un nuevo registro anónimo con el nombre:  ${formData.nombres}`
-					);
-					console.log('Email de notificación enviado correctamente');
-				} catch (emailError) {
-					console.error('Error enviando email de notificación:', emailError);
-					// No interrumpimos el flujo si falla el email
-				}
 
 				this.toast.success('Usuario registrado!');
 				localStorage.setItem('user', JSON.stringify(data));
