@@ -1,7 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { signal } from '@angular/core';
-import { IonContent, IonButton, IonIcon, IonHeader, IonToolbar, IonTitle } from '@ionic/angular/standalone';
+import { IonContent, IonButton } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 
 interface Celda {
@@ -16,7 +16,7 @@ interface Celda {
 	templateUrl: './busca-minas.component.html',
 	styleUrls: ['./busca-minas.component.scss'],
 	standalone: true,
-	imports: [CommonModule, IonContent, IonButton, IonIcon, IonHeader, IonToolbar, IonTitle],
+	imports: [CommonModule, IonContent, IonButton],
 })
 export class BuscaMinasComponent implements OnDestroy {
 	filas = 9;
@@ -45,18 +45,53 @@ export class BuscaMinasComponent implements OnDestroy {
 	preloadAudios() {
 		const sonidos = ['click-busca-minas', 'bandera-busca-minas', 'boom-busca-minas', 'win'];
 		sonidos.forEach(nombre => {
-			const audio = new Audio(`assets/sounds/${nombre}.mp3`);
-			audio.load();
-			this.audios[nombre] = audio;
+			try {
+				const audio = new Audio(`assets/sounds/${nombre}.mp3`);
+				audio.preload = 'auto';
+				audio.volume = 0.5;
+
+				// Manejar eventos de carga
+				audio.addEventListener('loadeddata', () => {
+					console.log(`Audio "${nombre}" cargado correctamente`);
+				});
+
+				audio.addEventListener('error', e => {
+					console.error(`Error cargando audio "${nombre}":`, e);
+				});
+
+				audio.load();
+				this.audios[nombre] = audio;
+			} catch (error) {
+				console.error(`Error inicializando audio "${nombre}":`, error);
+			}
 		});
 	}
 
 	reproducirSonido(nombre: string): void {
 		const audio = this.audios[nombre];
 		if (audio) {
-			audio.currentTime = 0;
-			audio.volume = 0.5;
-			audio.play().catch(err => console.error('Error sonido:', err));
+			try {
+				// Detener el audio si ya se está reproduciendo
+				audio.pause();
+				audio.currentTime = 0;
+				audio.volume = 0.5;
+
+				// Intentar reproducir con manejo de errores mejorado
+				const playPromise = audio.play();
+				if (playPromise !== undefined) {
+					playPromise.catch(err => {
+						console.warn(`No se pudo reproducir sonido "${nombre}":`, err.message);
+						// Intentar reproducir de nuevo después de un breve delay
+						setTimeout(() => {
+							audio.play().catch(e => console.error('Error sonido (segundo intento):', e));
+						}, 100);
+					});
+				}
+			} catch (error) {
+				console.error(`Error al manejar audio "${nombre}":`, error);
+			}
+		} else {
+			console.warn(`Audio "${nombre}" no encontrado`);
 		}
 	}
 
