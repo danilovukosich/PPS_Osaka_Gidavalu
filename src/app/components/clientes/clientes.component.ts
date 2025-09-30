@@ -1,4 +1,4 @@
-import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -48,7 +48,7 @@ export class ClientesComponent implements OnInit {
 	protected imageSelected?: Photo;
 	protected imagePreviewUrl: string | null = null;
 
-	EPerfilEmpleado = EPerfilEmpleado;
+	ERolUsuario = ERolUsuario;
 	EEstadoAprobacion = EEstadoAprobacion;
 
 	constructor(private clientesService: ClientesService, private emailService: EmailService) {
@@ -57,37 +57,36 @@ export class ClientesComponent implements OnInit {
 
 	async ngOnInit() {
 		this.clientes = await this.clientesService.obtenerTodosLosClientesRegistrados();
-		console.log(this.clientes);
 	}
 
-	aceptarCliente(cliente: any, slidingItem: any) {
+	async aceptarCliente(cliente: any, slidingItem: any) {
 		const subject = 'Cuenta Aprobada - Osaka Restaurant';
 		const titulo = '¡Tu cuenta ha sido aprobada!';
 		const mensaje =
 			'Nos complace informarte que tu cuenta ha sido aprobada. Ahora puedes iniciar sesión y disfrutar de todos los beneficios que ofrecemos. ¡Gracias por unirte a Osaka Restaurant!';
 		this.clientesService
 			.cambiarEstadoCliente(cliente.id, EEstadoAprobacion.Aprobado)
-			.then(() => {
+			.then(async () => {
 				cliente.estadoAprobacion = EEstadoAprobacion.Aprobado;
 				slidingItem.close();
-				this.enviarEmailNotificacion(cliente, subject, titulo, mensaje);
+				await this.enviarEmailNotificacion(cliente, subject, titulo, mensaje);
 			})
 			.catch(error => {
 				console.error('Error al cambiar estado:', error);
 			});
 	}
 
-	rechazarCliente(cliente: any, slidingItem: any) {
+	async rechazarCliente(cliente: any, slidingItem: any) {
 		const subject = 'Cuenta Rechazada - Osaka Restaurant';
 		const titulo = 'Notificación sobre tu cuenta';
 		const mensaje =
 			'Lamentamos informarte que tu cuenta ha sido rechazada. Si tienes alguna pregunta o necesitas más información, no dudes en contactarnos. ¡Gracias por tu interés en Osaka Restaurant!';
 		this.clientesService
 			.cambiarEstadoCliente(cliente.id, EEstadoAprobacion.Rechazado)
-			.then(() => {
+			.then(async () => {
+				await this.enviarEmailNotificacion(cliente, subject, titulo, mensaje);
 				cliente.estadoAprobacion = EEstadoAprobacion.Rechazado;
 				slidingItem.close();
-				this.enviarEmailNotificacion(cliente, subject, titulo, mensaje);
 			})
 			.catch(error => {
 				console.error('Error al cambiar estado:', error);
@@ -98,7 +97,7 @@ export class ClientesComponent implements OnInit {
 		try {
 			await this.emailService.enviarEmailPersonalizado(
 				'Osaka Restaurant',
-				cliente.email,
+				[cliente.email],
 				subject,
 				titulo,
 				`Estimado ${cliente.nombres}`,
