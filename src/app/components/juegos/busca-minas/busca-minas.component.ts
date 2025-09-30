@@ -1,6 +1,8 @@
 import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { signal } from '@angular/core';
+import { IonContent, IonButton, IonIcon, IonHeader, IonToolbar, IonTitle } from '@ionic/angular/standalone';
+import { Router } from '@angular/router';
 
 interface Celda {
 	mina: boolean;
@@ -14,7 +16,7 @@ interface Celda {
 	templateUrl: './busca-minas.component.html',
 	styleUrls: ['./busca-minas.component.scss'],
 	standalone: true,
-	imports: [CommonModule],
+	imports: [CommonModule, IonContent, IonButton, IonIcon, IonHeader, IonToolbar, IonTitle],
 })
 export class BuscaMinasComponent implements OnDestroy {
 	filas = 9;
@@ -26,12 +28,12 @@ export class BuscaMinasComponent implements OnDestroy {
 	minasRestantes = signal(this.totalMinas);
 	juegoTerminado = signal(false);
 	mensajeFinal = signal<string | null>(null);
+	modoBandera = signal(false); // Nueva propiedad para el modo bandera
 
 	private temporizadorId: ReturnType<typeof setInterval> | null = null;
-
 	private audios: Record<string, HTMLAudioElement> = {};
 
-	constructor() {
+	constructor(private router: Router) {
 		this.preloadAudios();
 		this.iniciarJuego();
 	}
@@ -114,6 +116,22 @@ export class BuscaMinasComponent implements OnDestroy {
 		return x >= 0 && x < this.filas && y >= 0 && y < this.columnas;
 	}
 
+	manejarClickCelda(i: number, j: number): void {
+		if (this.modoBandera()) {
+			this.alternarBandera(i, j);
+		} else {
+			this.descubrir(i, j);
+		}
+	}
+
+	alternarModoBandera(): void {
+		this.modoBandera.update(modo => !modo);
+	}
+
+	volverAlSelector(): void {
+		this.router.navigate(['/home/selector']);
+	}
+
 	descubrir(i: number, j: number): void {
 		if (this.juegoTerminado()) return;
 
@@ -150,8 +168,7 @@ export class BuscaMinasComponent implements OnDestroy {
 		}
 	}
 
-	alternarBandera(event: MouseEvent, i: number, j: number): void {
-		event.preventDefault();
+	alternarBandera(i: number, j: number): void {
 		if (this.juegoTerminado()) return;
 
 		const tablero = this.tablero();
@@ -170,7 +187,7 @@ export class BuscaMinasComponent implements OnDestroy {
 			this.descubrir(i, j);
 		} else if (event.key.toLowerCase() === 'f') {
 			event.preventDefault();
-			this.alternarBandera(new MouseEvent('contextmenu'), i, j);
+			this.alternarBandera(i, j);
 		}
 	}
 
