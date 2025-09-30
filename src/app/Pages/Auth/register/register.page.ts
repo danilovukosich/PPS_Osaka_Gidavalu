@@ -80,7 +80,7 @@ export class RegisterPage {
 				try {
 					await this.emailService.enviarEmailPersonalizado(
 						'Osaka Restaurant',
-						formData.email,
+						[formData.email],
 						'Registo exitoso, bienvenido a Osaka Restaurant',
 						'Gracias por registrarte en Osaka Restaurant.',
 						`Estimado ${formData.nombres}`,
