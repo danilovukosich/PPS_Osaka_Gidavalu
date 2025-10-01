@@ -4,21 +4,25 @@
 			<h1 class="titulo">Pedidos pendientes</h1>
 
 			@for (pedido of pedidos; track pedido.id) {
-			<ion-card class="pedido-card">
+			<ion-card class="pedido-card" [appColorPedidoPorEstado]="pedido.estado">
 				<ion-card-header>
-					<ion-card-title> Pedido #{{ pedido.id }} </ion-card-title>
+					<div class="header-info">
+						<div class="mesa">Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin asignar' }}</div>
+						<div class="estado">
+							{{ EEstadoPedido[pedido.estado] }}
+						</div>
+					</div>
 				</ion-card-header>
 
 				<ion-card-content>
-					<div class="texto"><strong>Mesa:</strong> {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa asignada' }}</div>
-					<div class="texto"><strong>Estado:</strong> {{ EEstadoPedido[pedido.estado] }}</div>
+					<div class="texto"><strong>Mesa:</strong></div>
 					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
 					<div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
 
 					<div class="comandas">
 						@for (comanda of pedido.comandas; track comanda.id) {
 						<div class="comanda">
-							<h3>Sector: {{ comanda.sectorPreparacion }}</h3>
+							<h3>Sector: {{ ESectorPreparacion[comanda.sectorPreparacion] }}</h3>
 							<ul>
 								@for (prod of comanda.productos; track prod.id) {
 								<li>{{ prod.cantidad }}x {{ prod.producto?.nombre }} - ${{ prod.producto?.precio }}</li>
@@ -27,12 +31,27 @@
 						</div>
 						}
 					</div>
-					@if (pedido.estado == EEstadoPedido.Pendiente) {
+
+					@switch (pedido.estado) { @case (EEstadoPedido.Pendiente) {
 					<div class="acciones">
-						<ion-button color="success" (click)="aprobarPedido(pedido)"> Aprobar </ion-button>
-						<ion-button color="danger" (click)="rechazarPedido(pedido)"> Rechazar </ion-button>
+						<ion-button color="success" (click)="aprobarPedido(pedido)">Aprobar</ion-button>
+						<ion-button color="danger" (click)="rechazarPedido(pedido)">Rechazar</ion-button>
 					</div>
-					}
+					} @case (EEstadoPedido.PendienteEntrega) {
+					<div class="acciones">
+						<ion-button color="primary" (click)="entregarPedido(pedido)">Entregar pedido</ion-button>
+					</div>
+					} @case (EEstadoPedido.CuentaSolicitada) {
+					<div class="acciones">
+						<ion-button color="tertiary" (click)="registrarPago(pedido)">Registrar pago</ion-button>
+					</div>
+					} @case (EEstadoPedido.PagoPendienteAprobacion) {
+					<div class="acciones">
+						<ion-button color="success" (click)="confirmarPago(pedido)">Confirmar pago</ion-button>
+					</div>
+					} @default {
+					<div class="texto">Sin acciones disponibles</div>
+					} }
 				</ion-card-content>
 			</ion-card>
 			}

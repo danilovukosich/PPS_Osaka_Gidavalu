@@ -57,3 +57,27 @@ ion-card-content {
 .comanda li {
 	margin-bottom: 0.3rem;
 }
+
+.header-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	padding: 0.25rem 0;
+}
+
+.header-info .mesa {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--ion-color-dark);
+}
+
+.header-info .estado {
+	font-size: 1.4rem;
+	font-weight: 600;
+	padding: 0.3rem 0.8rem;
+	border-radius: 12px;
+	background-color: var(--ion-color-light);
+	color: black;
+	letter-spacing: 0.5px;
+}

@@ -50,4 +50,25 @@ export class PedidosService {
 	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
 		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { estado: estado });
 	}
+
+	async obtenerPedidoDeMesa(mesaId: any): Promise<Pedido | undefined> {
+		let pedidos = await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId);
+
+		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
+		return pedido;
+	}
+
+	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
+		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS, {
+			estado: EEstadoPedido.Rechazado,
+			'reserva.mesaId': mesaId,
+		});
+
+		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
+		return pedido;
+	}
+
+	async eliminarPedido(id: string | undefined) {
+		await this.supabaseService.eliminarPorId(TABLA_PEDIDOS, id!);
+	}
 }

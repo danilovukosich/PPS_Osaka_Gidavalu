@@ -10,4 +10,5 @@ export interface Pedido {
 	tiempoElaboracion: number;
 	monto: number;
 	estado: EEstadoPedido;
+	created_at?: Date;
 }

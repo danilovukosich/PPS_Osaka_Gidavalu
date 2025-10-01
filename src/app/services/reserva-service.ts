@@ -12,7 +12,7 @@ export class ReservaService {
 
 	async realizarReserva(clienteId: string) {
 		try {
-			const existe = await this.supabaseService.existeReservaEstados(clienteId, [1, 2]);
+			const existe = await this.supabaseService.existeReservaEstados('clienteId', clienteId, [1, 2]);
 			if (existe) {
 				console.log('Existe: ', existe);
 

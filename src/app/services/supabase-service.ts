@@ -162,13 +162,30 @@ export class SupabaseService {
 		return data;
 	}
 
-	async obtenerConFiltro(tabla: string, query: string, filtroKey: string, filtroValue: any): Promise<any[]> {
+	async obtenerConFiltro<T = any>(tabla: string, query: string, filtroKey: string, filtroValue: any): Promise<T[]> {
 		const { data, error } = await this.supabase.from(tabla).select(query).eq(filtroKey, filtroValue);
 		if (error) {
 			console.log(error);
 			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);
 		}
-		return data;
+		return data as T[];
+	}
+
+	async obtenerConFiltros<T = any>(tabla: string, query: string, filtros: { [key: string]: any }): Promise<T[]> {
+		let consulta = this.supabase.from(tabla).select(query);
+
+		for (const [key, value] of Object.entries(filtros)) {
+			consulta = consulta.eq(key, value);
+		}
+
+		const { data, error } = await consulta;
+
+		if (error) {
+			console.error(error);
+			throw new Error(`Se produjo un error al obtener objetos por filtros: ${error.message}`);
+		}
+
+		return data as T[];
 	}
 
 	async eliminarPorId(tabla: string, id: string) {
@@ -201,16 +218,11 @@ export class SupabaseService {
 		});
 	}
 
-    async existeReservaEstados(clave:string, valor:string, estados:any[]): Promise<any> {
-        const { data, error } = await this.supabase
-            .from('reservas')
-            .select('*')
-            .eq(clave, valor)
-            .in('estado', estados);
+	async existeReservaEstados(clave: string, valor: string, estados: any[]): Promise<any> {
+		const { data, error } = await this.supabase.from('reservas').select('*').eq(clave, valor).in('estado', estados);
 
 		if (error) throw error;
 
-		// return data.length > 0;
 		return data.length > 0 ? data : false;
 	}
 
@@ -219,7 +231,6 @@ export class SupabaseService {
 
 		if (error) throw error;
 
-		// return data.length > 0;
 		return data.length > 0 ? data : false;
 	}
 

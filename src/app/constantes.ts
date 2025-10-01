@@ -1,4 +1,4 @@
-import { query } from "@angular/animations";
+import { query } from '@angular/animations';
 
 export const TABLA_MESAS = 'mesas';
 export const TABLA_RESERVAS = 'reservas';
@@ -68,6 +68,7 @@ export const QUERY_PEDIDOS = `
   comandas:comandas (
     id,
     sectorPreparacion,
+	estado,
     productos:comandaProducto (
       id,
       cantidad,
@@ -97,6 +98,7 @@ id,
       cantidadComensales,
       tipoMesa
     )`;
+
 export const SELECT_CLIENTE_COMPLETO = `
   id,
   apellidos,

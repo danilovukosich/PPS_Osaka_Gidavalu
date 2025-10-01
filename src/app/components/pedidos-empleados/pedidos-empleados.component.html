@@ -1,0 +1,43 @@
+<ion-content>
+	<div class="container">
+		<h1 class="titulo">Comandas pendientes</h1>
+
+		@for (pedido of pedidos; track pedido.id) { @for (comanda of pedido.comandas; track comanda.id) { @if (comandaEsDeEmpleado(comanda))
+		{
+		<ion-card>
+			<ion-card-header>
+				<ion-card-title> Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa' }} </ion-card-title>
+				<ion-card-subtitle>
+					{{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }}
+				</ion-card-subtitle>
+			</ion-card-header>
+
+			<ion-card-content>
+				<ul>
+					@for (prod of comanda.productos; track prod.id) {
+					<li>
+						<strong>{{ prod.cantidad }}x</strong> {{ prod.producto?.nombre }}
+					</li>
+					}
+				</ul>
+
+				<div class="acciones">
+					@switch (comanda.estado) { @case (EEstadoComanda.Pendiente) {
+					<ion-button color="primary" (click)="marcarEnPreparacion(comanda)"> Empezar preparación </ion-button>
+					} @case (EEstadoComanda.EnPreparacion) {
+					<ion-button color="success" (click)="marcarPreparada(comanda)"> Marcar como preparada </ion-button>
+					} @case (EEstadoComanda.ParaRetirar) {
+					<div class="estado">
+						<span class="badge badge-warning">Listo para retirar</span>
+					</div>
+					} @default {
+					<div class="estado">
+						<span class="badge badge-info">Comanda finalizada</span>
+					</div>
+					} }
+				</div>
+			</ion-card-content>
+		</ion-card>
+		} } }
+	</div>
+</ion-content>

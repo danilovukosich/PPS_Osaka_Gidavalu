@@ -27,6 +27,7 @@ import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -48,6 +49,10 @@ export class PedidoClienteComponent implements OnInit {
 		[productoId: string]: { producto: Producto; cantidad: number };
 	} = {};
 
+	protected cantidadesOriginales: {
+		[productoId: string]: { producto: Producto; cantidad: number };
+	} = {};
+
 	categorias: Categoria[] = [
 		{ id: 'comidas', label: 'Comidas', productos: [] },
 		{ id: 'bebidas', label: 'Bebidas', productos: [] },
@@ -55,6 +60,7 @@ export class PedidoClienteComponent implements OnInit {
 	];
 	swiperModules = [IonicSlides];
 	productos: Producto[] = [];
+	pedidoExistente: Pedido | undefined;
 	constructor(
 		private route: ActivatedRoute,
 		private productosService: ProductosService,
@@ -76,6 +82,26 @@ export class PedidoClienteComponent implements OnInit {
 			{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
 			{ id: 'postres', label: 'Postres', productos: this.postres },
 		];
+		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
+
+		this.completarCantidadesSiCorresponde();
+	}
+
+	completarCantidadesSiCorresponde() {
+		if (!this.pedidoExistente) return;
+
+		this.pedidoExistente.comandas.forEach(comanda => {
+			comanda.productos.forEach(p => {
+				const producto = this.productos.find(prod => prod.id === p.producto!.id);
+				if (producto) {
+					this.cantidades[producto.id!] = {
+						producto,
+						cantidad: p.cantidad,
+					};
+				}
+			});
+		});
+		this.cantidadesOriginales = JSON.parse(JSON.stringify(this.cantidades));
 	}
 
 	agregar(item: Producto) {
@@ -120,51 +146,67 @@ export class PedidoClienteComponent implements OnInit {
 
 	async confirmarPedido() {
 		try {
-			this.spinner.show();
-			const comandasMap: { [sector: number]: Comanda } = {};
+			if (Object.keys(this.cantidades).length == 0) this.toast.danger('Debes seleccionar por lo menos un producto!');
+			else if (this.pedidoExistente && this.sonIgualesCantidades(this.cantidades, this.cantidadesOriginales)) {
+				this.toast.danger('Tu pedido estaba rechazado, debes modificar algo. ');
+			} else {
+				this.spinner.show();
+				const comandasMap: { [sector: number]: Comanda } = {};
 
-			Object.values(this.cantidades).forEach(item => {
-				const sector = this.determinarSector(item.producto);
+				Object.values(this.cantidades).forEach(item => {
+					const sector = this.determinarSector(item.producto);
 
-				if (!comandasMap[sector]) {
-					comandasMap[sector] = {
-						id: '',
-						sectorPreparacion: sector,
-						productos: [],
-						pedidoId: '',
-					};
-				}
+					if (!comandasMap[sector]) {
+						comandasMap[sector] = {
+							id: '',
+							sectorPreparacion: sector,
+							productos: [],
+							pedidoId: '',
+							estado: EEstadoComanda.Pendiente,
+						};
+					}
 
-				comandasMap[sector].productos.push({
-					comandaId: '',
-					productoId: item.producto.id!,
-					cantidad: item.cantidad,
+					comandasMap[sector].productos.push({
+						comandaId: '',
+						productoId: item.producto.id!,
+						cantidad: item.cantidad,
+					});
 				});
-			});
-			const reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
 
-			const pedido: Pedido = {
-				comandas: Object.values(comandasMap),
-				monto: this.importeTotal,
-				tiempoElaboracion: this.tiempoTotal,
-				reserva,
-				reservaId: reserva.id,
-				estado: EEstadoPedido.Pendiente,
-			};
+				if (this.pedidoExistente) await this.pedidosService.eliminarPedido(this.pedidoExistente.id);
 
-			const pedidoId = await this.pedidosService.crearPedido(pedido);
-			const noti: Notificacion = {
-				titulo: `Nuevo pedido pendiente de aprobación`,
-				contenido: `Se creó un pedido para la mesa ${reserva.mesa.numeroMesa}`,
-			};
-			this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
-			this.toast.success('¡Pedido creado con éxito!');
-			this.router.navigate(['/home/ingreso-cliente']);
+				const reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+
+				const pedido: Pedido = {
+					comandas: Object.values(comandasMap),
+					monto: this.importeTotal,
+					tiempoElaboracion: this.tiempoTotal,
+					reserva: reserva,
+					reservaId: reserva.id,
+					estado: EEstadoPedido.Pendiente,
+				};
+
+				const pedidoId = await this.pedidosService.crearPedido(pedido);
+				const noti: Notificacion = {
+					titulo: `Nuevo pedido pendiente de aprobación`,
+					contenido: `Se creó un pedido para la mesa ${reserva.mesa.numeroMesa}`,
+				};
+				this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+				this.toast.success('¡Pedido creado con éxito!');
+				this.router.navigate([`/home/mesa-cliente/${this.mesaId}`]);
+			}
 		} catch (err: any) {
 			this.toast.danger(`Error al crear pedido: ${err.message}`);
 		} finally {
 			this.spinner.hide();
 		}
+	}
+
+	sonIgualesCantidades(a: typeof this.cantidades, b: typeof this.cantidades): boolean {
+		const aKeys = Object.keys(a);
+		const bKeys = Object.keys(b);
+		if (aKeys.length !== bKeys.length) return false;
+		return aKeys.every(key => a[key].cantidad === b[key]?.cantidad);
 	}
 
 	determinarSector(producto: Producto): ESectorPreparacion {
