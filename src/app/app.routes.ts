@@ -1,4 +1,4 @@
-import { GestionReservasComponent } from './components/gestion-reservas/gestion-reservas.component';
+
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -89,6 +89,21 @@ export const routes: Routes = [
 				path: 'busca-minas',
 				loadComponent: () => import('./components/juegos/busca-minas/busca-minas.component').then(m => m.BuscaMinasComponent),
 			},
+            {
+                path: "mesa-cliente/:mesaId",
+                loadComponent: () =>
+                    import(
+                        "./components/mesa-cliente/mesa-cliente.component"
+                    ).then((m) => m.MesaClienteComponent),
+            },
+            {
+                path: "chat-mozo",
+                loadComponent: () =>
+                    import(
+                        "./components/Chat/chat-mozo/chat-mozo.component"
+                    ).then((m) => m.ChatMozoComponent),
+            },
+
 		],
 	},
 

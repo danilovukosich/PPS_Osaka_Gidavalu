@@ -38,7 +38,7 @@
             <div class="card-wrap">
                 <div class="card-3">
                     <div class="botones-3">
-                        <ion-button  color="primary"  class="boton-agregar">
+                        <ion-button  color="primary"  class="boton-agregar" (click)="abrirModalChat()">
                             <span class="material-symbols-outlined">
                             forum
                             </span>
@@ -52,11 +52,97 @@
     
         </section>
     </div>
+    
     <ion-fab slot="fixed" vertical="bottom" horizontal="end">
         <ion-button class="btn-wiggle" color="primary" shape="round" id="open-modal-mesas">
         <span class="material-symbols-outlined">percent_discount</span>
             <div class="texto-boton">Descuentos</div>
         </ion-button>
     </ion-fab>
+
+
+
+
+    <!-- CHAT -->
+    <ion-modal [isOpen]="modalChatAbierto" >
+        <ng-template>
+            <ion-header >
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-button (click)="cerrarModalChat()" color="secondary">
+                            <span class="material-icons">arrow_back</span>
+                        </ion-button>
+                        
+                    </ion-buttons>
+                    <ion-title >Chat con mozo</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            
+        <ion-content >
+
+            <section class="container-modal">
+
+                <div class="container-mensajes">
+
+                    @if (mensajes.length > 0) 
+                    {
+                        @for (mensaje of mensajes; track $index) 
+                        {
+                            @if (mensaje.usuarioId==userId) 
+                            {
+                                <div class="mensajeUser">
+                                    <span class="msj">{{mensaje.mensaje}}</span>
+                                    <br>
+                                    <span class="info-msj"> - {{mensaje.created_at | horarioReserva}}</span>
+                                    <br>
+                                    <br>
+                                </div>
+                            }
+                            @else 
+                            {
+                                <div class="mensaje">
+                                    <span class="msj">{{mensaje.mensaje}}</span>
+                                    <br>
+                                    <span class="info-msj">Mozo</span>
+                                    <span class="info-msj"> - {{mensaje.created_at | horarioReserva}}</span>
+                                    <br>
+                                    <br>
+                                </div>
+                            }
+                        }
+
+
+                    }
+                    @else 
+                    {
+                        <div class="ion-text-center">Sin mensajes...</div>
+                    }
+           
+                </div>
+                 
+
+                <section class="container-envio-mensaje">
+                    <div class="input-box">
+                        <!-- (keyup.enter)="" -->
+                        <input [(ngModel)]="mensaje"  id="mensaje-chat" type="text" placeholder="Escriba aqui..." >
+                        
+                        <ion-button class="icono-enviar" fill="clear" (click)="enviarMensaje()" (keyup.enter)="enviarMensaje()"> 
+                            <span class="material-symbols-outlined ">send</span>
+                        </ion-button>
+                           
+                        
+                    </div>
+                </section>
+
+
+                <ng-toast class="toast"/>
+
+            </section>
+
+            
+
+        </ion-content>
+        </ng-template>
+    </ion-modal>
 
 </ion-content>
