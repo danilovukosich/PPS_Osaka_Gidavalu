@@ -8,6 +8,7 @@ export const TABLA_PRODUCTOS = 'productos';
 export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
+export const TABLA_MENSAJES = 'mensajes';
 
 export const CLAVE_CREATED_AT = "created_at";
 export const CLAVE_ID = 'id';
@@ -65,3 +66,15 @@ export const SELECT_MESA = `
     *
   )
 `;
+
+
+export const QUERY_RESERVA = `
+id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )`;

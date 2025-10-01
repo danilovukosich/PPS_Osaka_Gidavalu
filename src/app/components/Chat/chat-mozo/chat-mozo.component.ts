@@ -1,59 +1,153 @@
+import { RolPerfilService } from './../../../services/rol-perfil-service';
+import { EEstadoReserva } from './../../../enums/EEstadoReserva';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonContent, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonModal, IonInput, IonFabButton, IonLabel, IonCard, IonCardContent } from "@ionic/angular/standalone";
+import { IonContent, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonModal, IonList, IonItem, IonLabel, IonAvatar, IonCardContent } from "@ionic/angular/standalone";
+import { NgToastComponent, NgToastService } from 'ng-angular-popup';
+import { TABLA_MENSAJES, TABLA_RESERVAS } from 'src/app/constantes';
+import { Mensaje } from 'src/app/models/mensaje';
+import { HorarioReservaPipe } from 'src/app/pipes/horario-reserva-pipe';
+import { ChatService } from 'src/app/services/chat-service';
+import { ReservaService } from 'src/app/services/reserva-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
+import { SupabaseService } from 'src/app/services/supabase-service';
+import { AuthService } from 'src/app/services/auth-service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-chat-mozo',
-  templateUrl: './chat-mozo.component.html',
-  styleUrls: ['./chat-mozo.component.scss'],
-  standalone:true,
-  imports : [
-    IonContent,
-    IonHeader,
-    IonToolbar,
-    IonButtons,
-    IonButton,
-    IonTitle,
-    IonModal,
-    
-      
-
-  ]
+	selector: 'app-chat-mozo',
+	templateUrl: './chat-mozo.component.html',
+	styleUrls: ['./chat-mozo.component.scss'],
+	standalone: true,
+    imports: [IonContent, IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonModal, IonList, IonLabel,
+        IonItem,
+        IonAvatar,
+     HorarioReservaPipe,CommonModule, FormsModule,NgToastComponent],
 })
-export class ChatMozoComponent  implements OnInit {
+export class ChatMozoComponent implements OnInit {
+	@ViewChild(IonModal) modalChat!: IonModal;
 
-    @ViewChild(IonModal) modalChat!: IonModal;
+	EEstadoReserva = EEstadoReserva;
+	modalChatAbierto = false;
+	reservasActivas: any[] = [];
 
-    modalChatAbierto = false;
+    mensajes: Mensaje[] = [];
+    mensaje!:string;
+    userId: any;
+    reservaSeleccionada!:string;
 
-    constructor(private spinnerService:SpinnerService) { }
+	constructor(
+		private spinnerService: SpinnerService,
+		private reservaService: ReservaService,
+		private supabaseService: SupabaseService,
+		private toast: NgToastService,
+        private chatService:ChatService,
+        private authService: AuthService,
+        
+	) {}
 
-    ngOnInit() {}
+	async ngOnInit() {
+		try {
+			this.spinnerService.show();
+
+            await this.authService
+                .getUsuarioActual()
+                .then(({ data: { user } }) => {
+                    if (user) {
+                        this.userId = user.id;
+                    }
+                })
+                .catch(error => console.error(error));
+            
+            console.log('ID del usuario:', this.userId);
 
 
+			this.reservasActivas = await this.reservaService.traerReservasEstado(EEstadoReserva.Activa);
+			this.supabaseService.subscribeToChanges((change: any) => {
+				this.reservaService.traerReservasEstado(EEstadoReserva.Activa).then(res => {
+					this.reservasActivas = res;
+					console.log(res);
+				});
+			}, TABLA_RESERVAS);
 
-    async abrirModalChat(idReserva: string) {
-        try {
-            this.spinnerService.show()
-            // this.reservaSeleccionada = reserva;
-            // this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
-            // console.log("Mesas disponibles:", this.mesasDisponibles);
-            this.modalChatAbierto = true;
-        } catch (err: any) {
-            //this.toast.danger("No se pudieron obtener las mesas disponibles: " + err.message);
+			console.log('Reservas activas:', this.reservasActivas);
+		} catch (err: any) {
+			this.toast.danger('No se pudieron obtener las reservas: ' + err.message);
+			console.log(err);
+		} finally {
+			this.spinnerService.hide();
+		}
+	}
+
+
+   
+    nroMesaChat!:number;
+    nombreClienteChat!:string;
+
+	async abrirModalChat(idReserva: string, nroMesa:number, nombreCliente:string) {
+		try {
+			this.spinnerService.show();
+            this.nroMesaChat = nroMesa;
+            this.nombreClienteChat = nombreCliente;
+            this.mensajes = await this.chatService.traerMensajes(idReserva);
+            this.supabaseService.subscribeToChanges((change: any) => {
+                this.chatService.traerMensajes(idReserva).then(res => {
+                    this.mensajes = res;
+                    console.log(res);
+                });
+            }, TABLA_MENSAJES);
+
+            this.reservaSeleccionada = idReserva;
+			// this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
+			// console.log("Mesas disponibles:", this.mesasDisponibles);
+			this.modalChatAbierto = true;
+		} catch (err: any) {
+            this.toast.danger("No se pudieron obtener los mensajes: " + err.message);
             console.log(err);
-        }
-        finally {
-            this.spinnerService.hide()
-        }
+		} finally {
+			this.spinnerService.hide();
+		}
+	}
 
-    }
+    async enviarMensaje()
+    {
+        console.log('mesaje', this.mensaje ?? 'nada');
+        
+        try {
 
-    async cerrarModalChat() {
-        this.modalChat.dismiss(null, 'cancel');
-        this.modalChatAbierto = false;
-        //this.reservaSeleccionada = null;
-    }
+            if (this.mensaje != "" && this.mensaje != " " && this.mensaje !== "" && this.mensaje != null && this.mensaje != undefined) 
+            {
 
+                const mensaje:Mensaje={
+                    mensaje: this.mensaje,
+                    usuarioId:this.userId,
+                    reservaId:this.reservaSeleccionada
+                }
+                console.log("mensaje construido",mensaje);
+                
     
+                await this.chatService.mandarMensaje(mensaje);
+
+                this.mensaje="";
+            }
+            else{
+                this.toast.warning("Escriba algo antes de enviar un mensaje");
+                console.log('mesaje vacio');
+            }
+
+        } catch (error) {
+            console.log(error);
+            
+        }
+        
+    }
+
+	async cerrarModalChat() {
+		this.modalChat.dismiss(null, 'cancel');
+		this.modalChatAbierto = false;
+		
+        this.nroMesaChat = 0;
+        this.nombreClienteChat = '';
+
+	}
 }

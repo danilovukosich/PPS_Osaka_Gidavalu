@@ -1,3 +1,4 @@
+import { EEstadoReserva } from './../enums/EEstadoReserva';
 import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase-service';
 import { Reserva } from '../models/reserva';
@@ -7,6 +8,8 @@ import { TABLA_RESERVAS } from '../constantes';
   providedIn: 'root',
 })
 export class ReservaService {
+
+    EEstadoReserva=EEstadoReserva;
 
     constructor (private supabaseService:SupabaseService){}
 
@@ -44,12 +47,17 @@ export class ReservaService {
         await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
     }
 
-    async traerReservasPendientes() {
+    async traerReservasEstado(estado:number) {
         return await this.supabaseService.obtenerConFiltro(
             TABLA_RESERVAS, 
-            "*, usuarios:clienteId ( nombres, apellidos )",
+            "*, usuarios:clienteId ( nombres, apellidos ), mesas(*)",
             'estado', 
-            1);
+            estado);
+    }
+
+    async obtenerReservaPorMesaId(mesaId: string) {
+        let reserva = await this.supabaseService.existeReservaEstadosPorMesaId(mesaId, [EEstadoReserva.Activa]);
+        if (reserva && reserva.length >= 1) return reserva[0];
     }
 
 

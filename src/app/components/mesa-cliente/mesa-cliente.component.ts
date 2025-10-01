@@ -1,22 +1,56 @@
+import { IonButtons, IonTitle } from '@ionic/angular/standalone';
+import { IonModal, IonHeader, IonToolbar } from '@ionic/angular/standalone';
+import { EEstadoReserva } from './../../enums/EEstadoReserva';
 import { IonContent, IonButton, IonFab } from '@ionic/angular/standalone';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MesaService } from 'src/app/services/mesa-service';
-import { CLAVE_ID, SELECT_MESA, TABLA_MESAS } from 'src/app/constantes';
+import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS } from 'src/app/constantes';
+import { ReservaService } from 'src/app/services/reserva-service';
+import { Mensaje } from 'src/app/models/mensaje';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { ChatService } from 'src/app/services/chat-service';
+import { AuthService } from 'src/app/services/auth-service';
+import { SupabaseService } from 'src/app/services/supabase-service';
+import { NgToastComponent, NgToastService } from 'ng-angular-popup';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Reserva } from 'src/app/models/reserva';
+import { HorarioReservaPipe } from 'src/app/pipes/horario-reserva-pipe';
 
 @Component({
   selector: 'app-mesa-cliente',
   templateUrl: './mesa-cliente.component.html',
   styleUrls: ['./mesa-cliente.component.scss'],
   standalone:true,
-    imports: [IonFab, IonButton, IonContent]
+    imports: [IonFab, IonButton, IonContent,NgToastComponent, CommonModule, FormsModule,IonModal,IonHeader, IonToolbar, IonButtons,IonTitle, HorarioReservaPipe]
 })
 export class MesaClienteComponent  implements OnInit {
 
     mesaId!: any;
     mesa!:any;
+
+    EEstadoReserva=EEstadoReserva;
+    reserva!:Reserva;
+
+    //Chat
+    @ViewChild(IonModal) modalChat!: IonModal;
+    modalChatAbierto = false;
+
+    mensajes: Mensaje[] = [];
+        mensaje!:string;
+        userId!:string;
     
-    constructor(private route: ActivatedRoute, private mesaService:MesaService) 
+    constructor(
+        private route: ActivatedRoute, 
+        private mesaService:MesaService,
+        private reservaService: ReservaService,
+        private spinnerService: SpinnerService,
+        private chatService:ChatService,
+        private authService: AuthService,
+        private toast: NgToastService,
+        private supabaseService: SupabaseService,
+    ) 
     {
         this.route.paramMap.subscribe(params => {
             this.mesaId = params.get('mesaId');
@@ -29,7 +63,100 @@ export class MesaClienteComponent  implements OnInit {
     {
         
         this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
+        this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+        console.log("reserva",this.reserva);
+        
+        
+        await this.authService
+            .getUsuarioActual()
+            .then(({ data: { user } }) => {
+                if (user) {
+                    this.userId = user.id;
+                    console.log(this.userId);
+                    
+                }
+            })
+            .catch(error => console.error(error));
+        
+
         console.log("Mesa", this.mesa);
     }
+
+
+
+
+
+
+
+
+
+    //-----------------  CHAT  ----------------- //
+    async abrirModalChat() {
+            try {
+                this.spinnerService.show();
+
+                if(this.reserva.id)
+                {
+                    this.mensajes = await this.chatService.traerMensajes(this.reserva!.id!);
+                    this.supabaseService.subscribeToChanges((change: any) => {
+                        this.chatService.traerMensajes(this.reserva!.id!).then(res => {
+                            this.mensajes = res;
+                            console.log(res);
+                        });
+                    }, TABLA_MENSAJES);
+                }
+    
+                
+                // this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
+                // console.log("Mesas disponibles:", this.mesasDisponibles);
+                this.modalChatAbierto = true;
+            } catch (err: any) {
+                this.toast.danger("No se pudieron obtener los mensajes: " + err.message);
+                console.log(err);
+            } finally {
+                this.spinnerService.hide();
+            }
+        }
+    
+        async enviarMensaje()
+        {
+            console.log('mesaje', this.mensaje ?? 'nada');
+            
+            try {
+    
+                if (this.mensaje != "" && this.mensaje != " " && this.mensaje !== "" && this.mensaje != null && this.mensaje != undefined) 
+                {
+    
+                    const mensaje:Mensaje={
+                        mensaje: this.mensaje,
+                        usuarioId:this.userId,
+                        reservaId: this.reserva.id
+                    }
+                    console.log("mensaje construido",mensaje);
+                    
+        
+                    await this.chatService.mandarMensaje(mensaje);
+    
+                    this.mensaje="";
+                }
+                else{
+                    this.toast.warning("Escriba algo antes de enviar un mensaje");
+                    console.log('mesaje vacio');
+                }
+    
+            } catch (error) {
+                console.log(error);
+                
+            }
+            
+        }
+    
+        async cerrarModalChat() {
+            this.modalChat.dismiss(null, 'cancel');
+            this.modalChatAbierto = false;
+            
+    
+    
+        }
 
 }

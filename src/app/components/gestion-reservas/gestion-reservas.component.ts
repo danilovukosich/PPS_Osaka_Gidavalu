@@ -65,9 +65,9 @@ export class GestionReservasComponent implements OnInit {
 
         try {
             this.spinnerService.show()
-            this.reservas = await this.reservaService.traerReservasPendientes();
+            this.reservas = await this.reservaService.traerReservasEstado(1);
             this.supabaseService.subscribeToChanges((change: any) => {
-                this.reservaService.traerReservasPendientes().then(res => {
+                this.reservaService.traerReservasEstado(1).then(res => {
                     this.reservas = res;
                     console.log(res);
                     

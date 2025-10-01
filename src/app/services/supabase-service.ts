@@ -8,6 +8,7 @@ import {
   CLAVE_CREATED_AT,
   CLAVE_ID,
   OBJECT_ORDEN,
+  QUERY_RESERVA,
   TABLA_USUARIO_DISPOSITIVO,
 } from '../constantes';
 import { ERolUsuario } from "../enums/ERolUsuario";
@@ -279,6 +280,14 @@ export class SupabaseService {
         return data.length > 0 ? data : false;
     }
 
+    async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
+        const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
+
+        if (error) throw error;
+
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
+    }
 
 
     subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {

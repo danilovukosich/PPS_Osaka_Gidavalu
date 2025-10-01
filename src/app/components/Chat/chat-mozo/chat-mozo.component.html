@@ -5,7 +5,43 @@
         
     <div class="container ion-padding">
         <!-- TODOS LOS CHATS DE LAS RESERVAS ACTIVAS -->
-        <ion-button (click)="abrirModalChat('reserva')" >asdjl</ion-button>
+        <h1 >Chats mesas</h1>
+
+        @if(reservasActivas.length>0)
+            {
+                <ion-list class="chats">
+                    @for (reserva of reservasActivas; track $index) 
+                    {
+                        <ion-item>
+                        <ion-avatar aria-hidden="true" slot="start">
+                        <img alt="" [src]="reserva.mesas.foto ?? 'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'" />
+                        </ion-avatar>
+    
+                        <ion-label>
+                            <h2><strong>Mesa Nro. {{reserva.mesas.numeroMesa ?? 0}}</strong> </h2>
+                            <p>
+                                <strong>Cliente:</strong><span>{{reserva.usuarios.nombres ?? ""}} {{reserva.usuarios.apellidos ?? ""}}</span>
+                            </p>
+                        </ion-label>
+                        <div>
+                            <ion-button fill="clear" color="primary" class="boton-asignar"  (click)="abrirModalChat(reserva.id ?? '', reserva.mesas.numeroMesa ?? 0, reserva.usuarios.nombres ?? '' )">
+                                <span class="material-symbols-outlined">
+                                send
+                                </span>
+                            </ion-button>
+                        </div>
+                        </ion-item>
+                    }
+                </ion-list>
+            }
+            @else 
+            {
+                <div class="ion-text-center">
+                    No hay solicitudes por el momento...
+                </div>
+            }
+
+
 
     </div>
 
@@ -20,7 +56,8 @@
                         </ion-button>
                         
                     </ion-buttons>
-                    <ion-title >Chat mesa</ion-title>
+                    <ion-title >Chat mesa Nro.{{nroMesaChat}}</ion-title>
+                    <div class="subtitulo"><strong>Cliente: </strong>{{nombreClienteChat}}</div>
                 </ion-toolbar>
             </ion-header>
             
@@ -29,41 +66,59 @@
             <section class="container">
 
                 <div class="container-mensajes">
-                    
-                    <div class="mensaje">
-                        <span>laksjdddddddddddddddddddf</span>
-                        <br>
-                        <span >Mozo Mozito</span>
-                        <span > - 20:03 hs</span>
-                        <br>
-                        <br>
-                    </div><div class="mensajeUser">
-                        <span >Hola como va</span>
-                        <br>
-                        <span >20:00 hs</span>
-                        <br>
-                        <br>
-                    </div>
-                    
-                    
+
+                    @if (mensajes.length > 0) 
+                    {
+                        @for (mensaje of mensajes; track $index) 
+                        {
+                            @if (mensaje.usuarioId==userId) 
+                            {
+                                <div class="mensajeUser">
+                                    <span class="msj">{{mensaje.mensaje}}</span>
+                                    <br>
+                                    <span class="info-msj"> - {{mensaje.created_at | horarioReserva}}</span>
+                                    <br>
+                                    <br>
+                                </div>
+                            }
+                            @else 
+                            {
+                                <div class="mensaje">
+                                    <span class="msj">{{mensaje.mensaje}}</span>
+                                    <br>
+                                    <span class="info-msj">Mozo</span>
+                                    <span class="info-msj"> - {{mensaje.created_at | horarioReserva}}</span>
+                                    <br>
+                                    <br>
+                                </div>
+                            }
+                        }
 
 
-
+                    }
+                    @else 
+                    {
+                        <div class="ion-text-center">Sin mensajes...</div>
+                    }
+           
                 </div>
                  
 
                 <section class="container-envio-mensaje">
                     <div class="input-box">
                         <!-- (keyup.enter)="" -->
-                        <input  id="mensaje-chat" type="text" placeholder="Escriba aqui..." >
+                        <input [(ngModel)]="mensaje"  id="mensaje-chat" type="text" placeholder="Escriba aqui..." >
                         
-                        <ion-button class="icono-enviar" fill="clear"> 
+                        <ion-button class="icono-enviar" fill="clear" (click)="enviarMensaje()" (keyup.enter)="enviarMensaje()"> 
                             <span class="material-symbols-outlined ">send</span>
                         </ion-button>
                            
                         
                     </div>
                 </section>
+
+
+                <ng-toast class="toast"/>
 
             </section>
 

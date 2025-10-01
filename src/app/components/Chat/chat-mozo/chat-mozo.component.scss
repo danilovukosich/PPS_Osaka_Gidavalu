@@ -28,11 +28,17 @@ ion-heder{
     width: 100%;
 }
 
+h1{
+    font-weight: 700;
+    text-align: center;
+}
+
 
 .mensaje,
 .mensajeUser {
     display: inline-block;
-    padding: 10px 14px;
+    padding: 8px 14px;
+    padding-bottom: 0px;
     border-radius: 20px;
     margin: 5px 0;
     max-width: 75%; /* que no ocupen todo el ancho */
@@ -91,4 +97,29 @@ ion-heder{
     color: var(--ion-color-primary);
     padding-right: 0.5rem;
     text-align: center;
+}
+
+.chats
+{
+    margin-top: 1rem;
+    border-radius: 20px;
+    border: 2px solid var(--ion-color-primary);
+    flex: 1;
+    margin-bottom: 3rem;
+    overflow: auto;
+    
+}
+
+.msj {
+    font-size: 19px;
+}
+
+.info-msj {
+    color: rgb(207, 202, 202);
+}
+
+.subtitulo {
+    padding-left: 21px;
+    font-size: medium;
+    color: #7a7c86;
 }
