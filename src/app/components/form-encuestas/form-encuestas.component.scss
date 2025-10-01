@@ -1,0 +1,236 @@
+// Estilos para el componente de formulario de encuestas
+ion-content {
+	--background: var(--ion-background-color);
+}
+
+ion-card {
+	margin: 16px;
+	border-radius: 12px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	background: var(--ion-background-color);
+}
+
+ion-card-header {
+	padding-bottom: 8px;
+}
+
+ion-card-title {
+	color: var(--ion-color-primary);
+	font-family: var(--ion-font-family-heading); // Usando la fuente Hiro Misake para títulos
+	text-align: center;
+	font-size: 1.4rem;
+	letter-spacing: 0.5px;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+// Sección de calificación
+.rating-section {
+	text-align: center;
+	margin-bottom: 24px;
+
+	.rating-label {
+		display: block;
+		margin-bottom: 16px;
+
+		h3 {
+			color: var(--ion-text-color);
+			font-family: var(--ion-font-family-heading); // Fuente decorativa para subtítulos
+			font-size: 1.1rem;
+			margin: 0;
+			letter-spacing: 0.3px;
+		}
+	}
+}
+
+// Contenedor de estrellas
+.stars-container {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin-bottom: 16px;
+	padding: 8px;
+
+	.star-icon {
+		font-size: 2.8rem;
+		color: var(--ion-background-color-step-400);
+		cursor: pointer;
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+
+		&:hover {
+			transform: scale(1.15) rotate(5deg);
+			color: #ffcc00;
+		}
+
+		&.selected {
+			color: #ffd700;
+			text-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 0 0 15px rgba(255, 215, 0, 0.3);
+			transform: scale(1.05);
+		}
+
+		&:active {
+			transform: scale(0.95);
+		}
+	}
+} // Descripción del puntaje
+.rating-description {
+	p {
+		font-size: 1rem;
+		color: var(--ion-color-primary);
+		margin: 0;
+		font-family: var(--ion-font-family);
+		font-weight: 500;
+		font-style: italic;
+		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+	}
+}
+
+// Label del comentario
+ion-label[position='stacked'] {
+	font-weight: 600;
+	color: var(--ion-text-color);
+	font-family: var(--ion-font-family);
+	font-size: 0.95rem;
+	margin-bottom: 12px; // Separación del box
+	display: block;
+}
+
+// Caja con efecto hundido
+.box {
+	background-color: white;
+	border-radius: 20px;
+	padding: 20px;
+	margin-top: 8px; // Separación adicional del label
+
+	// Efecto hundido (inset) pronunciado
+	box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+
+	// Borde sutil para definir mejor el efecto
+	border: 1px solid var(--ion-background-color-step-300);
+
+	transition: all 0.3s ease;
+
+	// Efecto al hacer focus dentro
+	&:focus-within {
+		box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.18), inset 0 3px 6px rgba(0, 0, 0, 0.12), inset 0 1px 3px rgba(0, 0, 0, 0.1);
+
+		border-color: var(--ion-color-primary);
+	}
+}
+
+.comment-textarea {
+	--background: white;
+	--color: var(--ion-text-color);
+	--placeholder-color: var(--ion-text-color-step-400);
+
+	font-family: var(--ion-font-family);
+}
+
+// Contador de caracteres
+.character-counter {
+	text-align: right;
+	margin-top: 8px;
+	margin-bottom: 12px;
+
+	ion-text {
+		font-family: var(--ion-font-family);
+		font-weight: 500;
+		color: var(--ion-text-color-step-400);
+	}
+}
+
+// Mensajes de validación
+.validation-messages {
+	margin: 8px 0 16px 0;
+
+	ion-text {
+		display: block;
+		margin: 4px 0;
+		font-family: var(--ion-font-family);
+		font-weight: 500;
+		font-size: 0.85rem;
+
+		small {
+			background: rgba(var(--ion-color-danger-rgb), 0.1);
+			padding: 4px 8px;
+			border-radius: 6px;
+			border-left: 3px solid var(--ion-color-danger);
+		}
+	}
+} // Botones de acción
+.action-buttons {
+	margin-top: 24px;
+
+	.submit-button {
+		margin-bottom: 12px;
+		--border-radius: 12px;
+		font-family: var(--ion-font-family);
+		font-weight: 600;
+		height: 48px;
+		font-size: 1rem;
+		letter-spacing: 0.5px;
+		box-shadow: 0 4px 8px rgba(229, 110, 12, 0.3);
+		transition: all 0.3s ease;
+
+		&:hover:not([disabled]) {
+			transform: translateY(-1px);
+			box-shadow: 0 6px 12px rgba(229, 110, 12, 0.4);
+		}
+	}
+
+	.reset-button {
+		--border-radius: 12px;
+		height: 44px;
+		font-family: var(--ion-font-family);
+		font-weight: 500;
+		transition: all 0.3s ease;
+
+		&:hover {
+			transform: translateY(-1px);
+		}
+	}
+} // Responsivo para pantallas más pequeñas
+@media (max-width: 480px) {
+	ion-card {
+		margin: 8px;
+	}
+
+	.stars-container {
+		.star-icon {
+			font-size: 2rem;
+			gap: 4px;
+		}
+	}
+
+	ion-card-title {
+		font-size: 1.1rem;
+	}
+}
+
+// Estados del formulario
+form {
+	.ng-invalid.ng-touched {
+		--border-color: var(--ion-color-danger);
+	}
+
+	.ng-valid.ng-touched {
+		--border-color: var(--ion-color-success);
+	}
+}
+
+// Animaciones
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+.star-icon:active {
+	animation: pulse 0.3s ease;
+}
