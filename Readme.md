@@ -65,24 +65,29 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Splash screen animado
   - ABM de Usuraios
   - Aprobacion de clientes
-  - Sector cocina
+  - Implementacion de servicio de mails con emailJs
+  - Juego Bucaminas
   - Pagos
  
     
 - Valentín Thourte (branch | dev_valentin)
   - Diseño de la base de datos
   - ABM de Bebidas y Platos
-  - Gestion d epedidos
-  - Sonidos
-  - Sector bar 
+  - Implementacion de servicio de push notifications con OneSignal
+  - Gestion de pedidos
+  - Sonidos y vibraciones
+  - Sector bar
   
  
 - Danilo Vukosich (branch | dev-danilo)
-  - Splash screen statico e icono de la aplicacion
+  - Splash screen estatico e icono de la aplicacion
   - Paleta de colores y estilos
   - Readme
   - ABM de mesas
   - Gestión de mesas
+  - Gestión de reservas (Lista de espera)
+  - Chat de mozo con clientes
+  - Juego simon
 
 
 ## ⚙️ Requisitos de sistema <a name = "requisitos"></a>
@@ -111,7 +116,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 ## Correcciones de las clases
 
   ### Clase 3
-  - Agrandar os nombres de los integrantes en el splash ✅
+  - Agrandar los nombres de los integrantes en el splash ✅
   - Traten de no dejar tanto blanco en el login, pónganle algún color a la card ✅
   - Agregar spinners en las cargas ✅
 
@@ -120,7 +125,14 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Los accesos rápidos del login los agrandaría y le pondría el icono de la app encima del formulario para que no quede tan vacía la pantalla ✅
   - En la home los textos agrandar las fuentes, lo de Bienvenido bajarlo un poco y no dejar tanto espacio libre ✅
   - En productos las fotos se ven un poco chicas, por ahí podría haber un carrusel que sea mas grande y que sea vea una imagen por vez. La otra seria dejar una imagen y que si se hace clic en el producto nos lleve a otra pantalla con los datos bien grandes y ahí si el carrusel (Al estilo pedidos ya) ✅
-  - Mesas la veo OK, solo agrandarle un poco las fuentes.
+  - Mesas la veo OK, solo agrandarle un poco las fuentes. ✅
+
+  ### Clase 5
+  -Tienen que mostrar que no se pueda acceder a la aplicación hasta que no nos acepte el dueño/supervisor
+  - Se debe poder quitar gente de la lista de espera sin asignar mesa.
+  - Mostrar el momento en que se escanean los qrs.
+
+
   - Alta de mesa la veo OK solo centraría el formulario.
   - Empleados esta OK, solo agrandarle un poco las fuentes
 - Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio
