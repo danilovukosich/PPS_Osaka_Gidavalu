@@ -14,7 +14,7 @@ export class EncuestaService {
 	 * @param encuesta - Datos de la encuesta (sin id, ya que es auto-generado)
 	 * @returns Promise con la encuesta creada
 	 */
-	async crearEncuesta(encuesta: Omit<Encuesta, 'id'>): Promise<Encuesta> {
+	async crearEncuesta(encuesta: Omit<Encuesta, 'id' | 'created_at'>): Promise<Encuesta> {
 		try {
 			const nuevaEncuesta = {
 				usuarioId: encuesta.usuarioId,

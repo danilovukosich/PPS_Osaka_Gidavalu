@@ -54,12 +54,19 @@
         </span> -->
 		Consultas
 	</ion-tab-button>
-	<ion-tab-button routerLink="selector">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
 		<span class="material-icons">bolt</span>
 		Juegos
 	</ion-tab-button>
-	<ion-tab-button routerLink="form-encuestas">
-		<span class="material-icons">bolt</span>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="form-encuestas">
+		<span class="material-icons">note_add</span>
 		Encuestas
+	</ion-tab-button>
+	<ion-tab-button
+		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor, ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]"
+		routerLink="resultado-encuestas"
+	>
+		<span class="material-icons">analytics</span>
+		Charts
 	</ion-tab-button>
 </ion-tab-bar>

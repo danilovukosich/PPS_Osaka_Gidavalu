@@ -1,3 +1,121 @@
-<p>
-  resultado-encuestas works!
-</p>
+<ion-content class="ion-padding">
+	<!-- Spinner component -->
+	<app-spinner></app-spinner>
+
+	<!-- Header con estadísticas generales -->
+	<ion-card class="stats-card">
+		<ion-card-header>
+			<ion-card-title>Estadísticas Generales</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			<div class="stats-grid">
+				<div class="stat-item">
+					<ion-text color="primary">
+						<h2>{{ estadisticas.total }}</h2>
+					</ion-text>
+					<ion-text color="medium">
+						<p>Total Encuestas</p>
+					</ion-text>
+				</div>
+				<div class="stat-item">
+					<ion-text color="success">
+						<h2>{{ estadisticas.promedioGeneral | number : '1.1-1' }}</h2>
+					</ion-text>
+					<ion-text color="medium">
+						<p>Promedio General</p>
+					</ion-text>
+				</div>
+				<div class="stat-item">
+					<ion-text color="warning">
+						<h2>{{ obtenerEstrellas(Math.round(estadisticas.promedioGeneral)) }}</h2>
+					</ion-text>
+					<ion-text color="medium">
+						<p>Calificación</p>
+					</ion-text>
+				</div>
+			</div>
+		</ion-card-content>
+	</ion-card>
+
+	<!-- Gráfico de distribución de puntuaciones -->
+	<ion-card class="chart-card">
+		<ion-card-header>
+			<ion-card-title>
+				<ion-icon name="bar-chart-outline" class="title-icon"></ion-icon>
+				Distribución por Estrellas
+			</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			<div class="chart-container">
+				<canvas #distributionChart></canvas>
+			</div>
+		</ion-card-content>
+	</ion-card>
+
+	<!-- Gráfico de evolución temporal -->
+	<ion-card class="chart-card">
+		<ion-card-header>
+			<ion-card-title>
+				<ion-icon name="analytics-outline" class="title-icon"></ion-icon>
+				Evolución por Semanas
+			</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			<div class="chart-container">
+				<canvas #timelineChart></canvas>
+			</div>
+		</ion-card-content>
+	</ion-card>
+
+	<!-- Top 4 mejores comentarios -->
+	<ion-card class="top-comments-card">
+		<ion-card-header>
+			<ion-card-title>
+				<ion-icon name="trophy-outline" class="title-icon"></ion-icon>
+				Mejores Comentarios (5 ⭐)
+			</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			@if (topComentarios.length === 0) {
+			<div class="no-comments">
+				<ion-text color="medium">
+					<p>No hay comentarios con 5 estrellas aún.</p>
+				</ion-text>
+			</div>
+			} @for (comentario of topComentarios; track comentario.id; let i = $index) {
+			<div class="comment-item">
+				<div class="comment-header">
+					<div class="rating-display">
+						<span class="stars">{{ obtenerEstrellas(comentario.puntaje) }}</span>
+						<ion-text color="primary">
+							<small>{{ formatearFecha(comentario.created_at) }}</small>
+						</ion-text>
+					</div>
+					<ion-badge color="success" class="rank-badge">#{{ i + 1 }}</ion-badge>
+				</div>
+
+				<div class="comment-text">
+					<ion-text>
+						<p>{{ truncarComentario(comentario.comentario, 150) }}</p>
+					</ion-text>
+				</div>
+			</div>
+			}
+		</ion-card-content>
+	</ion-card>
+
+	<!-- Mensaje cuando no hay datos -->
+	@if (estadisticas.total === 0) {
+	<ion-card class="no-data-card">
+		<ion-card-content>
+			<div class="no-data-content">
+				<ion-icon name="analytics-outline" class="no-data-icon"></ion-icon>
+				<ion-text>
+					<h3>Sin datos disponibles</h3>
+					<p>Aún no hay encuestas para mostrar en los gráficos.</p>
+				</ion-text>
+			</div>
+		</ion-card-content>
+	</ion-card>
+	}
+</ion-content>
