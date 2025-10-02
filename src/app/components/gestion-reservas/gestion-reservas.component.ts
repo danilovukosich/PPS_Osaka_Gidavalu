@@ -63,7 +63,7 @@ export class GestionReservasComponent implements OnInit {
         private spinnerService: SpinnerService,
         private toast:NgToastService,
         private mesaService:MesaService,
-         private notificacionesService:NotificacionesService,
+        private notificacionesService:NotificacionesService,
     ) { }
 
     async ngOnInit() {

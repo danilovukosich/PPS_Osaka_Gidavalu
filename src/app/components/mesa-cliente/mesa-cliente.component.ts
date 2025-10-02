@@ -1,3 +1,4 @@
+import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
 import { IonButtons, IonTitle } from '@ionic/angular/standalone';
 import { IonModal, IonHeader, IonToolbar } from '@ionic/angular/standalone';
 import { EEstadoReserva } from './../../enums/EEstadoReserva';
@@ -17,6 +18,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Reserva } from 'src/app/models/reserva';
 import { HorarioReservaPipe } from 'src/app/pipes/horario-reserva-pipe';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { Notificacion } from 'src/app/models/notificacion';
 
 @Component({
   selector: 'app-mesa-cliente',
@@ -31,6 +34,7 @@ export class MesaClienteComponent  implements OnInit {
     mesa!:any;
 
     EEstadoReserva=EEstadoReserva;
+    EPerfilEmpleado=EPerfilEmpleado;
     reserva!:Reserva;
 
     //Chat
@@ -50,6 +54,8 @@ export class MesaClienteComponent  implements OnInit {
         private authService: AuthService,
         private toast: NgToastService,
         private supabaseService: SupabaseService,
+        private notificacionesService:NotificacionesService,
+
     ) 
     {
         this.route.paramMap.subscribe(params => {
@@ -136,6 +142,12 @@ export class MesaClienteComponent  implements OnInit {
                     
         
                     await this.chatService.mandarMensaje(mensaje);
+
+                    const noti:Notificacion = {
+                                    titulo: `Consulta mesa nro. ${this.mesa[0].numeroMesa}`,
+                                    contenido: this.mensaje
+                                }
+                    await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
     
                     this.mensaje="";
                 }
