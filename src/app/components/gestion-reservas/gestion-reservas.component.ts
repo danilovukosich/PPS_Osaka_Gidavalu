@@ -1,3 +1,4 @@
+import { EEstadoReserva } from './../../enums/EEstadoReserva';
 import { Reserva } from './../../models/reserva';
 import { MesaService } from 'src/app/services/mesa-service';
 import { Component, OnInit, ViewChild } from '@angular/core';
@@ -22,6 +23,8 @@ import { ReservaService } from 'src/app/services/reserva-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { SupabaseService } from 'src/app/services/supabase-service';
 import { ETipoMesa } from 'src/app/enums/ETipoMesa';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { Notificacion } from 'src/app/models/notificacion';
 
 @Component({
     selector: 'app-gestion-reservas',
@@ -52,22 +55,24 @@ export class GestionReservasComponent implements OnInit {
     reservaSeleccionada: any = null;
     modalAbierto = false;
     ETipoMesa = ETipoMesa;
+    EEstadoReserva=EEstadoReserva;
 
     constructor(
         private supabaseService: SupabaseService,
         private reservaService: ReservaService,
         private spinnerService: SpinnerService,
         private toast:NgToastService,
-        private mesaService:MesaService
+        private mesaService:MesaService,
+        private notificacionesService:NotificacionesService,
     ) { }
 
     async ngOnInit() {
 
         try {
             this.spinnerService.show()
-            this.reservas = await this.reservaService.traerReservasPendientes();
+            this.reservas = await this.reservaService.traerReservasEstado(1);
             this.supabaseService.subscribeToChanges((change: any) => {
-                this.reservaService.traerReservasPendientes().then(res => {
+                this.reservaService.traerReservasEstado(EEstadoReserva.Pendiente).then(res => {
                     this.reservas = res;
                     console.log(res);
                     
@@ -87,10 +92,15 @@ export class GestionReservasComponent implements OnInit {
     }
 
 
-    async asignarMesaAReserva(mesaId:string) 
+    async asignarMesaAReserva(mesa:any) 
     {
         try {
-            await this.reservaService.modificarReserva(this.reservaSeleccionada.id, {estado:2, mesaId:mesaId});
+            await this.reservaService.modificarReserva(this.reservaSeleccionada.id, {estado:EEstadoReserva.Activa, mesaId:mesa.id});
+            const noti:Notificacion = {
+                            titulo: `Mesa nro. ${mesa.numeroMesa} asignada!`,
+                            contenido:'Ya podes escanear el qr de tu mesa para hacer tu pedido.'
+                        }
+            await this.notificacionesService.sendPushNotificationPorId(noti, this.reservaSeleccionada.clienteId);
             this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
             this.cerrarModal();
             this.toast.success("¡Mesa asignada exitosamente!");
@@ -102,13 +112,33 @@ export class GestionReservasComponent implements OnInit {
        
     }
 
+    async rechazarReserva(reserva:any) {
+        try {
+            await this.reservaService.modificarReserva(reserva.id, { estado: EEstadoReserva.Cancelada});
+
+            const noti: Notificacion = {
+                titulo: 'Solicitud de mesa rechazada',
+                contenido: '¡Se rechazo tu solicitud de mesa!'
+            }
+
+            await this.notificacionesService.sendPushNotificationPorId(noti, reserva.clienteId);
+            this.cerrarModal();
+            this.toast.success("¡Mesa rechazada exitosamente!");
+
+        } catch (err: any) {
+
+            this.toast.danger("No se pudieron obtener las mesas disponibles: " + err.message);
+        }
+
+    }
+
 
     async abrirModal(reserva: any) {
         try {
             this.spinnerService.show()
             this.reservaSeleccionada = reserva;
             this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
-            console.log("Mesas disponibles:", this.mesasDisponibles);
+            console.log("Mesas disponibles:", this.mesasDisponibles, this.reservaSeleccionada);
             this.modalAbierto = true;
         } catch (err:any) {
             this.toast.danger("No se pudieron obtener las mesas disponibles: " + err.message);

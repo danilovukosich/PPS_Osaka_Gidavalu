@@ -1,49 +1,25 @@
-import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
-import {
-	FormBuilder,
-	FormGroup,
-	FormsModule,
-	ReactiveFormsModule,
-	Validators,
-} from "@angular/forms";
-import { Router } from "@angular/router";
-import { Photo } from "@capacitor/camera";
-import {
-	IonContent,
-	IonItem,
-	IonLabel,
-	IonInput,
-	IonButton,
-	IonCard,
-	IonFabButton,
-} from "@ionic/angular/standalone";
-import { NgToastService } from "ng-angular-popup";
-import { ClientesService } from "src/app/services/clientes-service";
-import { DatosDNI, DniService } from "src/app/services/dni-service";
-import { PhotoService } from "src/app/services/photo-service";
-import { QrService } from "src/app/services/qr-service";
-import { SpinnerService } from "src/app/services/spinner-service";
-import { NotificacionesService } from "src/app/services/notificaciones-service";
-import { Notificacion } from "src/app/models/notificacion";
-import { ERolUsuario } from "src/app/enums/ERolUsuario";
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Photo } from '@capacitor/camera';
+import { IonContent, IonItem, IonLabel, IonInput, IonButton, IonCard, IonFabButton } from '@ionic/angular/standalone';
+import { NgToastService } from 'ng-angular-popup';
+import { ClientesService } from 'src/app/services/clientes-service';
+import { DatosDNI, DniService } from 'src/app/services/dni-service';
+import { PhotoService } from 'src/app/services/photo-service';
+import { QrService } from 'src/app/services/qr-service';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { Notificacion } from 'src/app/models/notificacion';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
+import { EmailService } from 'src/app/services/email-service';
 
 @Component({
-	selector: "app-register",
-	templateUrl: "./register.page.html",
-	styleUrls: ["./register.page.scss"],
-	imports: [
-		IonFabButton,
-		IonCard,
-		IonContent,
-		IonItem,
-		IonLabel,
-		IonInput,
-		IonButton,
-		ReactiveFormsModule,
-		FormsModule,
-		CommonModule,
-	],
+	selector: 'app-register',
+	templateUrl: './register.page.html',
+	styleUrls: ['./register.page.scss'],
+	imports: [IonFabButton, IonCard, IonContent, IonItem, IonLabel, IonInput, IonButton, ReactiveFormsModule, FormsModule, CommonModule],
 })
 export class RegisterPage {
 	registerForm: FormGroup;
@@ -52,8 +28,8 @@ export class RegisterPage {
 	protected imagePreviewUrl: string | null = null;
 
 	notificacion: Notificacion = {
-		titulo: "Nuevo Usuario Registrado",
-		contenido: "Ingrese a la app para verificar el nuevo usuario.",
+		titulo: 'Nuevo Usuario Registrado',
+		contenido: 'Ingrese a la app para verificar el nuevo usuario.',
 	};
 
 	constructor(
@@ -65,14 +41,15 @@ export class RegisterPage {
 		private photo: PhotoService,
 		private qrService: QrService,
 		private dniService: DniService,
-		private notificacionesService: NotificacionesService
+		private notificacionesService: NotificacionesService,
+		private emailService: EmailService
 	) {
 		this.registerForm = this.fb.group({
-			nombres: ["", Validators.required],
-			apellidos: ["", Validators.required],
-			numeroDocumento: ["", Validators.required],
-			email: ["", [Validators.required, Validators.email]],
-			password: ["", Validators.required],
+			nombres: ['', Validators.required],
+			apellidos: ['', Validators.required],
+			numeroDocumento: ['', Validators.required],
+			email: ['', [Validators.required, Validators.email]],
+			password: ['', Validators.required],
 			foto: [null, Validators.required],
 		});
 	}
@@ -82,54 +59,62 @@ export class RegisterPage {
 
 		if (image.webPath) {
 			this.imagePreviewUrl = image.webPath;
-			this.registerForm.get("foto")?.setValue(image.webPath);
+			this.registerForm.get('foto')?.setValue(image.webPath);
 			this.imageSelected = image;
 		}
 	}
 
 	async register() {
 		if (this.registerForm.invalid) {
-			this.toast.warning("Completa todos los campos correctamente");
+			this.toast.warning('Completa todos los campos correctamente');
 			return;
 		}
 		try {
 			this.spinner.show();
 			if (this.registerForm.valid) {
 				const formData = this.registerForm.value;
-				const data = await this.clientesService.crearClienteRegistrado(
-					formData,
-					this.imageSelected!
-				);
-				this.toast.success("Usuario registrado!");
+				const data = await this.clientesService.crearClienteRegistrado(formData, this.imageSelected!);
+				this.toast.success('Usuario registrado!');
 
-				localStorage.setItem("user", JSON.stringify(data));
+				// Enviar email de notificación de registro
+				try {
+					await this.emailService.enviarEmailPersonalizado(
+						'Osaka Restaurant',
+						[formData.email],
+						'Registo exitoso, bienvenido a Osaka Restaurant',
+						'Gracias por registrarte en Osaka Restaurant.',
+						`Estimado ${formData.nombres}`,
+						`Tu registro ha sido exitoso. tu cuenta esta pendiente de verificación por un administrador. Te notificaremos una vez que tu cuenta haya sido verificada.`
+					);
+					console.log('Email de notificación enviado correctamente');
+				} catch (emailError) {
+					console.error('Error enviando email de notificación:', emailError);
+					// No interrumpimos el flujo si falla el email
+				}
+
+				localStorage.setItem('user', JSON.stringify(data));
 				this.registerForm.reset();
-				this.router.navigate(["/confirmacion"]);
+				this.router.navigate(['/confirmacion']);
 			}
 		} catch (err: any) {
-			this.toast.danger(
-				"Se produjo un error en el registro: " + err.message
-			);
+			this.toast.danger('Se produjo un error en el registro: ' + err.message);
 		} finally {
 			this.spinner.hide();
-			this.notificacionesService.sendPushNotificationPorRoles(
-				this.notificacion,
-				[ERolUsuario.Duenio, ERolUsuario.Supervisor]
-			);
+			this.notificacionesService.sendPushNotificationPorRoles(this.notificacion, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
 		}
 	}
 
 	goToLogin() {
-		this.router.navigate(["/login"]);
+		this.router.navigate(['/login']);
 	}
 
 	resetForm() {
 		this.registerForm.patchValue({
-			nombres: "",
-			apellidos: "",
-			numeroDocumento: "",
-			email: "",
-			password: "",
+			nombres: '',
+			apellidos: '',
+			numeroDocumento: '',
+			email: '',
+			password: '',
 		});
 		this.imagePreviewUrl = null;
 		this.imageSelected = undefined;
@@ -137,14 +122,13 @@ export class RegisterPage {
 
 	goToLanding() {
 		this.resetForm();
-		this.router.navigateByUrl("/landing");
+		this.router.navigateByUrl('/landing');
 	}
 
 	async scanDniQr() {
 		try {
 			const dataDni = await this.qrService.scanQrRawValue();
-			if (dataDni == null && dataDni == undefined)
-				throw new Error("No se pudieron leer los datos del DNI. ");
+			if (dataDni == null && dataDni == undefined) throw new Error('No se pudieron leer los datos del DNI. ');
 
 			const datosDNI: DatosDNI = this.dniService.obtenerDatosDNI(dataDni);
 			this.registerForm.patchValue({

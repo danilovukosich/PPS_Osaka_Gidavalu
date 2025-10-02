@@ -14,13 +14,9 @@
 			<form [formGroup]="registerForm" (ngSubmit)="register()">
 				<ion-item class="custom-item">
 					<ion-label position="floating">Nombres</ion-label>
-					<ion-input
-						formControlName="nombres"
-						type="text"
-					></ion-input>
+					<ion-input formControlName="nombres" type="text"></ion-input>
 				</ion-item>
-				@if(registerForm.get('nombres')?.invalid &&
-				registerForm.get('nombres')?.touched) {
+				@if(registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched) {
 				<div class="text-danger">Los nombres son obligatorios</div>
 				}
 
@@ -28,10 +24,7 @@
 					<ion-fab-button (click)="takePicture()">
 						<span class="material-icons">photo_camera</span>
 					</ion-fab-button>
-					<div
-						class="image-preview"
-						[ngClass]="{'not-blank': imagePreviewUrl}"
-					>
+					<div class="image-preview" [ngClass]="{'not-blank': imagePreviewUrl}">
 						<img
 							[src]="imagePreviewUrl ? imagePreviewUrl : 'https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png'"
 							alt=""
@@ -40,39 +33,21 @@
 
 					<div class="custom-item-photo"></div>
 					<div class="validators">
-						@if(registerForm.get('foto')?.invalid &&
-						registerForm.get('foto')?.touched) {
-						<ion-label color="danger"
-							>La imagen es <strong>requerida</strong></ion-label
-						>
+						@if(registerForm.get('foto')?.invalid && registerForm.get('foto')?.touched) {
+						<ion-label color="danger">La imagen es <strong>requerida</strong></ion-label>
 						}
 					</div>
 				</div>
 
 				<section class="ion-margin botones-primarios">
-					<ion-button
-						expand="block"
-						type="submit"
-						[disabled]="registerForm.invalid"
-					>
-						Ingresar
-					</ion-button>
+					<ion-button expand="block" type="submit" [disabled]="registerForm.invalid"> Ingresar </ion-button>
 				</section>
 			</form>
 		</ion-card>
-		<div
-			style="
-				background-color: #ffcccc;
-				border-radius: 8px;
-				padding: 10px;
-				margin-top: 12px;
-			"
-		>
+		<div style="background-color: #ffcccc; border-radius: 8px; padding: 10px; margin-top: 12px">
 			<p style="font-style: italic; color: #000000">
-				"Ingresa de forma rápida y temporal, sin un registro completo ni
-				validación, pudiendo reservar una mesa, ver el menú y usar las
-				encuestas, pero con restricciones frente a los clientes
-				registrados, como la imposibilidad de acceder a beneficios o
+				"Ingresa de forma rápida y temporal, sin un registro completo ni validación, pudiendo reservar una mesa, ver el menú y usar
+				las encuestas, pero con restricciones frente a los clientes registrados, como la imposibilidad de acceder a beneficios o
 				descuentos."
 			</p>
 		</div>

@@ -1,10 +1,16 @@
 import { MesasComponent } from './../components/mesas/mesas.component';
-import { createClient, RealtimeChannel } from '@supabase/supabase-js';
-import { NgToastService } from 'ng-angular-popup';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
-import { CLAVE_CREATED_AT, CLAVE_ID, OBJECT_ORDEN, QUERY_RESERVA, TABLA_USUARIO_DISPOSITIVO } from '../constantes';
-import { ERolUsuario } from '../enums/ERolUsuario';
+import { createClient, RealtimeChannel } from "@supabase/supabase-js";
+import { NgToastService } from "ng-angular-popup";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+import {
+  CLAVE_CREATED_AT,
+  CLAVE_ID,
+  OBJECT_ORDEN,
+  QUERY_RESERVA,
+  TABLA_USUARIO_DISPOSITIVO,
+} from '../constantes';
+import { ERolUsuario } from "../enums/ERolUsuario";
 import { Mesa } from '../models/mesa';
 import { Reserva } from '../models/reserva';
 import { UsuarioDispositivoRolPerfil } from '../models/usuario-dispositivo';
@@ -218,46 +224,50 @@ export class SupabaseService {
 		});
 	}
 
-	async existeReservaEstados(clave: string, valor: string, estados: any[]): Promise<any> {
-		const { data, error } = await this.supabase.from('reservas').select('*').eq(clave, valor).in('estado', estados);
+    async existeReservaEstados(clave:string, valor:string, estados:any[]): Promise<any> {
+        const { data, error } = await this.supabase
+            .from('reservas')
+            .select('*')
+            .eq(clave, valor)
+            .in('estado', estados);
 
-		if (error) throw error;
+        if (error) throw error;
+        
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
+    }
 
-		return data.length > 0 ? data : false;
-	}
+    async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
+        const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
 
-	async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
-		const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
+        if (error) throw error;
 
-		if (error) throw error;
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
+    }
 
-		return data.length > 0 ? data : false;
-	}
 
-	subscribeToChanges(onNewChange: (objet: any) => void, table: string): RealtimeChannel {
-		this.channel = this.supabase
-			.channel(`${table}-channel`)
-			.on(
-				'postgres_changes',
-				{
-					event: '*',
-					schema: 'public',
-					table: table,
-				},
-				payload => {
-					const newChange = payload.new as any;
-					onNewChange(newChange);
-				}
-			)
-			.subscribe(status => {
-				console.log('Realtime subscription status:', status);
-			});
+    subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
+        this.channel = this.supabase.channel(`${table}-channel`)
+            .on('postgres_changes', {
+                event: '*',
+                schema: 'public',
+                table: table
+            }, (payload) => {
+                const newChange = payload.new as any;
+                onNewChange(newChange);
+            }).subscribe((status) => {
+                console.log('Realtime subscription status:', status);
+            });
 
-		return this.channel!;
-	}
+        return this.channel!;
+    }
 
-	async obtenerMesasDisponibles(): Promise<Mesa[]> {
-		const { data, error } = await this.supabase.from('mesas').select(`
+
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase
+            .from('mesas')
+            .select(`
             *,
             reservas(*)
             `);

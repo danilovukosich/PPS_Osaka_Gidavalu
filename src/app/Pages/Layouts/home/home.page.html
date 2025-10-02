@@ -17,7 +17,7 @@
 	</ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content>
 	<div class="contenido">
 		<router-outlet></router-outlet>
 	</div>
@@ -54,9 +54,26 @@
 		<span class="material-icons">person_add</span>
 		Clientes
 	</ion-tab-button>
-
-	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" routerLink="ingreso-cliente">
-		<span class="material-icons">menu</span>
-		Más
+	<ion-tab-button routerLink="chat-mozo">
+		<span class="material-symbols-outlined"> forum </span>
+		<!-- <span class="material-symbols-outlined">
+        chat
+        </span> -->
+		Consultas
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
+		<span class="material-icons">bolt</span>
+		Juegos
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]" routerLink="form-encuestas">
+		<span class="material-icons">note_add</span>
+		Encuestas
+	</ion-tab-button>
+	<ion-tab-button
+		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor, ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]"
+		routerLink="resultado-encuestas"
+	>
+		<span class="material-icons">analytics</span>
+		Charts
 	</ion-tab-button>
 </ion-tab-bar>

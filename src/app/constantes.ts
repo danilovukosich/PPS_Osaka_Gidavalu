@@ -11,6 +11,8 @@ export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 export const TABLA_PEDIDOS = 'pedidos';
 export const TABLA_COMANDAS = 'comandas';
 export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
+export const TABLA_MENSAJES = 'mensajes';
+export const TABLA_ENCUESTAS = 'encuestas';
 
 export const CLAVE_CREATED_AT = 'created_at';
 export const CLAVE_ID = 'id';
@@ -118,3 +120,14 @@ export const SELECT_MESA = `
     *
   )
 `;
+
+export const QUERY_RESERVA = `
+id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )`;
