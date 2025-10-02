@@ -153,7 +153,8 @@ export class FormEncuestasComponent implements OnInit {
 			if (!ultimaReserva) {
 				return {
 					puedeEnviar: false,
-					mensaje: '¡Te damos la bienvenida a Osaka Restaurant! 🌸\n\nPara compartir tu experiencia con nosotros, primero necesitas haber disfrutado de una visita. Te invitamos a hacer tu primera reserva y descubrir todos los sabores únicos que tenemos preparados para ti.\n\n¡Esperamos verte pronto en nuestro restaurante!',
+					mensaje:
+						'¡Te damos la bienvenida a Osaka Restaurant! 🌸\n\nPara compartir tu experiencia con nosotros, primero necesitas haber disfrutado de una visita. Te invitamos a hacer tu primera reserva y descubrir todos los sabores únicos que tenemos preparados para ti.\n\n¡Esperamos verte pronto en nuestro restaurante!',
 				};
 			}
 
@@ -164,7 +165,8 @@ export class FormEncuestasComponent implements OnInit {
 			if (yaExisteEncuesta) {
 				return {
 					puedeEnviar: false,
-					mensaje: '¡Gracias por tu opinión! 🙏\n\nYa hemos recibido tu valiosa encuesta sobre tu última visita a Osaka Restaurant. Nos encanta saber que te tomas el tiempo para compartir tu experiencia con nosotros.\n\nTe esperamos nuevamente para que puedas disfrutar de nuevos platos y compartir una nueva experiencia. ¡Hasta la próxima visita!',
+					mensaje:
+						'¡Gracias por tu opinión! 🙏\n\nYa hemos recibido tu valiosa encuesta sobre tu última visita a Osaka Restaurant. Nos encanta saber que te tomas el tiempo para compartir tu experiencia con nosotros.\n\nTe esperamos nuevamente para que puedas disfrutar de nuevos platos y compartir una nueva experiencia. ¡Hasta la próxima visita!',
 				};
 			}
 
@@ -178,7 +180,8 @@ export class FormEncuestasComponent implements OnInit {
 			console.error('Error en validación previa:', error);
 			return {
 				puedeEnviar: false,
-				mensaje: 'Ups, algo no salió como esperábamos 😅\n\nEstamos teniendo un pequeño problema técnico al verificar tu información. Por favor, intenta nuevamente en unos momentos.\n\nSi el problema persiste, no dudes en contactarnos. ¡Estamos aquí para ayudarte!',
+				mensaje:
+					'Ups, algo no salió como esperábamos 😅\n\nEstamos teniendo un pequeño problema técnico al verificar tu información. Por favor, intenta nuevamente en unos momentos.\n\nSi el problema persiste, no dudes en contactarnos. ¡Estamos aquí para ayudarte!',
 			};
 		}
 	}
