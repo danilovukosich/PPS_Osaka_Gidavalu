@@ -100,6 +100,11 @@ export const routes: Routes = [
 				path: 'form-encuestas',
 				loadComponent: () => import('./components/form-encuestas/form-encuestas.component').then(m => m.FormEncuestasComponent),
 			},
+			{
+				path: 'resultado-encuestas',
+				loadComponent: () =>
+					import('./components/resultado-encuestas/resultado-encuestas.component').then(m => m.ResultadoEncuestasComponent),
+			},
 		],
 	},
 

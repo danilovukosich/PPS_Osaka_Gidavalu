@@ -234,3 +234,62 @@ form {
 .star-icon:active {
 	animation: pulse 0.3s ease;
 }
+
+// Estados de carga y mensajes
+.loading-container {
+	text-align: center;
+	padding: 40px 20px;
+
+	ion-text {
+		p {
+			color: var(--ion-text-color-step-400);
+			font-family: var(--ion-font-family);
+			font-size: 1rem;
+			font-style: italic;
+		}
+	}
+}
+
+.info-container {
+	text-align: center;
+	padding: 40px 20px;
+
+	.friendly-icon {
+		font-size: 3rem;
+		color: var(--ion-color-success);
+		margin-bottom: 16px;
+		display: block;
+		animation: gentle-bounce 2s ease-in-out infinite;
+	}
+
+	.info-message {
+		p {
+			color: var(--ion-text-color);
+			font-family: var(--ion-font-family);
+			font-size: 1rem;
+			line-height: 1.5;
+			margin: 0;
+			background: var(--ion-background-color-step-100);
+			padding: 20px;
+			border-radius: 16px;
+			border-left: 4px solid var(--ion-color-success);
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		}
+	}
+}
+
+@keyframes gentle-bounce {
+	0%,
+	20%,
+	50%,
+	80%,
+	100% {
+		transform: translateY(0);
+	}
+	40% {
+		transform: translateY(-10px);
+	}
+	60% {
+		transform: translateY(-5px);
+	}
+}
