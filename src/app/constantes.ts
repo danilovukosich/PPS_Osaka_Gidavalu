@@ -1,4 +1,4 @@
-import { query } from "@angular/animations";
+import { query } from '@angular/animations';
 
 export const TABLA_MESAS = 'mesas';
 export const TABLA_RESERVAS = 'reservas';
@@ -9,8 +9,9 @@ export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 export const TABLA_MENSAJES = 'mensajes';
+export const TABLA_ENCUESTAS = 'encuestas';
 
-export const CLAVE_CREATED_AT = "created_at";
+export const CLAVE_CREATED_AT = 'created_at';
 export const CLAVE_ID = 'id';
 export const OBJECT_ORDEN = { ascending: false };
 export const TAG_ROL = 'rolUsuario';
@@ -66,7 +67,6 @@ export const SELECT_MESA = `
     *
   )
 `;
-
 
 export const QUERY_RESERVA = `
 id,

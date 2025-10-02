@@ -1,0 +1,73 @@
+<ion-content class="ion-padding">
+	<ion-card>
+		<ion-card-header>
+			<ion-card-title>Califica tu experiencia</ion-card-title>
+		</ion-card-header>
+
+		<ion-card-content>
+			<form [formGroup]="encuestaForm" (ngSubmit)="enviarEncuesta()">
+				<!-- Sección de puntuación con estrellas -->
+				<div class="rating-section">
+					<ion-label class="rating-label">
+						<h3>¿Cómo calificarías tu experiencia?</h3>
+					</ion-label>
+
+					<div class="stars-container">
+						<ion-icon
+							*ngFor="let estrella of estrellas; let i = index"
+							[name]="obtenerIconoEstrella(i)"
+							class="star-icon"
+							[class.selected]="estrellas[i]"
+							(click)="seleccionarPuntaje(i + 1)"
+						></ion-icon>
+					</div>
+
+					<ion-text class="rating-description">
+						<p>{{ obtenerDescripcionPuntaje() }}</p>
+					</ion-text>
+				</div>
+
+				<!-- Sección de comentario -->
+
+				<ion-label position="stacked">Comentario *</ion-label>
+				<div class="box">
+					<ion-textarea
+						formControlName="comentario"
+						placeholder="Comparte tu experiencia con nosotros (mínimo 10 caracteres)"
+						rows="4"
+						maxlength="500"
+						class="comment-textarea"
+					></ion-textarea>
+				</div>
+
+				<!-- Contador de caracteres -->
+				<div class="character-counter">
+					<ion-text color="medium">
+						<small>{{ encuestaForm.get('comentario')?.value?.length || 0 }}/500 caracteres</small>
+					</ion-text>
+				</div>
+
+				<!-- Mensajes de validación -->
+				<div class="validation-messages" *ngIf="encuestaForm.get('comentario')?.touched && encuestaForm.get('comentario')?.errors">
+					<ion-text color="danger" *ngIf="encuestaForm.get('comentario')?.errors?.['required']">
+						<small>El comentario es obligatorio</small>
+					</ion-text>
+					<ion-text color="danger" *ngIf="encuestaForm.get('comentario')?.errors?.['minlength']">
+						<small>El comentario debe tener al menos 10 caracteres</small>
+					</ion-text>
+				</div>
+
+				<!-- Botones de acción -->
+				<div class="action-buttons">
+					<ion-button expand="block" type="submit" [disabled]="!esFormularioValido()" color="primary" class="submit-button">
+						Enviar Encuesta
+					</ion-button>
+
+					<ion-button expand="block" fill="outline" color="medium" (click)="resetearFormulario()" class="reset-button">
+						Limpiar
+					</ion-button>
+				</div>
+			</form>
+		</ion-card-content>
+	</ion-card>
+</ion-content>
