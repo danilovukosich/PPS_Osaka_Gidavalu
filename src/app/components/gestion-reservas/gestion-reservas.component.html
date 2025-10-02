@@ -25,8 +25,16 @@
                         </ion-label>
                         <div>
                             <ion-button color="primary" class="boton-asignar"  (click)="abrirModal(reserva)">
-                                Asignar mesa
+                                <span class="material-symbols-outlined">
+                                check
+                                </span>
                             </ion-button>
+                            <ion-button color="secondary" class="boton-asignar"  (click)="rechazarReserva(reserva)">
+                                <span class="material-symbols-outlined">
+                                close
+                                </span>
+                            </ion-button>
+
                         </div>
                         </ion-item>
                     }
@@ -86,7 +94,7 @@
                                             </ion-label>
                                             <div>
                                                 <div class="ion-text-center">
-                                                    <ion-button color="primary" class="boton-asignar" (click)="asignarMesaAReserva(mesa.id)">
+                                                    <ion-button color="primary" class="boton-asignar" (click)="asignarMesaAReserva(mesa)">
                                                         Asignar mesa
                                                     </ion-button>
                                                 </div>
