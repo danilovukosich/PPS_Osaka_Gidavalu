@@ -13,6 +13,8 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 import { AuthService } from 'src/app/services/auth-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Notificacion } from 'src/app/models/notificacion';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
 
 @Component({
 	selector: 'app-chat-mozo',
@@ -36,6 +38,10 @@ export class ChatMozoComponent implements OnInit {
     userId: any;
     reservaSeleccionada!:string;
 
+    nroMesaChat!: number;
+    nombreClienteChat!: string;
+    clienteReservaSeleccionada!: string;
+
 	constructor(
 		private spinnerService: SpinnerService,
 		private reservaService: ReservaService,
@@ -43,6 +49,7 @@ export class ChatMozoComponent implements OnInit {
 		private toast: NgToastService,
         private chatService:ChatService,
         private authService: AuthService,
+        private notificacionesService:NotificacionesService,
         
 	) {}
 
@@ -81,10 +88,9 @@ export class ChatMozoComponent implements OnInit {
 
 
    
-    nroMesaChat!:number;
-    nombreClienteChat!:string;
+    
 
-	async abrirModalChat(idReserva: string, nroMesa:number, nombreCliente:string) {
+	async abrirModalChat(idReserva: string, nroMesa:number, nombreCliente:string, clienteId:string) {
 		try {
 			this.spinnerService.show();
             this.nroMesaChat = nroMesa;
@@ -98,6 +104,8 @@ export class ChatMozoComponent implements OnInit {
             }, TABLA_MENSAJES);
 
             this.reservaSeleccionada = idReserva;
+            this.clienteReservaSeleccionada = clienteId;
+            
 			// this.mesasDisponibles = await this.mesaService.obtenerMesasDisponibles();
 			// console.log("Mesas disponibles:", this.mesasDisponibles);
 			this.modalChatAbierto = true;
@@ -124,6 +132,12 @@ export class ChatMozoComponent implements OnInit {
                     reservaId:this.reservaSeleccionada
                 }
                 console.log("mensaje construido",mensaje);
+
+                const noti:Notificacion = {
+                                titulo: `El mozo respondió tu consulta!`,
+                                contenido: this.mensaje
+                            }
+                await this.notificacionesService.sendPushNotificationPorId(noti, this.clienteReservaSeleccionada);
                 
     
                 await this.chatService.mandarMensaje(mensaje);

@@ -1,8 +1,12 @@
+import { EPerfilEmpleado } from './../enums/EPerfilEmpleado';
+import { ERolUsuario } from './../enums/ERolUsuario';
+import { NotificacionesService } from './notificaciones-service';
 import { EEstadoReserva } from './../enums/EEstadoReserva';
 import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase-service';
 import { Reserva } from '../models/reserva';
 import { TABLA_RESERVAS } from '../constantes';
+import { Notificacion } from '../models/notificacion';
 
 @Injectable({
   providedIn: 'root',
@@ -10,8 +14,9 @@ import { TABLA_RESERVAS } from '../constantes';
 export class ReservaService {
 
     EEstadoReserva=EEstadoReserva;
+    EPerfilEmpleado=EPerfilEmpleado;
 
-    constructor (private supabaseService:SupabaseService){}
+    constructor (private supabaseService:SupabaseService, private notificacionesService:NotificacionesService){}
 
     async realizarReserva(clienteId: string) 
     {
@@ -32,6 +37,13 @@ export class ReservaService {
             
             const data = await this.supabaseService.insertar(reserva, TABLA_RESERVAS);
             console.log("DATA",data);
+            const noti:Notificacion = {
+                titulo:'Solicitud de mesa',
+                contenido:'¡Tenes un nuevo cliente en la lista de espera!'
+            }
+            
+            await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Maitre);
+
             
             return data;
 

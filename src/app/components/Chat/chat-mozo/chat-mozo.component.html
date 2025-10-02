@@ -24,7 +24,7 @@
                             </p>
                         </ion-label>
                         <div>
-                            <ion-button fill="clear" color="primary" class="boton-asignar"  (click)="abrirModalChat(reserva.id ?? '', reserva.mesas.numeroMesa ?? 0, reserva.usuarios.nombres ?? '' )">
+                            <ion-button fill="clear" color="primary" class="boton-asignar"  (click)="abrirModalChat(reserva.id ?? '', reserva.mesas.numeroMesa ?? 0, reserva.usuarios.nombres ?? '' , reserva.clienteId)">
                                 <span class="material-symbols-outlined">
                                 send
                                 </span>
