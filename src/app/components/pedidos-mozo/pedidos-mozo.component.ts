@@ -4,12 +4,14 @@ import { NgToastService } from 'ng-angular-popup';
 import { TABLA_PEDIDOS } from 'src/app/constantes';
 import { ColorPedidoPorEstado } from 'src/app/directives/color-pedido-por-estado';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+import { EEstadoReserva } from 'src/app/enums/EEstadoReserva';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
 import { Notificacion } from 'src/app/models/notificacion';
 import { Pedido } from 'src/app/models/pedido';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { PedidosService } from 'src/app/services/pedidos-service';
+import { ReservaService } from 'src/app/services/reserva-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { SupabaseService } from 'src/app/services/supabase-service';
 
@@ -28,7 +30,8 @@ export class PedidosMozoComponent implements OnInit {
 		private spinner: SpinnerService,
 		private toast: NgToastService,
 		private notificacionesService: NotificacionesService,
-		private supabaseService: SupabaseService
+		private supabaseService: SupabaseService,
+		private reservaService: ReservaService
 	) {}
 
 	async ngOnInit() {
@@ -131,18 +134,25 @@ export class PedidosMozoComponent implements OnInit {
 	}
 
 	async modificarEstadoPedido(pedido: Pedido, estado: EEstadoPedido) {
-		await this.pedidoService.actualizarEstadoPedido(pedido.id!, estado);
+		try {
+			this.spinner.show();
+			await this.pedidoService.actualizarEstadoPedido(pedido.id!, estado);
+		} catch (error) {
+		} finally {
+			this.spinner.hide();
+		}
 	}
 
 	async confirmarPago(pedido: Pedido) {
 		await this.modificarEstadoPedido(pedido, EEstadoPedido.Finalizado);
+		await this.reservaService.modificarReserva(pedido.reserva.id!, { estado: EEstadoReserva.Finalizada });
 	}
 
-	async registrarPago(pedido: Pedido) {
-		await this.modificarEstadoPedido(pedido, EEstadoPedido.Finalizado);
+	async llevarCuenta(pedido: Pedido) {
+		await this.modificarEstadoPedido(pedido, EEstadoPedido.PendientePago);
 	}
 
 	async entregarPedido(pedido: Pedido) {
-		await this.modificarEstadoPedido(pedido, EEstadoPedido.Finalizado);
+		await this.modificarEstadoPedido(pedido, EEstadoPedido.Entregado);
 	}
 }

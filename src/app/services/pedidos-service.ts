@@ -4,6 +4,7 @@ import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
 import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
+import { Comanda } from '../models/comanda';
 
 @Injectable({
 	providedIn: 'root',
@@ -70,5 +71,9 @@ export class PedidosService {
 
 	async eliminarPedido(id: string | undefined) {
 		await this.supabaseService.eliminarPorId(TABLA_PEDIDOS, id!);
+	}
+
+	async actualizarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {
+		return await this.supabaseService.actualizarPorId(TABLA_COMANDAS, comanda.id!, { estado: estado });
 	}
 }

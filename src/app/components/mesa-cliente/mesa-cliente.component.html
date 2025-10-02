@@ -12,8 +12,21 @@
 				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
 				<p><strong>Monto:</strong> ${{ pedidoCliente?.monto }}</p>
 				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
-			</div>
 
+				@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="primary" (click)="onModificarPedido(pedidoCliente!)"> Modificar pedido </ion-button>
+				</div>
+				} @case(EEstadoPedido.Entregado) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="success" (click)="onPedirCuenta(pedidoCliente!)"> Pedir cuenta </ion-button>
+				</div>
+				} @case(EEstadoPedido.PendientePago) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="warning" (click)="onPagarPedido(pedidoCliente!)"> Pagar </ion-button>
+				</div>
+				} }
+			</div>
 			} @if(puedeCrearModificarPedido()) {
 
 			<div class="card-wrap">

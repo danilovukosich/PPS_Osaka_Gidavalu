@@ -25,7 +25,7 @@
 					@switch (comanda.estado) { @case (EEstadoComanda.Pendiente) {
 					<ion-button color="primary" (click)="marcarEnPreparacion(comanda)"> Empezar preparación </ion-button>
 					} @case (EEstadoComanda.EnPreparacion) {
-					<ion-button color="success" (click)="marcarPreparada(comanda)"> Marcar como preparada </ion-button>
+					<ion-button color="success" (click)="marcarPreparada(comanda, pedido)"> Marcar como preparada </ion-button>
 					} @case (EEstadoComanda.ParaRetirar) {
 					<div class="estado">
 						<span class="badge badge-warning">Listo para retirar</span>

@@ -12,6 +12,9 @@ import { Comanda } from 'src/app/models/comanda';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
 import { SupabaseService } from 'src/app/services/supabase-service';
 import { TABLA_PEDIDOS } from 'src/app/constantes';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { NgToastService } from 'ng-angular-popup';
+import { NotificacionesService } from 'src/app/services/notificaciones-service';
 
 @Component({
 	selector: 'app-pedidos-empleados',
@@ -27,27 +30,71 @@ export class PedidosEmpleadosComponent implements OnInit {
 	constructor(
 		private pedidoService: PedidosService,
 		private rolPerfilService: RolPerfilService,
-		private supabaseService: SupabaseService
+		private supabaseService: SupabaseService,
+		private spinner: SpinnerService,
+		private toast: NgToastService,
+		private notificacionesService: NotificacionesService
 	) {}
 
 	async ngOnInit() {
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
-		this.supabaseService.subscribeToChanges(async (change: any) => {
+		try {
+			this.spinner.show();
 			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
-		}, TABLA_PEDIDOS);
-		this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+			this.supabaseService.subscribeToChanges(async (change: any) => {
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+			}, TABLA_PEDIDOS);
+			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+		} catch (error: any) {
+			this.toast.danger(`Error al obtener pedidos del empleado: ${error.message}`);
+		} finally {
+			this.spinner.hide();
+		}
 	}
 
 	comandaEsDeEmpleado(comanda: Comanda) {
 		if (this.perfilEmpleado == EPerfilEmpleado.Bartender) return comanda.sectorPreparacion == ESectorPreparacion.Barra;
 		else return comanda.sectorPreparacion == ESectorPreparacion.Cocina;
 	}
-	async marcarPreparada(comanda: Comanda) {
-		return await this.cambiarEstadoComanda(comanda, EEstadoComanda.ParaRetirar);
-	}
-	async marcarEnPreparacion(comanda: Comanda) {
-		return await this.cambiarEstadoComanda(comanda, EEstadoComanda.EnPreparacion);
+	async marcarPreparada(comanda: Comanda, pedidoDeComanda: Pedido) {
+		comanda.estado = EEstadoComanda.ParaRetirar;
+		await this.cambiarEstadoComanda(comanda, EEstadoComanda.ParaRetirar);
+
+		const todasParaRetirar = pedidoDeComanda.comandas
+			.filter(c => c.id != comanda.id)
+			.every(c => c.estado === EEstadoComanda.ParaRetirar);
+
+		if (todasParaRetirar) {
+			pedidoDeComanda.estado = EEstadoPedido.PendienteEntrega;
+			await this.pedidoService.actualizarEstadoPedido(pedidoDeComanda.id!, EEstadoPedido.PendienteEntrega);
+
+			const tituloNotificacion = 'Hay un nuevo pedido para entregar';
+
+			const cuerpoNotificacion =
+				pedidoDeComanda.reserva != undefined && pedidoDeComanda.reserva.mesa != undefined
+					? `Mesa de pedido: ${pedidoDeComanda.reserva.mesa.numeroMesa}`
+					: '';
+
+			const noti = this.notificacionesService.construirNotificacion(tituloNotificacion, cuerpoNotificacion);
+			await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+		}
 	}
 
-	async cambiarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {}
+	async marcarEnPreparacion(comanda: Comanda) {
+		this.spinner.show();
+		comanda.estado = EEstadoComanda.EnPreparacion;
+		await this.cambiarEstadoComanda(comanda, EEstadoComanda.EnPreparacion);
+	}
+	async reobtenerPedidos() {
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+	}
+
+	async cambiarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {
+		try {
+			await this.pedidoService.actualizarEstadoComanda(comanda, estado);
+			await this.reobtenerPedidos();
+		} catch (error) {
+		} finally {
+			this.spinner.hide();
+		}
+	}
 }

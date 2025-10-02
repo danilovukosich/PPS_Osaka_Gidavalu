@@ -8,6 +8,7 @@ import { PedidosService } from 'src/app/services/pedidos-service';
 import { Reserva } from 'src/app/models/reserva';
 import { ReservaService } from 'src/app/services/reserva-service';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+import { SpinnerService } from 'src/app/services/spinner-service';
 
 @Component({
 	selector: 'app-mesa-cliente',
@@ -27,7 +28,8 @@ export class MesaClienteComponent implements OnInit {
 		private mesaService: MesaService,
 		private pedidoService: PedidosService,
 		private reservaService: ReservaService,
-		private router: Router
+		private router: Router,
+		private spinner: SpinnerService
 	) {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
@@ -39,6 +41,7 @@ export class MesaClienteComponent implements OnInit {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
 		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
 		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+		console.log(this.pedidoCliente);
 	}
 
 	hacerModificarPedido() {
@@ -46,10 +49,37 @@ export class MesaClienteComponent implements OnInit {
 	}
 
 	puedeCrearModificarPedido() {
-		return this.pedidoCliente == undefined || this.pedidoCliente.estado == EEstadoPedido.Rechazado;
+		return this.pedidoCliente == undefined;
 	}
 
 	pedidoExiste() {
 		return this.pedidoCliente != undefined;
+	}
+
+	async onPagarPedido(pedido: Pedido) {
+		try {
+			this.spinner.show();
+			pedido.estado == EEstadoPedido.PagoPendienteAprobacion;
+			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
+			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.PagoPendienteAprobacion);
+		} catch (error) {
+		} finally {
+			this.spinner.hide();
+		}
+	}
+
+	async onPedirCuenta(pedido: Pedido) {
+		try {
+			this.spinner.show();
+			pedido.estado == EEstadoPedido.CuentaSolicitada;
+			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
+			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.CuentaSolicitada);
+		} catch (error) {
+		} finally {
+			this.spinner.hide();
+		}
+	}
+	async onModificarPedido(pedido: Pedido) {
+		this.hacerModificarPedido();
 	}
 }

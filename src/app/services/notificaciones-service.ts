@@ -121,4 +121,11 @@ export class NotificacionesService implements OnInit {
 			if (response.status !== 200) this.toast.danger('No se pudo enviar la notificación.');
 		});
 	}
+
+	construirNotificacion(tituloNotificacion: string, cuerpoNotificacion: string): Notificacion {
+		return {
+			titulo: tituloNotificacion,
+			contenido: cuerpoNotificacion,
+		};
+	}
 }
