@@ -20,6 +20,7 @@ import { NgToastService } from 'ng-angular-popup';
 import { EncuestaService } from 'src/app/services/encuesta-service';
 import { AuthService } from 'src/app/services/auth-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { ReservaService } from 'src/app/services/reserva-service';
 
 @Component({
@@ -40,6 +41,7 @@ import { ReservaService } from 'src/app/services/reserva-service';
 		IonButton,
 		IonIcon,
 		IonText,
+		SpinnerComponent,
 	],
 })
 export class FormEncuestasComponent implements OnInit {
@@ -78,7 +80,7 @@ export class FormEncuestasComponent implements OnInit {
 	 */
 	async validarUsuarioAlInicio() {
 		try {
-			this.cargandoValidacion = true;
+			this.spinner.show();
 
 			// Obtener usuario actual una sola vez
 			this.usuarioActual = await this.authService.getUsuarioActual();
@@ -106,6 +108,7 @@ export class FormEncuestasComponent implements OnInit {
 			this.mostrarFormulario = false;
 			this.mensajeError = 'Ocurrió un error al validar tu información. Por favor, intenta nuevamente.';
 		} finally {
+			this.spinner.hide();
 			this.cargandoValidacion = false;
 		}
 	}
