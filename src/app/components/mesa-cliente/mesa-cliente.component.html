@@ -1,21 +1,46 @@
 <ion-content>
+	<div class="container">
+		<div class="titulo">
+			<strong class="osaka">Mesa Nro. {{ mesa != undefined ? mesa.numeroMesa : '' }}</strong>
+		</div>
 
-    <div class="container">
-        <div class="titulo"><strong class="osaka">Mesa Nro. {{mesa[0].numeroMesa}}</strong></div>
+		<section class="cards">
+			@if (pedidoExiste()) {
+			<div class="pedido-resumen" style="padding: 16px; background: #f9f9f9; border-radius: 8px; margin-bottom: 16px">
+				<h2 style="margin: 0 0 8px 0" class="ion-text-center">Su pedido</h2>
+				<p><strong>ID:</strong> {{ pedidoCliente?.id }}</p>
+				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
+				<p><strong>Monto:</strong> ${{ pedidoCliente?.monto }}</p>
+				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
 
-        <section class="cards">
-            
-            <div class="card-wrap">
-                <div class="card-2"> 
-                    <div class="botones-2">
-                        
-                        <ion-button  color="primary"  class="boton-agregar">
-                            <span class="material-symbols-outlined">
-                                ramen_dining
-                            </span>
-                            <div class="texto-boton">Hacer pedido</div>
-                        </ion-button>
+				@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="primary" (click)="onModificarPedido(pedidoCliente!)"> Modificar pedido </ion-button>
+				</div>
+				} @case(EEstadoPedido.Entregado) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="success" (click)="onPedirCuenta(pedidoCliente!)"> Pedir cuenta </ion-button>
+				</div>
+				} @case(EEstadoPedido.PendientePago) {
+				<div class="ion-text-center" style="margin-top: 16px">
+					<ion-button expand="block" color="warning" (click)="onPagarPedido(pedidoCliente!)"> Pagar </ion-button>
+				</div>
+				} }
+			</div>
+			} @if(puedeCrearModificarPedido()) {
 
+			<div class="card-wrap">
+				<div class="card-2">
+					<div class="botones-2">
+						<ion-button color="primary" class="boton-agregar">
+							<span class="material-symbols-outlined"> ramen_dining </span>
+							<div class="texto-boton" (click)="hacerModificarPedido()">Hacer pedido</div>
+						</ion-button>
+					</div>
+				</div>
+			</div>
+			}
+      
                     </div>
                 </div>
             </div>
@@ -144,5 +169,4 @@
         </ion-content>
         </ng-template>
     </ion-modal>
-
 </ion-content>

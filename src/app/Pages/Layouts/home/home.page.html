@@ -29,15 +29,22 @@
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" routerLink="productos">
 		<span class="material-icons">restaurant</span>
-		Comidas
+		Menú
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" routerLink="gestion-reservas">
 		<span class="material-icons">timer</span>
 		Lista de espera
 	</ion-tab-button>
-	<ion-tab-button routerLink="welcome">
+	<ion-tab-button
+		*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
+		(click)="navegarAPedidos()"
+	>
+		<span class="material-symbols-outlined"> receipt </span>
+		Pedidos
+	</ion-tab-button>
+	<ion-tab-button color="primary" shape="round" routerLink="welcome">
 		<span class="material-icons">qr_code_scanner</span>
-		QR
+		Escaner QR
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="empleados">
 		<span class="material-icons">person_add</span>

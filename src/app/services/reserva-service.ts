@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase-service';
 import { Reserva } from '../models/reserva';
 import { TABLA_RESERVAS } from '../constantes';
+import { EEstadoReserva } from '../enums/EEstadoReserva';
 import { Notificacion } from '../models/notificacion';
 
 @Injectable({
@@ -64,6 +65,11 @@ export class ReservaService {
 		let reserva = await this.supabaseService.existeReservaEstadosPorMesaId(mesaId, [EEstadoReserva.Activa]);
 		if (reserva && reserva.length >= 1) return reserva[0];
 	}
+
+
+
+	async traerReservasPendientes() {
+		return await this.supabaseService.obtenerConFiltro(TABLA_RESERVAS, '*, usuarios:clienteId ( nombres, apellidos )', 'estado', 1);
 
 	/**
 	 * Obtiene la última reserva realizada por un usuario específico

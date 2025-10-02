@@ -8,6 +8,9 @@ export const TABLA_PRODUCTOS = 'productos';
 export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
+export const TABLA_PEDIDOS = 'pedidos';
+export const TABLA_COMANDAS = 'comandas';
+export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
 export const TABLA_MENSAJES = 'mensajes';
 export const TABLA_ENCUESTAS = 'encuestas';
 
@@ -47,6 +50,56 @@ export const QUERY_PRODUCTOS = `
       urlImagen
     )
   `;
+
+export const QUERY_PEDIDOS = `
+  id,
+  tiempoElaboracion,
+  monto,
+  estado,
+  reserva:reservaId (
+    id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )
+  ),
+  comandas:comandas (
+    id,
+    sectorPreparacion,
+	estado,
+    productos:comandaProducto (
+      id,
+      cantidad,
+      producto:productoId (
+        id,
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto,
+        imagenes:imagenesProductos (
+          id,
+          urlImagen
+        )
+      )
+    )
+  )
+`;
+
+export const QUERY_RESERVA = `
+id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )`;
 
 export const SELECT_CLIENTE_COMPLETO = `
   id,

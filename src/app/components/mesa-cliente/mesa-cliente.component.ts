@@ -28,10 +28,11 @@ import { Notificacion } from 'src/app/models/notificacion';
   standalone:true,
     imports: [IonFab, IonButton, IonContent,NgToastComponent, CommonModule, FormsModule,IonModal,IonHeader, IonToolbar, IonButtons,IonTitle, HorarioReservaPipe]
 })
-export class MesaClienteComponent  implements OnInit {
-
-    mesaId!: any;
-    mesa!:any;
+export class MesaClienteComponent implements OnInit {
+	mesaId!: any;
+	mesa!: any;
+	pedidoCliente: Pedido | undefined;
+	EEstadoPedido = EEstadoPedido;
 
     EEstadoReserva=EEstadoReserva;
     EPerfilEmpleado=EPerfilEmpleado;
@@ -62,18 +63,13 @@ export class MesaClienteComponent  implements OnInit {
             this.mesaId = params.get('mesaId');
             console.log("ID Mesa:", this.mesaId);
         });
-
-    }
-
-    async ngOnInit()
-    {
-        
-        this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
-        this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
-        console.log("reserva",this.reserva);
-        
-        
-        await this.authService
+      
+async ngOnInit() {
+		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
+		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+    
+            await this.authService
             .getUsuarioActual()
             .then(({ data: { user } }) => {
                 if (user) {
@@ -84,17 +80,46 @@ export class MesaClienteComponent  implements OnInit {
             })
             .catch(error => console.error(error));
         
+		console.log(this.pedidoCliente);
+	}
+	hacerModificarPedido() {
+		this.router.navigate([`/home/pedido-cliente/${this.mesaId}`]);
+	}
 
-        console.log("Mesa", this.mesa);
-    }
+	puedeCrearModificarPedido() {
+		return this.pedidoCliente == undefined;
+	}
 
+	pedidoExiste() {
+		return this.pedidoCliente != undefined;
+	}
 
+	async onPagarPedido(pedido: Pedido) {
+		try {
+			this.spinnerService.show();
+			pedido.estado == EEstadoPedido.PagoPendienteAprobacion;
+			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
+			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.PagoPendienteAprobacion);
+		} catch (error) {
+		} finally {
+			this.spinnerService.hide();
+		}
+	}
 
-
-
-
-
-
+	async onPedirCuenta(pedido: Pedido) {
+		try {
+			this.spinnerService.show();
+			pedido.estado == EEstadoPedido.CuentaSolicitada;
+			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
+			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.CuentaSolicitada);
+		} catch (error) {
+		} finally {
+			this.spinnerService.hide();
+		}
+	}
+	async onModificarPedido(pedido: Pedido) {
+		this.hacerModificarPedido();
+	}
 
     //-----------------  CHAT  ----------------- //
     async abrirModalChat() {

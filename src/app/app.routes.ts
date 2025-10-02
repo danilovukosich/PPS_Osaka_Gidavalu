@@ -59,18 +59,35 @@ export const routes: Routes = [
 				loadComponent: () =>
 					import('./components/gestion-reservas/gestion-reservas.component').then(m => m.GestionReservasComponent),
 			},
-
+			{
+				path: 'ingreso-cliente',
+				loadComponent: () => import('./components/ingreso-cliente/ingreso-cliente.component').then(m => m.IngresoClienteComponent),
+			},
+			{
+				path: 'gestion-reservas',
+				loadComponent: () =>
+					import('./components/gestion-reservas/gestion-reservas.component').then(m => m.GestionReservasComponent),
+			},
 			{
 				path: 'clientes',
 				loadComponent: () => import('./components/clientes/clientes.component').then(m => m.ClientesComponent),
 			},
 			{
-				path: 'pedidos',
-				loadComponent: () => import('./components/pedidos/pedidos.component').then(m => m.PedidosComponent),
+				path: 'pedidos-empleados',
+				loadComponent: () =>
+					import('./components/pedidos-empleados/pedidos-empleados.component').then(m => m.PedidosEmpleadosComponent),
 			},
 			{
 				path: 'pedido-cliente/:mesaId',
 				loadComponent: () => import('./components/pedido-cliente/pedido-cliente.component').then(m => m.PedidoClienteComponent),
+			},
+			{
+				path: 'detalle-mesa/:mesaId',
+				loadComponent: () => import('./components/detalle-mesa/detalle-mesa.component').then(m => m.DetalleMesaComponent),
+			},
+			{
+				path: 'pedidos-mozo',
+				loadComponent: () => import('./components/pedidos-mozo/pedidos-mozo.component').then(m => m.PedidosMozoComponent),
 			},
 			{
 				path: 'detalle-mesa/:mesaId',
@@ -87,10 +104,6 @@ export const routes: Routes = [
 			{
 				path: 'busca-minas',
 				loadComponent: () => import('./components/juegos/busca-minas/busca-minas.component').then(m => m.BuscaMinasComponent),
-			},
-			{
-				path: 'mesa-cliente/:mesaId',
-				loadComponent: () => import('./components/mesa-cliente/mesa-cliente.component').then(m => m.MesaClienteComponent),
 			},
 			{
 				path: 'chat-mozo',
