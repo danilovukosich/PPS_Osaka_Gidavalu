@@ -1,12 +1,10 @@
 import { EPerfilEmpleado } from './../enums/EPerfilEmpleado';
-import { ERolUsuario } from './../enums/ERolUsuario';
 import { NotificacionesService } from './notificaciones-service';
 import { EEstadoReserva } from './../enums/EEstadoReserva';
 import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase-service';
 import { Reserva } from '../models/reserva';
 import { TABLA_RESERVAS } from '../constantes';
-import { EEstadoReserva } from '../enums/EEstadoReserva';
 import { Notificacion } from '../models/notificacion';
 
 @Injectable({
@@ -66,16 +64,15 @@ export class ReservaService {
 		if (reserva && reserva.length >= 1) return reserva[0];
 	}
 
-
-
 	async traerReservasPendientes() {
 		return await this.supabaseService.obtenerConFiltro(TABLA_RESERVAS, '*, usuarios:clienteId ( nombres, apellidos )', 'estado', 1);
 
-	/**
-	 * Obtiene la última reserva realizada por un usuario específico
-	 * @param usuarioId - ID del usuario
-	 * @returns Promise con la última reserva del usuario o null si no tiene reservas
-	 */
+		/**
+		 * Obtiene la última reserva realizada por un usuario específico
+		 * @param usuarioId - ID del usuario
+		 * @returns Promise con la última reserva del usuario o null si no tiene reservas
+		 */
+	}
 	async obtenerUltimaReservaPorUsuario(usuarioId: string): Promise<Reserva | null> {
 		try {
 			const data = await this.supabaseService.obtenerTodosConOrden(

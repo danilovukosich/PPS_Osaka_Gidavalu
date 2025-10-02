@@ -120,14 +120,3 @@ export const SELECT_MESA = `
     *
   )
 `;
-
-export const QUERY_RESERVA = `
-id,
-    clienteId,
-    estado,
-    mesa:mesaId (
-      id,
-      numeroMesa,
-      cantidadComensales,
-      tipoMesa
-    )`;
