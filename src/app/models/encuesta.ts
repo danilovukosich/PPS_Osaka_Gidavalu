@@ -3,4 +3,5 @@ export interface Encuesta {
 	usuarioId: string;
 	puntaje: number;
 	comentario: string;
+	reservaId: string;
 }
