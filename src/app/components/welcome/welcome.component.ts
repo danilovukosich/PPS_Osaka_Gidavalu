@@ -62,9 +62,7 @@ export class WelcomeComponent implements OnInit {
             			.catch(error => console.error(error));
             		console.log('ROL del usuario:', this.userRol);
             		console.log('ID del usuario:', this.userId);
-            
-            		this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
-            		console.log('Tiene reserva activa: ', this.reservaActiva);
+        
         } catch (error) {
             console.log(error);
             
@@ -72,6 +70,9 @@ export class WelcomeComponent implements OnInit {
         finally{
             this.spinner.hide();
         }
+
+        this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
+        console.log('Tiene reserva activa: ', this.reservaActiva);
 
 		this.supabaseService.subscribeToChanges((change: any) => {
 			this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]).then(res => {
