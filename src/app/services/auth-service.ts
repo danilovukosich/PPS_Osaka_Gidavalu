@@ -1,33 +1,24 @@
-import { Injectable } from "@angular/core";
-import { SupabaseService } from "./supabase-service";
-import { ERolUsuario } from "../enums/ERolUsuario";
-import { RolPerfilService } from "./rol-perfil-service";
-import { ClienteCompleto } from "../models/cliente-completo";
-import { TABLA_USUARIOS } from "../constantes";
-import { SELECT_CLIENTE_COMPLETO } from "../constantes";
+import { Injectable } from '@angular/core';
+import { SupabaseService } from './supabase-service';
+import { ERolUsuario } from '../enums/ERolUsuario';
+import { RolPerfilService } from './rol-perfil-service';
+import { ClienteCompleto } from '../models/cliente-completo';
+import { TABLA_USUARIOS } from '../constantes';
+import { SELECT_CLIENTE_COMPLETO } from '../constantes';
+import { Usuario } from '../models/usuario';
 
 @Injectable({
-	providedIn: "root",
+	providedIn: 'root',
 })
 export class AuthService {
-	constructor(
-		private supabaseService: SupabaseService,
-		private rolPerfilService: RolPerfilService
-	) {}
+	constructor(private supabaseService: SupabaseService, private rolPerfilService: RolPerfilService) {}
 
-	async login(
-		email: string,
-		password: string
-	): Promise<{ data: any; error: any }> {
+	async login(email: string, password: string): Promise<{ data: any; error: any }> {
 		return await this.supabaseService.login(email, password);
 	}
 
 	async register(formData: any, rol: ERolUsuario) {
-		return await this.supabaseService.registrarse(
-			formData.email,
-			formData.password,
-			rol
-		);
+		return await this.supabaseService.registrarse(formData.email, formData.password, rol);
 	}
 
 	async cerrarSesion() {
@@ -42,16 +33,9 @@ export class AuthService {
 		return await this.supabaseService.estadoSesionActiva();
 	}
 
-	async obtenerClienteCompletoPorId(
-		id: string
-	): Promise<ClienteCompleto | null> {
+	async obtenerClienteCompletoPorId(id: string): Promise<ClienteCompleto | null> {
 		try {
-			const data = await this.supabaseService.obtenerPorClave(
-				"id",
-				id,
-				SELECT_CLIENTE_COMPLETO,
-				TABLA_USUARIOS
-			);
+			const data = await this.supabaseService.obtenerPorClave('id', id, SELECT_CLIENTE_COMPLETO, TABLA_USUARIOS);
 
 			if (data && data.length > 0) {
 				return this.mapToClienteCompleto(data[0]);
@@ -59,7 +43,7 @@ export class AuthService {
 
 			return null;
 		} catch (error) {
-			console.error("Error al obtener cliente completo:", error);
+			console.error('Error al obtener cliente completo:', error);
 			throw error;
 		}
 	}
@@ -75,5 +59,11 @@ export class AuthService {
 			numeroDocumento: u.clientes?.numeroDocumento,
 			estadoAprobacion: u.clientes?.estadoAprobacion,
 		};
+	}
+
+	async obtenerUsuarioPorId(clienteId: any) {
+		const data = await this.supabaseService.obtenerPorId(TABLA_USUARIOS, '*', clienteId);
+
+		return data.length > 0 ? (data[0] as Usuario) : undefined;
 	}
 }

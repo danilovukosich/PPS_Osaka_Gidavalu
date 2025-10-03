@@ -29,13 +29,20 @@
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" routerLink="productos">
 		<span class="material-icons">restaurant</span>
-		Comidas
+		Menú
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" routerLink="gestion-reservas">
 		<span class="material-icons">timer</span>
 		Lista de espera
 	</ion-tab-button>
-	<ion-tab-button routerLink="welcome">
+	<ion-tab-button
+		*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
+		(click)="navegarAPedidos()"
+	>
+		<span class="material-symbols-outlined"> receipt </span>
+		Pedidos
+	</ion-tab-button>
+	<ion-tab-button color="primary" shape="round" routerLink="welcome">
 		<span class="material-icons">qr_code_scanner</span>
 		Escaner QR
 	</ion-tab-button>
@@ -47,19 +54,26 @@
 		<span class="material-icons">person_add</span>
 		Clientes
 	</ion-tab-button>
-	<ion-tab-button routerLink="chat-mozo">
+	<ion-tab-button routerLink="chat-mozo" *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo]">
 		<span class="material-symbols-outlined"> forum </span>
 		<!-- <span class="material-symbols-outlined">
         chat
         </span> -->
 		Consultas
 	</ion-tab-button>
-	<ion-tab-button routerLink="selector">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
 		<span class="material-icons">bolt</span>
 		Juegos
 	</ion-tab-button>
-	<ion-tab-button routerLink="form-encuestas">
-		<span class="material-icons">bolt</span>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]" routerLink="form-encuestas">
+		<span class="material-icons">note_add</span>
 		Encuestas
+	</ion-tab-button>
+	<ion-tab-button
+		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor, ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]"
+		routerLink="resultado-encuestas"
+	>
+		<span class="material-icons">analytics</span>
+		Charts
 	</ion-tab-button>
 </ion-tab-bar>

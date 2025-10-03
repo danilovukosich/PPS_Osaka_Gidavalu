@@ -1,239 +1,238 @@
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ViewChild } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  Component,
-  CUSTOM_ELEMENTS_SCHEMA,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import {
-  FormArray,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  IonContent,
-  IonFab,
-  IonFabButton,
-  IonInput,
-  IonItem,
-  IonModal,
-  IonHeader,
-  IonToolbar,
-  IonButtons,
-  IonButton,
-  IonTitle,
-  IonCard,
-  IonCardHeader,
-  IonSelectOption,
-  IonCardTitle,
-  IonCardContent,
-  IonGrid,
-  IonRow,
-  IonCol,
-  IonTextarea,
+	IonContent,
+	IonFab,
+	IonFabButton,
+	IonModal,
+	IonCard,
+	IonCardHeader,
+	IonCardTitle,
+	IonCardContent,
+	IonGrid,
+	IonRow,
+	IonCol,
 } from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
 import { Producto } from 'src/app/models/Producto';
 import { ProductosService } from 'src/app/services/productos-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
-import { SpinnerComponent } from '../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { PhotoService } from 'src/app/services/photo-service';
 import { IonicSlides } from '@ionic/angular';
+import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { RolPerfilService } from 'src/app/services/rol-perfil-service';
+import { chevronForward, chevronBack } from 'ionicons/icons';
+import { addIcons } from 'ionicons';
+
+interface Categoria {
+	id: string;
+	label: string;
+	productos: Producto[];
+}
 
 @Component({
-  selector: 'app-productos',
-  templateUrl: './productos.component.html',
-  styleUrls: ['./productos.component.scss'],
-  imports: [
-    IonTextarea,
-    IonCol,
-    IonRow,
-    IonGrid,
-    IonCardContent,
-    IonCardTitle,
-    IonCardHeader,
-    IonCard,
-    IonTitle,
-    IonButton,
-    IonButtons,
-    IonToolbar,
-    IonHeader,
-    IonItem,
-    IonInput,
-    IonFabButton,
-    IonFab,
-    IonContent,
-    IonModal,
-    IonSelectOption,
-    ReactiveFormsModule,
-    SpinnerComponent,
-    NgToastComponent,
-    CommonModule,
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	selector: 'app-productos',
+	templateUrl: './productos.component.html',
+	styleUrls: ['./productos.component.scss'],
+	imports: [
+		IonCol,
+		IonRow,
+		IonGrid,
+		IonCardContent,
+		IonCardTitle,
+		IonCardHeader,
+		IonCard,
+		IonFabButton,
+		IonFab,
+		IonContent,
+		IonModal,
+		ReactiveFormsModule,
+		CommonModule,
+	],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ProductosComponent implements OnInit {
-  protected imagenesPreview: string[] = [];
-  protected productos: Producto[] = [];
-  @ViewChild(IonModal) modal!: IonModal;
-  productoForm: FormGroup;
-  protected imagePreviewUrl: string | null = null;
-  ETipoProducto = ETipoProducto;
-  swiperModules = [IonicSlides];
-  constructor(
-    private fb: FormBuilder,
-    private toast: NgToastService,
-    private spinner: SpinnerService,
-    private productosService: ProductosService,
-    private photo: PhotoService
-  ) {
-    this.productoForm = this.fb.group({
-      nombre: ['', Validators.required],
-      descripcion: ['', Validators.required],
-      precio: [null, [Validators.required, Validators.min(0)]],
-      tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
-      imagenes: this.fb.array([
-        this.fb.control(null, Validators.required),
-        this.fb.control(null, Validators.required),
-        this.fb.control(null, Validators.required),
-      ]),
-      tipoProducto: [0, Validators.required],
-    });
-  }
+	protected imagenesPreview: string[] = [];
+	protected productos: Producto[] = [];
+	@ViewChild(IonModal) modal!: IonModal;
+	productoForm: FormGroup;
+	protected imagePreviewUrl: string | null = null;
+	ETipoProducto = ETipoProducto;
+	EPerfilEmpleado = EPerfilEmpleado;
+	swiperModules = [IonicSlides];
 
-  async ngOnInit() {
-    try {
-      this.spinner.show();
-      this.productos = await this.productosService.obtenerTodosProductos();
-    } catch (err: any) {
-      this.toast.danger('No se pudieron obtener los productos: ' + err.message);
-      console.log(err);
-    } finally {
-      this.spinner.hide();
-    }
-  }
+	protected categorias: Categoria[] = [
+		{ id: 'comidas', label: 'Comidas', productos: [] },
+		{ id: 'bebidas', label: 'Bebidas', productos: [] },
+		{ id: 'postres', label: 'Postres', productos: [] },
+	];
+	constructor(
+		private fb: FormBuilder,
+		private toast: NgToastService,
+		private spinner: SpinnerService,
+		private productosService: ProductosService,
+		private photo: PhotoService,
+		private rolPerfilService: RolPerfilService
+	) {
+		this.productoForm = this.fb.group({
+			nombre: ['', Validators.required],
+			descripcion: ['', Validators.required],
+			precio: [null, [Validators.required, Validators.min(0)]],
+			tiempoElaboracion: [null, [Validators.required, Validators.min(1)]],
+			imagenes: this.fb.array([
+				this.fb.control(null, Validators.required),
+				this.fb.control(null, Validators.required),
+				this.fb.control(null, Validators.required),
+			]),
+			tipoProducto: [0, Validators.required],
+		});
+		addIcons({ chevronForward, chevronBack });
+	}
 
-  cancel() {
-    this.resetForm();
-    this.modal.dismiss(null, 'cancel');
-  }
+	async ngOnInit() {
+		try {
+			this.spinner.show();
+			this.productos = await this.productosService.obtenerTodosProductos();
 
-  get imagenes(): FormArray {
-    return this.productoForm.get('imagenes') as FormArray;
-  }
+			const perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+			this.categorias = [
+				{ id: 'comidas', label: 'Comidas', productos: this.comidas },
+				{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
+				{ id: 'postres', label: 'Postres', productos: this.postres },
+			];
+			const tipoProductoControl = this.productoForm.get('tipoProducto');
 
-  resetForm() {
-    this.productoForm.patchValue({
-      nombre: '',
-      descripcion: '',
-      precio: '',
-      tiempoElaboracion: '',
-    });
-    this.limpiarImagenes();
+			if (perfilEmpleado === EPerfilEmpleado.Bartender) {
+				tipoProductoControl?.setValue(ETipoProducto.Bebida);
 
-    this.productoForm.markAsPristine();
-    this.productoForm.markAsUntouched();
-  }
+				tipoProductoControl?.clearValidators();
+				tipoProductoControl?.updateValueAndValidity();
+			} else {
+				tipoProductoControl?.setValidators([Validators.required]);
+				tipoProductoControl?.updateValueAndValidity();
+			}
+		} catch (err: any) {
+			this.toast.danger('No se pudieron obtener los productos: ' + err.message);
+			console.log(err);
+		} finally {
+			this.spinner.hide();
+		}
+	}
 
-  limpiarImagenes() {
-    let i = 0;
-    while (i < this.imagenes.length) {
-      this.imagenes.at(i).setValue(null);
-      i++;
-    }
-    this.imagenesPreview = [];
-  }
+	get comidas() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Plato);
+	}
 
-  async guardarProducto() {
-    if (this.productoForm.invalid) {
-      console.log(this.productoForm.value);
-      this.productoForm.markAllAsTouched();
-      this.toast.danger('Por favor, revisá todos los campos');
-      return;
-    }
-    try {
-      this.spinner.show();
-      const { nombre, descripcion, precio, tiempoElaboracion, tipoProducto } =
-        this.productoForm.value;
+	get bebidas() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Bebida);
+	}
 
-      let producto: Producto = this.mapProductoFromDatos(
-        nombre,
-        descripcion,
-        precio,
-        tiempoElaboracion,
-        tipoProducto
-      );
-      producto = await this.productosService.crearProducto(
-        producto,
-        this.imagenes
-      );
-      this.productos.unshift(producto);
-      this.toast.success('Producto creado!');
-      this.resetForm();
-      this.modal.dismiss(null, 'success');
-    } catch (err: any) {
-      this.toast.danger(err.message);
-      console.log(err);
-    } finally {
-      this.spinner.hide();
-    }
-  }
+	get postres() {
+		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
+	}
+	cancel() {
+		this.resetForm();
+		this.modal.dismiss(null, 'cancel');
+	}
 
-  mapProductoFromForm(form: any): Producto {
-    return {
-      nombre: form.get('nombre')!.value,
-      descripcion: form.get('descripcion')!.value,
-      precio: form.get('precio')!.value,
-      tiempoElaboracion: form.get('tiempoElaboracion')!.value,
-      id: undefined,
-      created_at: undefined,
-      imagenes: [],
-      tipoProducto: form.get('tipoProducto')!.value,
-    };
-  }
+	get imagenes(): FormArray {
+		return this.productoForm.get('imagenes') as FormArray;
+	}
 
-  mapProductoFromDatos(
-    nombre: any,
-    descripcion: any,
-    precio: any,
-    tiempoElaboracion: any,
-    tipoProducto: any
-  ): Producto {
-    return {
-      nombre: nombre,
-      descripcion: descripcion,
-      precio: precio,
-      tiempoElaboracion: tiempoElaboracion,
-      id: undefined,
-      created_at: undefined,
-      imagenes: [],
-      tipoProducto: tipoProducto,
-    };
-  }
+	resetForm() {
+		this.productoForm.patchValue({
+			nombre: '',
+			descripcion: '',
+			precio: '',
+			tiempoElaboracion: '',
+		});
+		this.limpiarImagenes();
 
-  async takePicture(index: number) {
-    try {
-      const image = await this.photo.takePhoto();
+		this.productoForm.markAsPristine();
+		this.productoForm.markAsUntouched();
+	}
 
-      if (!image) return;
-      this.imagenes.at(index).setValue(image);
-      this.imagenesPreview[index] = image.webPath!;
-    } catch (err: any) {
-      this.toast.danger(err);
-    }
-  }
+	limpiarImagenes() {
+		let i = 0;
+		while (i < this.imagenes.length) {
+			this.imagenes.at(i).setValue(null);
+			i++;
+		}
+		this.imagenesPreview = [];
+	}
 
-  nextImage(producto: any) {
-    producto.currentIndex =
-      (producto.currentIndex + 1) % producto.imagenes.length;
-  }
+	async guardarProducto() {
+		if (this.productoForm.invalid) {
+			console.log(this.productoForm.value);
+			this.productoForm.markAllAsTouched();
+			this.toast.danger('Por favor, revisá todos los campos');
+			return;
+		}
+		try {
+			this.spinner.show();
+			const { nombre, descripcion, precio, tiempoElaboracion, tipoProducto } = this.productoForm.value;
 
-  prevImage(producto: any) {
-    producto.currentIndex =
-      (producto.currentIndex - 1 + producto.imagenes.length) %
-      producto.imagenes.length;
-  }
+			let producto: Producto = await this.mapProductoFromDatos(nombre, descripcion, precio, tiempoElaboracion, tipoProducto);
+
+			producto = await this.productosService.crearProducto(producto, this.imagenes);
+			this.productos.unshift(producto);
+			this.toast.success('Producto creado!');
+			this.resetForm();
+			this.modal.dismiss(null, 'success');
+		} catch (err: any) {
+			this.toast.danger(err.message);
+			console.log(err);
+		} finally {
+			this.spinner.hide();
+		}
+	}
+
+	mapProductoFromForm(form: any): Producto {
+		return {
+			nombre: form.get('nombre')!.value,
+			descripcion: form.get('descripcion')!.value,
+			precio: form.get('precio')!.value,
+			tiempoElaboracion: form.get('tiempoElaboracion')!.value,
+			id: undefined,
+			created_at: undefined,
+			imagenes: [],
+			tipoProducto: form.get('tipoProducto')!.value,
+		};
+	}
+
+	async mapProductoFromDatos(nombre: any, descripcion: any, precio: any, tiempoElaboracion: any, tipoProducto: any): Promise<Producto> {
+		let perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+		return {
+			nombre: nombre,
+			descripcion: descripcion,
+			precio: precio,
+			tiempoElaboracion: tiempoElaboracion,
+			id: undefined,
+			created_at: undefined,
+			imagenes: [],
+			tipoProducto: perfilEmpleado == EPerfilEmpleado.Bartender ? ETipoProducto.Bebida : tipoProducto,
+		};
+	}
+
+	async takePicture(index: number) {
+		try {
+			const image = await this.photo.takePhoto();
+
+			if (!image) return;
+			this.imagenes.at(index).setValue(image);
+			this.imagenesPreview[index] = image.webPath!;
+		} catch (err: any) {
+			this.toast.danger(err);
+		}
+	}
+
+	nextImage(producto: any) {
+		producto.currentIndex = (producto.currentIndex + 1) % producto.imagenes.length;
+	}
+
+	prevImage(producto: any) {
+		producto.currentIndex = (producto.currentIndex - 1 + producto.imagenes.length) % producto.imagenes.length;
+	}
 }

@@ -1,11 +1,21 @@
 <ion-content class="ion-padding">
+	<app-spinner></app-spinner>
 	<ion-card>
 		<ion-card-header>
 			<ion-card-title>Califica tu experiencia</ion-card-title>
 		</ion-card-header>
 
 		<ion-card-content>
-			<form [formGroup]="encuestaForm" (ngSubmit)="enviarEncuesta()">
+			<!-- Mensaje informativo cuando no puede completar encuesta -->
+			<div *ngIf="!cargandoValidacion && !mostrarFormulario" class="info-container">
+				<ion-icon name="restaurant" class="friendly-icon"></ion-icon>
+				<ion-text class="info-message">
+					<p>{{ mensajeError }}</p>
+				</ion-text>
+			</div>
+
+			<!-- Formulario de encuesta (solo si puede enviar) -->
+			<form *ngIf="!cargandoValidacion && mostrarFormulario" [formGroup]="encuestaForm" (ngSubmit)="enviarEncuesta()">
 				<!-- Sección de puntuación con estrellas -->
 				<div class="rating-section">
 					<ion-label class="rating-label">
