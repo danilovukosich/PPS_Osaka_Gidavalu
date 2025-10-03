@@ -188,7 +188,7 @@ export class MesaClienteComponent implements OnInit {
 				await this.chatService.mandarMensaje(mensaje);
 
 				const noti: Notificacion = {
-					titulo: `Consulta mesa nro. ${this.mesa[0].numeroMesa}`,
+					titulo: `Consulta mesa nro. ${this.mesa.numeroMesa}`,
 					contenido: this.mensaje,
 				};
 				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
@@ -207,4 +207,15 @@ export class MesaClienteComponent implements OnInit {
 		this.modalChat.dismiss(null, 'cancel');
 		this.modalChatAbierto = false;
 	}
+
+
+    jugarPorDescuentos()
+    {
+        this.router.navigate(['home/selector']);
+    }
+
+    verEncuestas() 
+    {
+        this.router.navigate(['home/resultado-encuestas']);
+    }
 }

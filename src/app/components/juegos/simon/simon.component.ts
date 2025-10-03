@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   templateUrl: './simon.component.html',
   styleUrls: ['./simon.component.scss'],
   standalone:true,
-  imports:[IonContent, CommonModule, IonButton, IonHeader,IonToolbar,IonButtons, IonTitle]
+  imports:[IonContent, CommonModule, IonButton, IonHeader,IonToolbar,IonButtons]
 })
 export class SimonComponent  implements OnInit {
 
@@ -33,7 +33,10 @@ export class SimonComponent  implements OnInit {
       this.puntos = 0;
    }
 
-  ngOnInit() {}
+  ngOnInit() 
+  {
+    
+  }
 
 
     startGame() {

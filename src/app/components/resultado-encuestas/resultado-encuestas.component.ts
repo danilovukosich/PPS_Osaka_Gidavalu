@@ -4,9 +4,10 @@ import { Chart, registerables, ChartConfiguration } from 'chart.js';
 import { EncuestaService } from 'src/app/services/encuesta-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
-import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonText, IonIcon, IonBadge } from '@ionic/angular/standalone';
+import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonText, IonIcon, IonBadge, IonHeader, IonToolbar, IonButtons, IonButton } from '@ionic/angular/standalone';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { Encuesta } from 'src/app/models/encuesta';
+import { NavController } from '@ionic/angular';
 
 interface DatosSemana {
 	labels: string[];
@@ -26,7 +27,7 @@ interface EstadisticasEncuestas {
 	templateUrl: './resultado-encuestas.component.html',
 	styleUrls: ['./resultado-encuestas.component.scss'],
 	standalone: true,
-	imports: [CommonModule, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonText, IonIcon, IonBadge, SpinnerComponent],
+	imports: [CommonModule, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonText, IonIcon, IonBadge, SpinnerComponent, IonHeader, IonToolbar, IonButtons, IonButton],
 })
 export class ResultadoEncuestasComponent implements OnInit, OnDestroy {
 	@ViewChild('distributionChart', { static: false }) distributionChart!: ElementRef;
@@ -63,7 +64,7 @@ export class ResultadoEncuestasComponent implements OnInit, OnDestroy {
 		return window.innerWidth <= this.MOBILE_BREAKPOINT;
 	}
 
-	constructor() {
+    constructor(private navCtrl: NavController) {
 		// Registrar todos los componentes de Chart.js
 		Chart.register(...registerables);
 	}
@@ -517,4 +518,9 @@ export class ResultadoEncuestasComponent implements OnInit, OnDestroy {
 			this.crearGraficos();
 		}, this.TIMEOUT_GRAFICOS);
 	}
+
+    volverAtras()
+    {
+        this.navCtrl.back()
+    }
 }
