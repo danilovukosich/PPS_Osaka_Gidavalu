@@ -30,16 +30,16 @@ export class DetalleMesaComponent  implements OnInit {
         });
 
         this.mesa=await this.mesaService.obtenerMesa(CLAVE_ID,this.mesaId, SELECT_MESA, TABLA_MESAS);
-        if (this.mesa[0]?.reservas?.length) {
-            const tieneReservaActiva = this.mesa[0].reservas.some(
+        if (this.mesa?.reservas?.length) {
+            const tieneReservaActiva = this.mesa.reservas.some(
                 (reserva: any) => reserva.estado === 2 
             );
             console.log("Reserva activa",tieneReservaActiva);
             
 
-            this.mesa[0].estado = tieneReservaActiva ? 'Ocupada' : 'Libre';
+            this.mesa.estado = tieneReservaActiva ? 'Ocupada' : 'Libre';
         } else {
-            this.mesa[0].estado = 'Libre';
+            this.mesa.estado = 'Libre';
         }
         console.log("mesa",this.mesa);
         
