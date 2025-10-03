@@ -62,7 +62,7 @@ export class WelcomeComponent implements OnInit {
             			.catch(error => console.error(error));
             		console.log('ROL del usuario:', this.userRol);
             		console.log('ID del usuario:', this.userId);
-            
+        
         } catch (error) {
             console.log(error);
             
