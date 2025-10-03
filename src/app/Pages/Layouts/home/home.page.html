@@ -35,6 +35,13 @@
 		<span class="material-icons">timer</span>
 		Lista de espera
 	</ion-tab-button>
+    <ion-tab-button routerLink="chat-mozo" *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo]">
+        <span class="material-symbols-outlined"> forum </span>
+		Consultas
+	</ion-tab-button>
+    <ion-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"  color="primary" shape="round" routerLink="welcome">
+        <span class="material-icons">home</span>
+    </ion-button>
 	<ion-tab-button
 		*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
 		(click)="navegarAPedidos()"
@@ -42,25 +49,33 @@
 		<span class="material-symbols-outlined"> receipt </span>
 		Pedidos
 	</ion-tab-button>
-	<ion-tab-button color="primary" shape="round" routerLink="welcome">
-		<span class="material-icons">qr_code_scanner</span>
+
+    
+	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" color="primary" shape="round" routerLink="welcome">
+        <span class="material-icons">qr_code_scanner</span>
 		Escaner QR
 	</ion-tab-button>
+    
+    <ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" color="primary" shape="round" routerLink="welcome">
+        <span class="material-icons">qr_code_scanner</span>
+		Escaner QR
+	</ion-tab-button>
+    
+    
+    
+    
 	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="empleados">
-		<span class="material-icons">person_add</span>
+        <span class="material-icons">person_add</span>
 		Empleados
 	</ion-tab-button>
+    <ion-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"  color="primary" shape="round" routerLink="welcome">
+        <span class="material-icons">home</span>
+    </ion-button>
 	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="clientes">
-		<span class="material-icons">person_add</span>
+        <span class="material-icons">person_add</span>
 		Clientes
 	</ion-tab-button>
-	<ion-tab-button routerLink="chat-mozo" *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo]">
-		<span class="material-symbols-outlined"> forum </span>
-		<!-- <span class="material-symbols-outlined">
-        chat
-        </span> -->
-		Consultas
-	</ion-tab-button>
+	
 	<!-- <ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
 		<span class="material-icons">bolt</span>
 		Juegos
