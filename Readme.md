@@ -101,17 +101,50 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 ### QR De ingreso al local
 
-<img width="250" height="250" alt="qr-entrada" src="https://github.com/user-attachments/assets/7c2a5314-91d8-488d-8133-361317ca72d5" />
+<div align="center">
+  <img width="280" height="280" alt="qr-entrada" src="https://github.com/user-attachments/assets/7c2a5314-91d8-488d-8133-361317ca72d5" />
+</div>
 
 
 ### QR mesas
 
+<div align="center">
+  <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/b9a867d8-0e9a-499d-a8fb-eddb962028f9" />
+  <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/bc01f750-c34e-48a2-9db5-5013e834d724" />
+  <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/2d9d0642-59ed-4685-b807-b4b203fae383" />
+  <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/60e1e225-465c-40a9-9292-13efb89763e1" />
+</div>
+
 ---
+
+## Diseño de app
+
+<div align="center">
+  
+  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/d1dcd3e1-8059-4d2e-a865-d93f4cfe4eed" />
+  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/9d14f75d-e347-48e6-92bf-e036dd5c934d" />
+  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/d23de7df-abb6-48ce-bf58-a2ac8c31c46f" />
+  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/00948856-5855-4518-b446-3b3419efcb32" />
+</div>
+
+<div align="center">
+  
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/de40df36-d9dc-46f3-a214-573e0098b240" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/28620c9b-3b50-4345-82d0-9f69d38fe177" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/368bd9fe-225a-42c6-8332-5ca6f62456b5" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/64888311-dd2a-4ea8-abfc-de62926867a5" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/d27d175e-0ea5-4df2-9c49-9f5ab0ba525e" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/e7fbb068-9df6-4cba-8d73-4c94d8a2859a" />
+  <img width="110" height="300" alt="image" src="https://github.com/user-attachments/assets/f20f89f0-7844-4259-8459-50d11329e2b4" />
+</div>
+
+
 
 
 
 ## Paleta de colores definida
   <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/423071cb-67cd-421e-8725-c4e1b1d6d749" />
+  
 
 ## Correcciones de las clases
 
@@ -128,12 +161,12 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Mesas la veo OK, solo agrandarle un poco las fuentes. ✅
 
   ### Clase 5
-  -Tienen que mostrar que no se pueda acceder a la aplicación hasta que no nos acepte el dueño/supervisor
+  -Tienen que mostrar que no se pueda acceder a la aplicación hasta que no nos acepte el dueño/supervisor ✅
   - Se debe poder quitar gente de la lista de espera sin asignar mesa. ✅
   - Mostrar el momento en que se escanean los qrs.
 
 
   - Alta de mesa la veo OK solo centraría el formulario. ✅
   - Empleados esta OK, solo agrandarle un poco las fuentes ✅
-- Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio 
+- Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio  ✅
 - Registro anónimo lo veo bien pero muy vacía la pagina, le pueden sumar el icono de la app en algún lugar, le podrían poder una descripción de que significa ser cliente anónimo o lo que se les ocurra para llenar un poco mejor ✅
