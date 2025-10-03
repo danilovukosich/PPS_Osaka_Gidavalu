@@ -12,13 +12,12 @@ import {
 	IonTabBar,
 	IonBadge,
 	IonButtons,
+	IonSpinner,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from 'src/app/services/auth-service';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
-import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
-import { MostrarSiEsRol } from 'src/app/directives/mostrar-si-es-rol';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { NgToastService } from 'ng-angular-popup';
 
@@ -36,19 +35,23 @@ import { NgToastService } from 'ng-angular-popup';
 		IonHeader,
 		IonTitle,
 		IonToolbar,
+		IonSpinner,
 		CommonModule,
 		FormsModule,
 		RouterOutlet,
 		IonBadge,
 		RouterLink,
-		MostrarSiEsPerfil,
-		MostrarSiEsRol,
 	],
 })
 export class HomePage implements OnInit {
 	userEmail: string | null = null;
 	ERolUsuario = ERolUsuario;
 	EPerfilEmpleado = EPerfilEmpleado;
+
+	// Variables para controlar el estado de carga de los botones
+	isLoadingTabBar = true;
+	rolUsuario: ERolUsuario | undefined = undefined;
+	perfilUsuario: number | undefined = undefined;
 
 	constructor(
 		private router: Router,
@@ -65,6 +68,22 @@ export class HomePage implements OnInit {
 			this.userEmail = user.email ?? 'Usuario';
 		}
 
+		// Precargar datos de rol y perfil para mejorar rendimiento de las directivas
+		try {
+			this.isLoadingTabBar = true;
+			const datos = await this.rolPerfilService.precargarDatosUsuario();
+			this.rolUsuario = datos.rol;
+			this.perfilUsuario = datos.perfil;
+
+			// Pequeño delay para asegurar que las directivas se evalúen
+			setTimeout(() => {
+				this.isLoadingTabBar = false;
+			}, 100);
+		} catch (error) {
+			console.warn('Error al precargar datos de usuario:', error);
+			this.isLoadingTabBar = false;
+		}
+
 		await this.notificacionesService.registrarNotificacionesTags();
 	}
 
@@ -78,12 +97,36 @@ export class HomePage implements OnInit {
 	}
 
 	async navegarAPedidos() {
-		const perfil = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
-		let ruta = '';
-		if (perfil == undefined) this.toast.danger('No tienes el perfil para acceder a los pedidos.');
-		else if (perfil == EPerfilEmpleado.Mozo) ruta = 'pedidos-mozo';
-		else if (perfil == EPerfilEmpleado.Cocinero || perfil == EPerfilEmpleado.Bartender) ruta = 'pedidos-empleados';
+		try {
+			const perfil = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+			let ruta = '';
 
-		this.router.navigate([`/home/${ruta}`]);
+			if (perfil == undefined) {
+				this.toast.danger('No tienes el perfil para acceder a los pedidos.');
+				return;
+			}
+
+			if (perfil == EPerfilEmpleado.Mozo) {
+				ruta = 'pedidos-mozo';
+			} else if (perfil == EPerfilEmpleado.Cocinero || perfil == EPerfilEmpleado.Bartender) {
+				ruta = 'pedidos-empleados';
+			}
+
+			if (ruta) {
+				this.router.navigate([`/home/${ruta}`]);
+			}
+		} catch (error) {
+			console.error('Error al navegar a pedidos:', error);
+			this.toast.danger('Error al verificar permisos.');
+		}
+	}
+
+	// Métodos auxiliares para verificar roles y perfiles de manera sincrónica
+	tieneRol(roles: ERolUsuario[]): boolean {
+		return this.rolUsuario !== undefined && roles.includes(this.rolUsuario);
+	}
+
+	tienePerfil(perfiles: EPerfilEmpleado[]): boolean {
+		return this.perfilUsuario !== undefined && perfiles.includes(this.perfilUsuario);
 	}
 }

@@ -1,11 +1,12 @@
-import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+import { Directive, Input, TemplateRef, ViewContainerRef, OnDestroy } from '@angular/core';
 import { RolPerfilService } from '../services/rol-perfil-service';
 
 @Directive({
 	selector: '[appMostrarSiEsRol]',
 })
-export class MostrarSiEsRol {
+export class MostrarSiEsRol implements OnDestroy {
 	private rolesPermitidos: number[] = [];
+	private isViewCreated = false;
 
 	constructor(
 		private templateRef: TemplateRef<any>,
@@ -16,16 +17,25 @@ export class MostrarSiEsRol {
 	@Input()
 	set appMostrarSiEsRol(roles: number[] | number) {
 		this.viewContainer.clear();
+		this.isViewCreated = false;
 		this.rolesPermitidos = Array.isArray(roles) ? roles : [roles];
 		this.verificarRolAsync();
 	}
 
 	private async verificarRolAsync() {
-		const rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
-		console.log('ROL USUARIO', rolUsuario);
+		try {
+			const rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
 
-		if (this.rolesPermitidos.includes(rolUsuario!)) {
-			this.viewContainer.createEmbeddedView(this.templateRef);
+			if (rolUsuario !== undefined && this.rolesPermitidos.includes(rolUsuario) && !this.isViewCreated) {
+				this.viewContainer.createEmbeddedView(this.templateRef);
+				this.isViewCreated = true;
+			}
+		} catch (error) {
+			console.error('Error al verificar rol:', error);
 		}
+	}
+
+	ngOnDestroy() {
+		this.viewContainer.clear();
 	}
 }
