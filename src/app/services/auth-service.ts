@@ -23,6 +23,8 @@ export class AuthService {
 
 	async cerrarSesion() {
 		await this.supabaseService.logout();
+		// Limpiar caché de rol y perfil al cerrar sesión
+		this.rolPerfilService.limpiarCache();
 	}
 
 	async getUsuarioActual() {

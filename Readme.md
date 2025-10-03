@@ -67,9 +67,11 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Implementacion de servicio de mails con emailJs
   - Juego Bucaminas
   - Pagos
+  - encuestas
+  - graficos de encuestas
   - Push notifications
-    - aaa
-    - aaa  
+    - Nuevo registro
+    - Pedido solicitado 
   
     
 - Valentín Thourte
@@ -82,8 +84,8 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Sector cocina
   - Juego Ahorcado
   - Push notifications
-    - aaa
-    - aaa  
+    - Pedido pendiente de entrega
+    - Solicitud de cuenta
   
  
 - Danilo Vukosich
