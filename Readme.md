@@ -129,11 +129,11 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
   ### Clase 5
   -Tienen que mostrar que no se pueda acceder a la aplicación hasta que no nos acepte el dueño/supervisor
-  - Se debe poder quitar gente de la lista de espera sin asignar mesa.
+  - Se debe poder quitar gente de la lista de espera sin asignar mesa. ✅
   - Mostrar el momento en que se escanean los qrs.
 
 
-  - Alta de mesa la veo OK solo centraría el formulario.
-  - Empleados esta OK, solo agrandarle un poco las fuentes
-- Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio
-- Registro anónimo lo veo bien pero muy vacía la pagina, le pueden sumar el icono de la app en algún lugar, le podrían poder una descripción de que significa ser cliente anónimo o lo que se les ocurra para llenar un poco mejor
+  - Alta de mesa la veo OK solo centraría el formulario. ✅
+  - Empleados esta OK, solo agrandarle un poco las fuentes ✅
+- Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio 
+- Registro anónimo lo veo bien pero muy vacía la pagina, le pueden sumar el icono de la app en algún lugar, le podrían poder una descripción de que significa ser cliente anónimo o lo que se les ocurra para llenar un poco mejor ✅
