@@ -5,12 +5,15 @@ import { EEstadoPedido } from '../enums/EEstadoPedido';
 import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 import { Comanda } from '../models/comanda';
+import { Notificacion } from '../models/notificacion';
+import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
+import { NotificacionesService } from './notificaciones-service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class PedidosService {
-	constructor(private supabaseService: SupabaseService) {}
+	constructor(private supabaseService: SupabaseService, private notificacionesService: NotificacionesService) {}
 
 	async crearPedido(pedido: Pedido) {
 		const pedidoBd = await this.supabaseService.insertar(
@@ -41,6 +44,11 @@ export class PedidosService {
 		);
 
 		await this.supabaseService.insertarMultiples(comandaProductos, TABLA_COMANDA_PRODUCTO);
+		const noti: Notificacion = {
+			titulo: `Nuevo pedido pendiente de aprobación`,
+			contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
+		};
+		this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 		return pedidoBd.id;
 	}
 

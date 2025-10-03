@@ -146,6 +146,11 @@ export class PedidosMozoComponent implements OnInit {
 	async confirmarPago(pedido: Pedido) {
 		await this.modificarEstadoPedido(pedido, EEstadoPedido.Finalizado);
 		await this.reservaService.modificarReserva(pedido.reserva.id!, { estado: EEstadoReserva.Finalizada });
+
+		const titulo = `Mesa ${pedido.reserva.mesa?.numeroMesa} liberada`;
+		const contenido = `El pago fue aprobado`;
+		const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
+		await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 	}
 
 	async llevarCuenta(pedido: Pedido) {

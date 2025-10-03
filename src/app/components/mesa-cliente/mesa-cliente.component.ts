@@ -115,6 +115,12 @@ export class MesaClienteComponent implements OnInit {
 			pedido.estado == EEstadoPedido.PagoPendienteAprobacion;
 			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
 			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.PagoPendienteAprobacion);
+
+			const user = await this.authService.obtenerUsuarioPorId(this.pedidoCliente!.reserva.clienteId);
+			const titulo = `El cliente ${user?.nombres} efectuó el pago`;
+			const contenido = `Está pendiente de tu aprobación`;
+			const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
+			await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 		} catch (error) {
 		} finally {
 			this.spinnerService.hide();
@@ -127,6 +133,11 @@ export class MesaClienteComponent implements OnInit {
 			pedido.estado == EEstadoPedido.CuentaSolicitada;
 			this.pedidoCliente!.estado = EEstadoPedido.PagoPendienteAprobacion;
 			await this.pedidoService.actualizarEstadoPedido(pedido.id!, EEstadoPedido.CuentaSolicitada);
+			const user = await this.authService.obtenerUsuarioPorId(this.pedidoCliente!.reserva.clienteId);
+			const titulo = `El cliente ${user?.nombres} pidió la cuenta`;
+			const contenido = `Se encuentra en la mesa ${this.pedidoCliente?.reserva.mesa?.numeroMesa}`;
+			const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
+			await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 		} catch (error) {
 		} finally {
 			this.spinnerService.hide();
