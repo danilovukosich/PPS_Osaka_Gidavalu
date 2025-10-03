@@ -113,6 +113,14 @@ export const routes: Routes = [
 				path: 'form-encuestas',
 				loadComponent: () => import('./components/form-encuestas/form-encuestas.component').then(m => m.FormEncuestasComponent),
 			},
+      {
+          path: 'simon',
+          loadComponent: () => import('./components/juegos/simon/simon.component').then(m => m.SimonComponent),
+      },
+      {
+          path: 'ahorcado',
+          loadComponent: () => import('./components/juegos/ahorcado/ahorcado.component').then(m => m.AhorcadoComponent),
+      },
 			{
 				path: 'resultado-encuestas',
 				loadComponent: () =>

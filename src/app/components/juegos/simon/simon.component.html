@@ -1,0 +1,42 @@
+ <ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button (click)="volverAlSelector()" color="secondary">
+                <span class="material-icons">arrow_back</span>
+                Volver
+            </ion-button>
+            
+        </ion-buttons>
+        
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+
+    <div class="container">
+        <div class="content">
+            <div class="titulo">
+                <div class="titulo-2">
+                    <h1 class="titulo-juego">Simon</h1>
+                    <h3>Ronda :{{secuencia.length >= 10 ? 10 : secuencia.length}}/10</h3>
+                    <div>
+                        ¡Gana las 10 rondas en tu primer intento <br> para obtener el descuento!
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="simon-container">
+    
+                    <button title="verde" (click)="onClick('verde')" #botonVerde class="simon-btn verde"></button>
+                    <button title="rojo" (click)="onClick('rojo')" #botonRojo class="simon-btn rojo"></button>
+                    <button title="amarillo" (click)="onClick('amarillo')" #botonAmarillo class="simon-btn amarillo"></button>
+                    <button title="azul" (click)="onClick('azul')" #botonAzul class="simon-btn azul"></button>
+    
+                    <div (click)="startGame()" class="centro">
+                        START
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+</ion-content>

@@ -1,7 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { signal } from '@angular/core';
-import { IonContent, IonButton } from '@ionic/angular/standalone';
+import { IonContent, IonButton, IonHeader, IonToolbar, IonButtons } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 
 interface Celda {
@@ -16,7 +16,7 @@ interface Celda {
 	templateUrl: './busca-minas.component.html',
 	styleUrls: ['./busca-minas.component.scss'],
 	standalone: true,
-	imports: [CommonModule, IonContent, IonButton],
+	imports: [CommonModule, IonContent, IonButton, IonHeader, IonToolbar, IonButtons],
 })
 export class BuscaMinasComponent implements OnDestroy {
 	filas = 9;
