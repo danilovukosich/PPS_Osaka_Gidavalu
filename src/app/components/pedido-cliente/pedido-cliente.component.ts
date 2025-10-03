@@ -187,12 +187,12 @@ export class PedidoClienteComponent implements OnInit {
 				};
 
 				const pedidoId = await this.pedidosService.crearPedido(pedido);
-				const noti: Notificacion = {
-					titulo: `Nuevo pedido pendiente de aprobación`,
-					contenido: `Se creó un pedido para la mesa ${reserva.mesa.numeroMesa}`,
-				};
-				this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+
 				this.toast.success('¡Pedido creado con éxito!');
+				const titulo = 'Pedido pendiente';
+				const contenido = `El pedido de la mesa ${reserva.mesa.numeroMesa} está pendiente de revisión`;
+				const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
+				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
 				this.router.navigate([`/home/mesa-cliente/${this.mesaId}`]);
 			}
 		} catch (err: any) {
