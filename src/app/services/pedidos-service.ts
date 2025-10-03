@@ -64,7 +64,7 @@ export class PedidosService {
 		let pedidos = await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId);
 
 		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
-		return pedido;
+		return pedido.estado != EEstadoPedido.Finalizado ? pedido : undefined;
 	}
 
 	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
@@ -85,7 +85,7 @@ export class PedidosService {
 		return await this.supabaseService.actualizarPorId(TABLA_COMANDAS, comanda.id!, { estado: estado });
 	}
 
-    async asignarDescuentoPedido(id: string | undefined, descuento: number) {
-        return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
-    }
+	async asignarDescuentoPedido(id: string | undefined, descuento: number) {
+		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
+	}
 }

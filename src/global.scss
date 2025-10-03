@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -61,4 +61,66 @@ ion-content {
 .boton-principal:active {
 	position: relative;
 	top: 1px;
+}
+
+/* Estilos globales para ng-toast - Enfoque con selectores correctos */
+
+/* Contenedor principal del toast */
+.toaster-top-left,
+.toaster-top-center,
+.toaster-top-right,
+.toaster-bottom-left,
+.toaster-bottom-center,
+.toaster-bottom-right {
+	position: fixed !important;
+	z-index: 10000 !important;
+}
+
+/* Posicionar todos los toast más arriba desde la parte superior */
+.toaster-top-left,
+.toaster-top-center,
+.toaster-top-right {
+	top: 3rem !important; /* En lugar de la posición por defecto */
+}
+
+/* Posicionar toast que van desde abajo más arriba */
+.toaster-bottom-left,
+.toaster-bottom-center,
+.toaster-bottom-right {
+	bottom: 30% !important; /* Más espacio desde abajo */
+}
+
+/* Selector general del componente ng-toast */
+ng-toast {
+	position: fixed !important;
+	z-index: 10000 !important;
+}
+
+/* Contenedor directo de ng-angular-popup */
+.ng-toast {
+	position: fixed !important;
+	z-index: 10000 !important;
+}
+
+/* Estilos previos mantenidos como respaldo */
+.toast {
+	/* Posicionar el contenedor de toast más arriba para evitar que tape botones */
+	position: fixed !important;
+	top: 10% !important; /* Ajusta este valor según necesites */
+	z-index: 9999 !important;
+}
+
+/* Estilos específicos para los toast individuales */
+.toast .ng-toast-container {
+	margin-bottom: 80px !important; /* Espacio adicional desde la parte inferior */
+}
+
+/* Alternativa: Si quieres posicionarlos desde arriba */
+.toast .ng-toast-container.ng-toast-top {
+	top: 5% !important; /* Posición desde arriba */
+}
+
+/* Alternativa: Si quieres posicionarlos desde abajo pero más arriba */
+.toast .ng-toast-container.ng-toast-bottom {
+	bottom: 5% !important; /* Más espacio desde abajo */
 }

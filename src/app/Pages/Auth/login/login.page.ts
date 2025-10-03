@@ -28,6 +28,7 @@ import { NombrePerfilPipe } from 'src/app/pipes/nombre-perfil-pipe';
 import { EEstadoAprobacion } from 'src/app/enums/EEstadoAprobacion';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { ClienteCompleto } from 'src/app/models/cliente-completo';
+import { Haptics } from '@capacitor/haptics';
 
 @Component({
 	selector: 'app-login',
@@ -109,14 +110,14 @@ export class LoginPage implements OnInit {
 			rol: ERolUsuario.Empleado,
 			perfil: EPerfilEmpleado.Maitre,
 		},
-        {
-            email: 'mozo@yopmail.com',
-            password: '123456',
-            src: 'https://xtmhojeaavxqiggzpuvb.supabase.co/storage/v1/object/public/imagenes/empleado_Mozito_1759189901783',
-            nombre: 'Mozo Mozito',
-            rol: ERolUsuario.Empleado,
-            perfil: EPerfilEmpleado.Mozo,
-        },
+		{
+			email: 'mozo@yopmail.com',
+			password: '123456',
+			src: 'https://xtmhojeaavxqiggzpuvb.supabase.co/storage/v1/object/public/imagenes/empleado_Mozito_1759189901783',
+			nombre: 'Mozo Mozito',
+			rol: ERolUsuario.Empleado,
+			perfil: EPerfilEmpleado.Mozo,
+		},
 		{
 			email: 'katniss@yopmail.com',
 			password: '123456',
@@ -191,6 +192,7 @@ export class LoginPage implements OnInit {
 			if (ex.message?.toString().toLowerCase().includes('invalid login credentials')) {
 				console.log('Credenciales invalidas');
 				this.toast.danger('Error: ' + 'Credenciales invalidas');
+				await Haptics.vibrate();
 			}
 		} finally {
 			this.spinner.hide();
