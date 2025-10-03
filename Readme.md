@@ -133,10 +133,10 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 <div align="center">
   
-  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/d1dcd3e1-8059-4d2e-a865-d93f4cfe4eed" />
-  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/9d14f75d-e347-48e6-92bf-e036dd5c934d" />
-  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/d23de7df-abb6-48ce-bf58-a2ac8c31c46f" />
-  <img width="220" height="680" alt="image" src="https://github.com/user-attachments/assets/00948856-5855-4518-b446-3b3419efcb32" />
+  <img width="190" height="650" alt="image" src="https://github.com/user-attachments/assets/d1dcd3e1-8059-4d2e-a865-d93f4cfe4eed" />
+  <img width="190" height="650" alt="image" src="https://github.com/user-attachments/assets/9d14f75d-e347-48e6-92bf-e036dd5c934d" />
+  <img width="190" height="650" alt="image" src="https://github.com/user-attachments/assets/d23de7df-abb6-48ce-bf58-a2ac8c31c46f" />
+  <img width="190" height="650" alt="image" src="https://github.com/user-attachments/assets/00948856-5855-4518-b446-3b3419efcb32" />
 </div>
 
 <div align="center">
