@@ -94,13 +94,13 @@ export class RegisterPage {
 
 				localStorage.setItem('user', JSON.stringify(data));
 				this.registerForm.reset();
+				this.notificacionesService.sendPushNotificationPorRoles(this.notificacion, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
 				this.router.navigate(['/confirmacion']);
 			}
 		} catch (err: any) {
 			this.toast.danger('Se produjo un error en el registro: ' + err.message);
 		} finally {
 			this.spinner.hide();
-			this.notificacionesService.sendPushNotificationPorRoles(this.notificacion, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
 		}
 	}
 
