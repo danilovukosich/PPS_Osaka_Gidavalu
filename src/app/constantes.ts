@@ -56,6 +56,7 @@ export const QUERY_PEDIDOS = `
   tiempoElaboracion,
   monto,
   estado,
+  descuento,
   reserva:reservaId (
     id,
     clienteId,

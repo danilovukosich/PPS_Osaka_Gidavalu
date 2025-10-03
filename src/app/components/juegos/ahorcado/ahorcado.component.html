@@ -28,9 +28,14 @@
             {
                 <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano!, la palabra era {{palabraSeleccionada}}</h2>
             }
+            @else if (ganoDescuento) 
+            {
+                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano un 15%off!, la palabra era {{palabraSeleccionada}}</h2>
+
+            }
             @else if (perdio) 
             {
-                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-secondary); padding: 10px 10px; border-radius: 10px; color: white;">¡Has perdido!, la palabra era {{palabraSeleccionada}}</h2>
+                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-secondary); padding: 10px 10px; border-radius: 10px; color: white;">¡Has perdido! No podes obtener mas este descuento, la palabra era {{palabraSeleccionada}}</h2>
             }
             @else
             {
