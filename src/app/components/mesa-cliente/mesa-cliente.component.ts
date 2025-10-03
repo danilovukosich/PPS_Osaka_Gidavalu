@@ -84,7 +84,6 @@ export class MesaClienteComponent implements OnInit {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
 		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
 		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
-
 		await this.authService
 			.getUsuarioActual()
 			.then(({ data: { user } }) => {

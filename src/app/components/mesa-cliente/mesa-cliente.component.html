@@ -11,6 +11,9 @@
 				<p><strong>ID:</strong> {{ pedidoCliente?.id }}</p>
 				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
 				<p><strong>Monto:</strong> ${{ pedidoCliente?.monto }}</p>
+                <p><strong>Descuento obtenido:</strong> 
+                    %{{ pedidoCliente?.descuento ?? 0 }}
+                </p>
 				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
 
 				@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
@@ -70,7 +73,7 @@
         <ion-fab slot="fixed" vertical="bottom" horizontal="end">
             <ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
                 <span class="material-symbols-outlined">percent_discount</span>
-                <div class="texto-boton">Descuentos</div>
+                <div class="texto-boton">Juegos</div>
             </ion-button>
         </ion-fab>
     }

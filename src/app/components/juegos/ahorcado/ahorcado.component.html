@@ -1,18 +1,18 @@
- <ion-header class="ion-no-border">
-    <ion-toolbar>
-        <ion-buttons slot="start">
-            <ion-button (click)="volverAlSelector()" color="secondary">
-                <span class="material-icons">arrow_back</span>
-                Volver
-            </ion-button>
-            
-        </ion-buttons>
-        
-    </ion-toolbar>
-</ion-header>
 <ion-content>
-
+    
     <div class="container">
+        <ion-header class="ion-no-border">
+           <ion-toolbar>
+               <ion-buttons slot="start">
+                   <ion-button (click)="volverAlSelector()" color="secondary">
+                       <span class="material-icons">arrow_back</span>
+                       Volver
+                   </ion-button>
+                   
+               </ion-buttons>
+               
+           </ion-toolbar>
+       </ion-header>
 
          <div class="titulo">
             <div class="titulo-2">
@@ -26,16 +26,16 @@
 
             @if (gano) 
             {
-                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano!, la palabra era {{palabraSeleccionada}}</h2>
+                <h2 style="font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano!, la palabra era {{palabraSeleccionada}}</h2>
             }
             @else if (ganoDescuento) 
             {
-                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano un 15%off!, la palabra era {{palabraSeleccionada}}</h2>
+                <h2 style="font-weight: 600; font-size: x-large; background-color:  var(--ion-color-primary); padding: 10px 10px; border-radius: 10px; color: white;">¡Gano un 15%off!, la palabra era {{palabraSeleccionada}}</h2>
 
             }
             @else if (perdio) 
             {
-                <h2 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: x-large; background-color:  var(--ion-color-secondary); padding: 10px 10px; border-radius: 10px; color: white;">¡Has perdido! No podes obtener mas este descuento, la palabra era {{palabraSeleccionada}}</h2>
+                <h2 style="font-weight: 600; font-size: x-large; background-color:  var(--ion-color-secondary); padding: 10px 10px; border-radius: 10px; color: white;">¡Has perdido! No podes obtener mas este descuento, la palabra era {{palabraSeleccionada}}</h2>
             }
             @else
             {
