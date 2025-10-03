@@ -68,18 +68,26 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Implementacion de servicio de mails con emailJs
   - Juego Bucaminas
   - Pagos
- 
+  - Push notifications
+    - aaa
+    - aaa  
+  
     
-- Valentín Thourte (branch | dev_valentin)
+- Valentín Thourte
   - Diseño de la base de datos
   - ABM de Bebidas y Platos
   - Implementacion de servicio de push notifications con OneSignal
-  - Gestion de pedidos
+  - Circuito completo de pedidos
   - Sonidos y vibraciones
   - Sector bar
+  - Sector cocina
+  - Juego Ahorcado
+  - Push notifications
+    - aaa
+    - aaa  
   
  
-- Danilo Vukosich (branch | dev-danilo)
+- Danilo Vukosich
   - Splash screen estatico e icono de la aplicacion
   - Paleta de colores y estilos
   - Readme
@@ -88,6 +96,10 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Gestión de reservas (Lista de espera)
   - Chat de mozo con clientes
   - Juego simon
+  - Descuentos
+  - Push notifications
+    - Chat mozo/cliente
+    - Lista de espera   
 
 
 ## ⚙️ Requisitos de sistema <a name = "requisitos"></a>
