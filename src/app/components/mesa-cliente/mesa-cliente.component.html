@@ -44,7 +44,7 @@
 			<div class="card-wrap">
 				<div class="card-1">
 					<div class="botones-1">
-						<ion-button color="primary" class="boton-agregar">
+						<ion-button color="primary" class="boton-agregar" (click)="verEncuestas()">
 							<span class="material-symbols-outlined"> map_pin_review </span>
 							<div class="texto-boton">Ver encuestas</div>
 						</ion-button>
@@ -66,7 +66,7 @@
 	</div>
 
 	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
-		<ion-button class="btn-wiggle" color="primary" shape="round" routerLink="selector">
+		<ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
 			<span class="material-symbols-outlined">percent_discount</span>
 			<div class="texto-boton">Descuentos</div>
 		</ion-button>

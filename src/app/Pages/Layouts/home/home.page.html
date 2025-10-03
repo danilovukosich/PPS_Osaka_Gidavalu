@@ -67,13 +67,13 @@
 	</ion-tab-button>
 	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]" routerLink="form-encuestas">
 		<span class="material-icons">note_add</span>
-		Encuestas
+		Cargar encuesta
 	</ion-tab-button>
 	<ion-tab-button
-		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor, ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]"
+		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"
 		routerLink="resultado-encuestas"
 	>
 		<span class="material-icons">analytics</span>
-		Charts
+		Ver encuestas
 	</ion-tab-button>
 </ion-tab-bar>

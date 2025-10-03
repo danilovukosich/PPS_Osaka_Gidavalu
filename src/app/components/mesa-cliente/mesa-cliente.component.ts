@@ -207,4 +207,15 @@ export class MesaClienteComponent implements OnInit {
 		this.modalChat.dismiss(null, 'cancel');
 		this.modalChatAbierto = false;
 	}
+
+
+    jugarPorDescuentos()
+    {
+        this.router.navigate(['home/selector']);
+    }
+
+    verEncuestas() 
+    {
+        this.router.navigate(['home/resultado-encuestas']);
+    }
 }
