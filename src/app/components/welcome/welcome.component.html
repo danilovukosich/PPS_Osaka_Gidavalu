@@ -1,25 +1,69 @@
 <div class="welcome">
     <div class="texto-bienvenida">
-        <strong>👋 Bienvenido</strong> !
+        <strong>👋 Bienvenido!</strong>
     </div>
 
 
     <!-- CLIENTE y MAITRE-->
-    <section class="qr-container">
+    <section class="qr-container" >
         <div>
 
-            <img class="imagen"
+            <img *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" class="imagen"
                 src="assets/images/qr-image.png"
                 alt="descripcion"
                 width="280"
             />
 
-            <div>
+            <img *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" class="imagen"
+                src="assets/images/qr-image.png"
+                alt="descripcion"
+                width="280"
+            />
+
+            <img *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" class="imagen"
+                src="assets/images/imagen-principal-guest.png"
+                alt="descripcion"
+                width="280"
+            />
+
+            <img *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" class="imagen"
+                src="assets/images/imagen-principal-guest.png"
+                alt="descripcion"
+                width="280"
+            />
+
+            <div *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" >
                 <ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo">
                     Escaneá aquí
                 </ion-button>
                 <div class="texto-boton">
                     Escaneá los codigos QR del local.
+                </div>
+            </div>
+            <div *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" >
+                <ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo">
+                    Escaneá aquí
+                </ion-button>
+                <div class="texto-boton">
+                    Escaneá los codigos QR del local.
+                </div>
+            </div>
+
+            <div *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" >
+                
+                <div class="texto-boton">
+                    Bienvenido al sistema de gestión de Osaka.  
+                    Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+                    
+                </div>
+            </div>
+
+            <div *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" >
+                
+                <div class="texto-boton">
+                    Bienvenido al sistema de gestión de Osaka.  
+                    Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+                    
                 </div>
             </div>
 

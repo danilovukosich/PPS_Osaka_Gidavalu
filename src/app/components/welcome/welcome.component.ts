@@ -12,13 +12,19 @@ import { ReservaService } from 'src/app/services/reserva-service';
 import { TABLA_RESERVAS } from 'src/app/constantes';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { ClientesService } from 'src/app/services/clientes-service';
+import { MostrarSiEsRol } from 'src/app/directives/mostrar-si-es-rol';
+import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
+import { SpinnerService } from 'src/app/services/spinner-service';
 
 @Component({
 	selector: 'app-welcome',
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonButton],
+	imports: [IonButton,
+        MostrarSiEsRol, 
+        MostrarSiEsPerfil]
+            
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;
@@ -36,24 +42,36 @@ export class WelcomeComponent implements OnInit {
 		private authService: AuthService,
 		private reservaService: ReservaService,
 		private supabaseService: SupabaseService,
-		private notificacionesService: NotificacionesService
+		private notificacionesService: NotificacionesService,
+        private spinner: SpinnerService,
 	) {}
 
 	async ngOnInit() {
-		await this.authService
-			.getUsuarioActual()
-			.then(({ data: { user } }) => {
-				if (user) {
-					this.userId = user.id;
-					this.userRol = user.user_metadata['displayName'];
-				}
-			})
-			.catch(error => console.error(error));
-		console.log('ROL del usuario:', this.userRol);
-		console.log('ID del usuario:', this.userId);
 
-		this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
-		console.log('Tiene reserva activa: ', this.reservaActiva);
+        
+		try {
+            this.spinner.show();
+            await this.authService
+            			.getUsuarioActual()
+            			.then(({ data: { user } }) => {
+            				if (user) {
+            					this.userId = user.id;
+            					this.userRol = user.user_metadata['displayName'];
+            				}
+            			})
+            			.catch(error => console.error(error));
+            		console.log('ROL del usuario:', this.userRol);
+            		console.log('ID del usuario:', this.userId);
+            
+            		this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
+            		console.log('Tiene reserva activa: ', this.reservaActiva);
+        } catch (error) {
+            console.log(error);
+            
+        }
+        finally{
+            this.spinner.hide();
+        }
 
 		this.supabaseService.subscribeToChanges((change: any) => {
 			this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]).then(res => {
