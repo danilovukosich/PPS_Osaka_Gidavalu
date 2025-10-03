@@ -65,12 +65,15 @@
 		</section>
 	</div>
 
-	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
-		<ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
-			<span class="material-symbols-outlined">percent_discount</span>
-			<div class="texto-boton">Descuentos</div>
-		</ion-button>
-	</ion-fab>
+    @if (pedidoExiste()) 
+    {
+        <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+            <ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
+                <span class="material-symbols-outlined">percent_discount</span>
+                <div class="texto-boton">Descuentos</div>
+            </ion-button>
+        </ion-fab>
+    }
 
 	<!-- CHAT -->
 	<ion-modal [isOpen]="modalChatAbierto">
