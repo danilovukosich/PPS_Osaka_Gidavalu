@@ -181,11 +181,13 @@ export class MesasComponent implements OnInit {
 		}
 	}
 
+    mesaQr!:Mesa|null;
 	// Abrir QR modal
-	abrirQR(mesaId: string) {
+	abrirQR(mesa: Mesa) {
+        this.mesaQr=mesa;
         this.qrAbierto = JSON.stringify({
             type: 'qr-mesa',
-            data: mesaId ?? ''
+            data: mesa.id ?? ''
         });
 		setTimeout(() => {
 			this.mostrarQR = true; // activa la clase .show
@@ -194,6 +196,7 @@ export class MesasComponent implements OnInit {
 
 	// Cerrar QR modal
 	cerrarQR() {
+        this.mesaQr = null;
 		this.mostrarQR = false;
 		setTimeout(() => {
 			this.qrAbierto = null;

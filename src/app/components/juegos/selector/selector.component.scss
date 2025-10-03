@@ -1,13 +1,15 @@
 .container {
-	padding: 1.5rem;
-	height: 100%;
-	background-image: url('../../../../assets/images/fondo-app.png');
-	background-size: cover;
-	background-position: center;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	align-items: center;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    height: 100%;
+    width: 100%;
+    background-image: url("../../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
 }
 
 .titulo {
@@ -73,6 +75,11 @@ ion-button.boton-juego:active {
 	transform: scale(0.95);
 	--box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 	transition: all 0.1s ease;
+}
+
+.titulo-juego {
+    font-family: var(--ion-font-family-heading);
+    font-size: 34px;
 }
 
 .contenido-boton {

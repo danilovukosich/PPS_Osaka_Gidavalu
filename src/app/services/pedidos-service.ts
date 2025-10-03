@@ -84,4 +84,8 @@ export class PedidosService {
 	async actualizarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {
 		return await this.supabaseService.actualizarPorId(TABLA_COMANDAS, comanda.id!, { estado: estado });
 	}
+
+    async asignarDescuentoPedido(id: string | undefined, descuento: number) {
+        return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
+    }
 }

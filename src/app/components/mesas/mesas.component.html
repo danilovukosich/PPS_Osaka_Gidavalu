@@ -29,7 +29,7 @@
                                 [qrdata]="getQrMesa(mesa.id)"
                                 [width]="80" 
                                 [errorCorrectionLevel]="'M'"
-                                (click)="abrirQR(mesa.id)">
+                                (click)="abrirQR(mesa)">
                                 </qrcode>
                             </div>
                                                         
@@ -53,7 +53,7 @@
         {
             <div class="qr-modal" (click)="cerrarQR()">
             <div class="qr-modal-content" (click)="$event.stopPropagation()">
-                Ver detalle de mesa:
+                Mesa nro. {{mesaQr?.numeroMesa ?? 0}}:
                 <div class="qr-wrapper" [class.show]="mostrarQR">
                 <qrcode [qrdata]="qrAbierto" [width]="250" [errorCorrectionLevel]="'H'"></qrcode>
                 </div>

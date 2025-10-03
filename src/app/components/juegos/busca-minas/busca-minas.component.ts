@@ -3,6 +3,11 @@ import { CommonModule } from '@angular/common';
 import { signal } from '@angular/core';
 import { IonContent, IonButton, IonHeader, IonToolbar, IonButtons } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth-service';
+import { ReservaService } from 'src/app/services/reserva-service';
+import { PedidosService } from 'src/app/services/pedidos-service';
+import { Reserva } from 'src/app/models/reserva';
+import { Pedido } from 'src/app/models/pedido';
 
 interface Celda {
 	mina: boolean;
@@ -33,10 +38,36 @@ export class BuscaMinasComponent implements OnDestroy {
 	private temporizadorId: ReturnType<typeof setInterval> | null = null;
 	private audios: Record<string, HTMLAudioElement> = {};
 
-	constructor(private router: Router) {
+    userId!:any;
+    reserva!:Reserva | null;
+    pedido!: Pedido | undefined;
+
+	constructor(private router: Router,
+                private authService:AuthService, 
+                private reservaService:ReservaService,
+                private pedidoService:PedidosService
+    ) {
 		this.preloadAudios();
 		this.iniciarJuego();
 	}
+
+    async ngOnInit() {
+
+        await this.authService
+            .getUsuarioActual()
+            .then(({ data: { user } }) => {
+                if (user) {
+                    this.userId = user.id;
+                    console.log("BUSCAMINAS ID", this.userId);
+                }
+            })
+            .catch(error => console.error(error));
+
+        this.reserva = await this.reservaService.obtenerUltimaReservaPorUsuario(this.userId);
+        this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+
+        console.log(this.pedido);
+    }
 
 	ngOnDestroy(): void {
 		if (this.temporizadorId) clearInterval(this.temporizadorId);
@@ -236,16 +267,26 @@ export class BuscaMinasComponent implements OnDestroy {
 		this.finalizarJuego(true);
 	}
 
-	finalizarJuego(ganaste: boolean): void {
+	async finalizarJuego(ganaste: boolean) {
 		if (this.temporizadorId) clearInterval(this.temporizadorId);
 		this.juegoTerminado.set(true);
 
 		if (ganaste) {
+            if (this.pedido?.descuento == null) {
+                //GANA DESCUENTO
+                await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 10);
+                this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+            }
 			this.reproducirSonido('win');
 			this.mensajeFinal.set('🎉 ¡Ganaste! Todos los campos seguros fueron revelados.');
 
 			const tiempoFinal = this.tiempo();
 		} else {
+            if (this.pedido?.descuento == null) {
+                //PERDE DESCUENTO
+                await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
+                this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+            }
 			this.reproducirSonido('boom-busca-minas');
 			this.mensajeFinal.set('💥 ¡Perdiste! Pisaste una mina.');
 		}

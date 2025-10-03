@@ -114,7 +114,7 @@ export class GestionReservasComponent implements OnInit {
 
     async rechazarReserva(reserva:any) {
         try {
-            await this.reservaService.modificarReserva(reserva.id, { estado: EEstadoReserva.Cancelada});
+            await this.reservaService.modificarReserva(reserva.id, { estado: 0});
 
             const noti: Notificacion = {
                 titulo: 'Solicitud de mesa rechazada',

@@ -19,7 +19,8 @@ ion-content{
     background-size: cover; // ajusta la imagen al contenedor
     background-position: center; // centra la imagen
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
 
 }

@@ -73,13 +73,13 @@ export class ReservaService {
 		 * @returns Promise con la última reserva del usuario o null si no tiene reservas
 		 */
 	}
-	async obtenerUltimaReservaPorUsuario(usuarioId: string): Promise<Reserva | null> {
+	async obtenerUltimaReservaPorUsuario(usuarioId: string): Promise<Reserva | null > {
 		try {
 			const data = await this.supabaseService.obtenerTodosConOrden(
 				TABLA_RESERVAS,
 				'*, usuarios:clienteId ( nombres, apellidos ), mesas(*)',
 				'created_at',
-				false // orden descendente (más recientes primero)
+                {ascending: false} // orden descendente (más recientes primero)
 			);
 
 			// Filtrar por usuario y retornar la primera (más reciente)

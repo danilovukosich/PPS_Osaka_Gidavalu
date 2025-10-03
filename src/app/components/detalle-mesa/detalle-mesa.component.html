@@ -11,9 +11,9 @@
             </div>
 
             <ion-card>
-                <img alt="Silhouette of mountains" [src]="mesa ? mesa[0].foto : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
+                <img alt="Silhouette of mountains" [src]="mesa ? mesa.foto : 'https://ionicframework.com/docs/img/demos/card-media.png'" />
                 <ion-card-header>
-                    <ion-card-title>Mesa Nro. {{mesa[0].numeroMesa ?? 0}}</ion-card-title>
+                    <ion-card-title>Mesa Nro. {{mesa.numeroMesa ?? 0}}</ion-card-title>
                     
                 </ion-card-header>
     
@@ -22,10 +22,10 @@
                         <strong>Tipo de mesa:</strong><p>{{ETipoMesa[mesa.tipoMesa ?? "0"]}}</p>
                     </div>
                     <div class="texto">
-                        <strong>Cantidad de comensales:</strong><p>{{mesa[0].cantidadComensales ?? 0}}</p>
+                        <strong>Cantidad de comensales:</strong><p>{{mesa.cantidadComensales ?? 0}}</p>
                     </div>
                     <div class="texto">
-                        <strong>Estado:</strong><p>{{mesa[0].estado ?? 'nada'}}</p>
+                        <strong>Estado:</strong><p>{{mesa.estado ?? 'nada'}}</p>
                     </div>
                     
                 </ion-card-content>

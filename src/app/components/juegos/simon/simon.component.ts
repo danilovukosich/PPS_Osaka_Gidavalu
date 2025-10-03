@@ -1,7 +1,12 @@
+import { Reserva } from 'src/app/models/reserva';
+import { AuthService } from 'src/app/services/auth-service';
 import { IonContent, IonButton, IonHeader, IonToolbar, IonButtons, IonTitle } from '@ionic/angular/standalone';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ReservaService } from 'src/app/services/reserva-service';
+import { Pedido } from 'src/app/models/pedido';
+import { PedidosService } from 'src/app/services/pedidos-service';
 
 @Component({
   selector: 'app-simon',
@@ -23,23 +28,50 @@ export class SimonComponent  implements OnInit {
     puntos!: number;
 
 
+    userId!:any;
+    reserva!:Reserva | null;
+    pedido!: Pedido | undefined;
+
+
     @ViewChild('botonVerde') botonVerde!: ElementRef;
     @ViewChild('botonRojo') botonRojo!: ElementRef;
     @ViewChild('botonAmarillo') botonAmarillo!: ElementRef;
     @ViewChild('botonAzul') botonAzul!: ElementRef;
 
-  constructor(private router:Router) {
+  constructor(private router:Router, 
+                private authService:AuthService, 
+                private reservaService:ReservaService,
+                private pedidoService:PedidosService) {
       this.win = false;
       this.puntos = 0;
    }
 
-  ngOnInit() 
-  {
+    async ngOnInit() 
+    {
     
-  }
+        await this.authService
+            .getUsuarioActual()
+            .then(({ data: { user } }) => {
+                if (user) {
+                    this.userId = user.id;
+                    console.log("SIMON USER ID",this.userId);
+                }
+            })
+            .catch(error => console.error(error));
+
+        this.reserva =await this.reservaService.obtenerUltimaReservaPorUsuario(this.userId);
+        this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+
+        console.log(this.pedido);
+        
+      
+    }
 
 
-    startGame() {
+    async startGame() {
+        this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+        console.log(this.pedido);
+        
         this.secuencia = [];
         this.usersecuencia = [];
         this.index = 0;
@@ -49,7 +81,7 @@ export class SimonComponent  implements OnInit {
         this.nextRound();
     }
 
-    nextRound() {
+    async nextRound() {
         const randomButton = this.botones[Math.floor(Math.random() * 4)];
         this.secuencia.push(randomButton);
 
@@ -86,8 +118,16 @@ export class SimonComponent  implements OnInit {
                     this.showsecuencia();
                 }, 500);
             }
-            else if (this.secuencia.length > 10)// A las 10 rondas se gana
+            else if (this.secuencia.length > 10)// A las 10 rondas se GANA
             {
+                //Setear descuento si es null el campo descuento en pedido
+                if(this.pedido?.descuento==null)
+                {
+                    //GANA DESCUENTO
+                    await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 20);
+                }
+
+
                 this.flagJugando = false;
                 this.win = true;
                 this.puntos = 100;
@@ -162,7 +202,7 @@ export class SimonComponent  implements OnInit {
         }
     }
 
-    onClick(color: string) {
+    async onClick(color: string) {
         if (!this.flagJugando) return;
 
         this.activateButton(color);
@@ -178,6 +218,14 @@ export class SimonComponent  implements OnInit {
             }
         }
         else {
+
+
+            //Setear a 0 si es null el campo descuento en pedido
+            if (this.pedido?.descuento == null) {
+                //GANA DESCUENTO
+                await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
+            }
+
             this.GameOver();
             this.flagJugando = false;
             const audio = new Audio('../../../../assets/sounds/simon/lose.mp3');//pierde
