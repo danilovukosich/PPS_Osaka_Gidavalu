@@ -1,76 +1,91 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="primary" >
-    <ion-title>
-      <div class="nav">
+	<ion-toolbar color="primary">
+		<ion-title>
+			<div class="nav">
+				<div class="titulo-app">Osaka</div>
+				<div>
+					<ion-buttons>
+						<!-- <ion-button (click)="goTo('/register')">
+							<span class="material-icons">person_add</span>
+						</ion-button> -->
 
-        <div class="titulo-app">Osaka</div>
-        <div>
-        </div>
-        <div>
-          <ion-buttons>
-            
-            <ion-button (click)="goTo('/register')">
-                <span class="material-icons">person_add</span>
-                
-            </ion-button>
-            <ion-button (click)="goTo('/login')">
-                <span class="material-icons">login</span>
-                
-            </ion-button>
-
-            
-          </ion-buttons>
-        </div>
-      </div>
-    </ion-title>
-  </ion-toolbar>
+						<ion-button (click)="goTo('/login')">
+                            Ingresar
+							<span class="icono-login material-icons">login</span>
+						</ion-button>
+					</ion-buttons>
+				</div>
+			</div>
+		</ion-title>
+	</ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+	<ion-header collapse="condense">
+		<ion-toolbar>
+			<ion-title size="large">Osaka</ion-title>
+		</ion-toolbar>
+	</ion-header>
 
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Osaka</ion-title>
-    </ion-toolbar>
-  </ion-header>
+	<section class="container-principal">
+		<h1>Bienvenido a Osaka</h1>
 
-  <section class="container-principal">
-    <h1>Bienvenido a Osaka</h1>
-    
-    <img src="assets/images/imagen-principal-guest.png" alt="descripcion" width="280">
+		<img
+			src="assets/images/imagen-principal-guest.png"
+			alt="descripcion"
+			width="280"
+		/>
 
-    <div class="texto-landing">
-        "Descubrí sabores auténticos y experiencias únicas en cada plato. 
-        En Osaka, la pasión por la cocina se encuentra con la frescura 
-        de los ingredientes para ofrecerte momentos inolvidables."
-    </div>
+		<div class="texto-landing">
+			"Descubrí sabores auténticos y experiencias únicas en cada plato. En
+			Osaka, la pasión por la cocina se encuentra con la frescura de los
+			ingredientes para ofrecerte momentos inolvidables."
+		</div>
 
-    
-    <!-- <img src="assets/images/banner-letras-japonesas.png" alt="banner imagen"> -->
-
-    <h2>
-        Especialidades de la casa
-    </h2>
-
-    <section class="especilidades">
-        <div>
-            <img src="assets/images/especialidades-1.png" alt="descripcion" width="280">
-
-        </div>
-        <div>
-            <img src="assets/images/especialidades-2.png" alt="descripcion" width="280">
-        </div>
         
+        <h2>Registrate</h2>
+		<section class="registros ion-padding">
+			<div class="registro-container">
+				<div>Registrate como cliente</div>
+                
+                <ion-button size="large" (click)="goTo('/register')">
+					<span class="material-icons">person_add</span>
+				</ion-button>
+				
+			</div>
+			<div class="registro-container">
+                <div>
+                    Registrate como anonimo
+                </div>
+                
+                <ion-button size="large" (click)="goTo('/cliente-anonimo')">
+                    <span class="material-icons">no_accounts</span>
+                </ion-button>
+			</div>
+		</section>
 
-    </section>
-    <section class="footer ion-padding">
-      
-        <h3 color="primary">V1.0</h3>
-      
-    </section>
-</section>
+		<!-- <img src="assets/images/banner-letras-japonesas.png" alt="banner imagen"> -->
 
+		<h2>Especialidades de la casa</h2>
 
+		<section class="especilidades">
+			<div>
+				<img
+					src="assets/images/especialidades-1.png"
+					alt="descripcion"
+					width="280"
+				/>
+			</div>
+			<div>
+				<img
+					src="assets/images/especialidades-2.png"
+					alt="descripcion"
+					width="280"
+				/>
+			</div>
+		</section>
+		<section class="footer ion-padding">
+			<h3 color="primary">V1.0</h3>
+		</section>
+	</section>
 </ion-content>
-
-

@@ -1,21 +1,79 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Inicio</ion-title>
-  </ion-toolbar>
+	<ion-toolbar color="primary">
+		<ion-title>
+			<div class="nav">
+				<div class="titulo-app">Osaka</div>
+				<ion-buttons>
+					<ion-button shape="round" fill="clear" color="secondary">
+						<span class="material-icons">notifications</span>
+						<ion-badge color="danger">7</ion-badge>
+					</ion-button>
+					<ion-button color="medium" (click)="logout()">
+						<span class="material-icons">logout</span>
+					</ion-button>
+				</ion-buttons>
+			</div>
+		</ion-title>
+	</ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>¡Bienvenido!</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <p>Has iniciado sesión como:</p>
-      <h2>{{ userEmail }}</h2>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-button expand="block" color="medium" (click)="logout()">
-    Cerrar sesión
-  </ion-button>
+<ion-content>
+	<div class="contenido">
+		<router-outlet></router-outlet>
+	</div>
 </ion-content>
+<ion-tab-bar slot="bottom">
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="mesas">
+		<span class="material-icons">table_bar</span>
+		Mesas
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" routerLink="productos">
+		<span class="material-icons">restaurant</span>
+		Menú
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" routerLink="gestion-reservas">
+		<span class="material-icons">timer</span>
+		Lista de espera
+	</ion-tab-button>
+	<ion-tab-button
+		*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
+		(click)="navegarAPedidos()"
+	>
+		<span class="material-symbols-outlined"> receipt </span>
+		Pedidos
+	</ion-tab-button>
+	<ion-tab-button color="primary" shape="round" routerLink="welcome">
+		<span class="material-icons">qr_code_scanner</span>
+		Escaner QR
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="empleados">
+		<span class="material-icons">person_add</span>
+		Empleados
+	</ion-tab-button>
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="clientes">
+		<span class="material-icons">person_add</span>
+		Clientes
+	</ion-tab-button>
+	<ion-tab-button routerLink="chat-mozo" *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo]">
+		<span class="material-symbols-outlined"> forum </span>
+		<!-- <span class="material-symbols-outlined">
+        chat
+        </span> -->
+		Consultas
+	</ion-tab-button>
+	<!-- <ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
+		<span class="material-icons">bolt</span>
+		Juegos
+	</ion-tab-button> -->
+	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]" routerLink="form-encuestas">
+		<span class="material-icons">note_add</span>
+		Cargar encuesta
+	</ion-tab-button>
+	<ion-tab-button
+		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"
+		routerLink="resultado-encuestas"
+	>
+		<span class="material-icons">analytics</span>
+		Ver encuestas
+	</ion-tab-button>
+</ion-tab-bar>

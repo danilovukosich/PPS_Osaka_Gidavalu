@@ -1,0 +1,44 @@
+.container {
+    padding: 1.5rem;
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+}
+
+.sin-pedidos {
+    margin-top: 6rem;
+    text-align: center;
+}
+
+.texto-sin-pedidos {
+    margin-top: 1.5rem;
+}
+
+
+.titulo {
+    font-size: x-large;
+    font-weight: 500;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.icono{
+    font-size: 45px;
+}
+
+p{
+    font-size: 15px;
+}
+
+.boton-asignar{
+    max-width: 85px
+}
+
+.contenido-modal {
+    text-align: center;
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+}

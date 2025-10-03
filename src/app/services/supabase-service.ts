@@ -1,79 +1,304 @@
-import { createClient } from '@supabase/supabase-js'
-import { NgToastService } from 'ng-angular-popup';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
+import { MesasComponent } from './../components/mesas/mesas.component';
+import { createClient, RealtimeChannel } from "@supabase/supabase-js";
+import { NgToastService } from "ng-angular-popup";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+import {
+  CLAVE_CREATED_AT,
+  CLAVE_ID,
+  OBJECT_ORDEN,
+  QUERY_RESERVA,
+  TABLA_USUARIO_DISPOSITIVO,
+} from '../constantes';
+import { ERolUsuario } from "../enums/ERolUsuario";
+import { Mesa } from '../models/mesa';
+import { Reserva } from '../models/reserva';
+import { UsuarioDispositivoRolPerfil } from '../models/usuario-dispositivo';
+import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: 'root',
 })
 export class SupabaseService {
+	// modificar las opciones de auth para que guarde o no la sesion en localstorage
+	// ERROR Acquiring an exclusive Navigator LockManager lock
 
-// modificar las opciones de auth para que guarde o no la sesion en localstorage
-// ERROR Acquiring an exclusive Navigator LockManager lock
-  private supabase = createClient(environment.apiUrl, environment.publicAnonKey,
-    {
-    auth: {
-      detectSessionInUrl: false,
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  },);
-  constructor(private toast: NgToastService) { }
+	private channel: RealtimeChannel | null = null;
 
-  async registrarse(email: any, password: any,rol: string) {
-    return await this.supabase.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          displayName: rol,
-        }
-      }
-    })
-  }
+	private supabase = createClient(environment.apiUrl, environment.publicAnonKey, {
+		auth: {
+			detectSessionInUrl: false,
+			persistSession: true,
+			autoRefreshToken: true,
+		},
+	});
 
-  async logout() {
-    await this.supabase.auth.signOut();
-  }
+	private supabaseAdmin = createClient(environment.apiUrl, environment.serviceRoleKey);
 
-  async login(email: string, password: string) {
-    return await this.supabase.auth.signInWithPassword({email: email, password: password});
-  }
+	constructor(private toast: NgToastService) {}
 
-  async guardarImagen(identificador: string, archivo: File): Promise<string> {
-    let nombreImagen = `${identificador}_${archivo.name}`;
-    const { data, error } = await this.supabase.storage.from('imagenes')
-    .upload(nombreImagen, archivo, {
-      cacheControl: '3600',
-      upsert: true
-    });
-    if (error)
-      throw new Error(`Error al cargar imagen: ${error.message}`);
-    return data?.fullPath!;
-  }
+	async registrarse(email: any, password: any, rol: ERolUsuario) {
+		return await this.supabase.auth.signUp({
+			email: email,
+			password: password,
+			options: {
+				data: {
+					displayName: rol,
+				},
+			},
+		});
+	}
 
-  async insertar(objeto: any, tabla: string) {
-    let {data, error} = await this.supabase.from(tabla).insert(objeto).select()
-    if (error) {
-      console.log(error);
-      throw new Error(error?.message);
+	async logout() {
+		await this.supabase.auth.signOut();
+	}
+
+	async login(email: string, password: string) {
+		return await this.supabase.auth.signInWithPassword({
+			email: email,
+			password: password,
+		});
+	}
+
+	async guardarImagen(identificador: string, archivo: File): Promise<string> {
+		let nombreImagen = `${identificador}_${archivo.name}`;
+		const { data, error } = await this.supabase.storage.from('imagenes').upload(nombreImagen, archivo, {
+			cacheControl: '3600',
+			upsert: true,
+		});
+		if (error) throw new Error(`Error al cargar imagen: ${error.message}`);
+		return data?.fullPath!;
+	}
+
+	async guardarImagenSinIdentificador(archivo: File): Promise<string> {
+		let nombreImagen = `${archivo.name}`;
+		const { data, error } = await this.supabase.storage.from('imagenes').upload(nombreImagen, archivo, {
+			cacheControl: '3600',
+			upsert: false,
+		});
+		if (error) throw new Error(`Error al cargar imagen: ${error.message}`);
+		return `https://xtmhojeaavxqiggzpuvb.supabase.co/storage/v1/object/public/${data?.fullPath!}`;
+	}
+
+	async insertar(objeto: any, tabla: string) {
+		let { data, error } = await this.supabase.from(tabla).insert(objeto).select();
+		if (error) {
+			console.log(error);
+			throw new Error(error?.message);
+		} else return data![0];
+	}
+
+	async insertarMultiples(objetos: any[], tabla: string) {
+		const { data, error } = await this.supabase.from(tabla).insert(objetos).select();
+		if (error) {
+			console.error(error);
+			throw new Error(error.message);
+		}
+		return data;
+	}
+
+	//EJEMPLO DE USO
+	//await this.actualizarPorId("usuarios", 123, { nombre: "Juan", activo: true });
+	async actualizarPorId(tabla: string, id: number | string, cambios: any) {
+		return await this.actualizarPorClave(tabla, 'id', id, cambios);
+	}
+
+	async actualizarPorClave(tabla: string, clave: string, valor: number | string, cambios: any) {
+		let { data, error } = await this.supabase.from(tabla).update(cambios).eq(clave, valor).select();
+
+		if (error) {
+			console.log(error);
+			throw new Error(error?.message);
+		} else {
+			return data![0];
+		}
+	}
+
+	async obtenerUsuarioLogueado() {
+		return await this.supabase.auth.getUser();
+	}
+
+	async estadoSesionActiva() {
+		const { data } = await this.supabase.auth.getUser();
+		return !!data.user;
+	}
+
+	async obtenerTodos(tabla: string, query: string): Promise<any[]> {
+		const { data, error } = await this.supabase.from(tabla).select(query);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener todos los objetos: ${error.message}`);
+		}
+		return data;
+	}
+
+	async obtenerPorClave(clave: string, valor: string, query: string, tabla: string) {
+		const { data, error } = await this.supabase.from(tabla).select(query).eq(clave, valor);
+
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por ${clave}: ${error.message}`);
+		}
+		return data;
+	}
+
+	async obtenerColeccionPorClave<T>(clave: string, valor: string, query: string, tabla: string) {
+		return (await this.obtenerPorClave(clave, valor, query, tabla)) as T[];
+	}
+
+	async obtenerPorId(tabla: string, query: string, id: number): Promise<any> {
+		return await this.obtenerPorClave(CLAVE_ID, id.toString(), query, tabla);
+	}
+
+	// Ejemplo de uso de order: .order('created_at', {ascending: false})
+	// Ejemplo de llamada para traer info ordenada:
+	// supabaseService.obtenerTodosConOrden('a', '*', 'created_at', {ascending: false}) (o {ascending: true} :D)
+
+	async obtenerTodosConOrden(
+		tabla: string,
+		query: string,
+		ordenKey: string = CLAVE_CREATED_AT,
+		ordenObject: any = OBJECT_ORDEN
+	): Promise<any[]> {
+		const { data, error } = await this.supabase.from(tabla).select(query).order(ordenKey, ordenObject);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener todos los objetos ordenados: ${error.message}`);
+		}
+		return data;
+	}
+
+	async obtenerConFiltro<T = any>(tabla: string, query: string, filtroKey: string, filtroValue: any): Promise<T[]> {
+		const { data, error } = await this.supabase.from(tabla).select(query).eq(filtroKey, filtroValue);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);
+		}
+		return data as T[];
+	}
+
+	async obtenerConFiltros<T = any>(tabla: string, query: string, filtros: { [key: string]: any }): Promise<T[]> {
+		let consulta = this.supabase.from(tabla).select(query);
+
+		for (const [key, value] of Object.entries(filtros)) {
+			consulta = consulta.eq(key, value);
+		}
+
+		const { data, error } = await consulta;
+
+		if (error) {
+			console.error(error);
+			throw new Error(`Se produjo un error al obtener objetos por filtros: ${error.message}`);
+		}
+
+		return data as T[];
+	}
+
+	async eliminarPorId(tabla: string, id: string) {
+		const { error } = await this.supabase.from(tabla).delete().eq('id', id);
+
+		if (error) {
+			throw new Error(`Error al eliminar en tabla ${tabla}: ${error.message}`);
+		}
+
+		return true;
+	}
+
+	async eliminarUsuarioAuth(userId: string) {
+		const { error } = await this.supabaseAdmin.auth.admin.deleteUser(userId);
+
+		if (error) {
+			throw new Error(`Error al eliminar usuario de Auth: ${error.message}`);
+		}
+
+		return true;
+	}
+
+	async registroAnonimoEnAuth() {
+		return await this.supabase.auth.signInAnonymously({
+			options: {
+				data: {
+					displayName: ERolUsuario.ClienteAnonimo,
+				},
+			},
+		});
+	}
+
+    async existeReservaEstados(clave:string, valor:string, estados:any[]): Promise<any> {
+        const { data, error } = await this.supabase
+            .from('reservas')
+            .select('*')
+            .eq(clave, valor)
+            .in('estado', estados);
+
+        if (error) throw error;
+        
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
     }
-    else
-    return data![0];
-  }
 
-  async insertarMultiples(objetos: any[], tabla: string) {
-    const { error } = await this.supabase.from(tabla).insert(objetos);
-    if (error) {
-      console.error(error);
-      throw new Error(error.message);
+    async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
+        const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
+
+        if (error) throw error;
+
+        // return data.length > 0;
+        return data.length > 0 ? data : false;
     }
-  }
-
-  obtenerUsuarioLogueado() {
-    return this.supabase.auth.getUser();
-  }
 
 
+    subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
+        this.channel = this.supabase.channel(`${table}-channel`)
+            .on('postgres_changes', {
+                event: '*',
+                schema: 'public',
+                table: table
+            }, (payload) => {
+                const newChange = payload.new as any;
+                onNewChange(newChange);
+            }).subscribe((status) => {
+                console.log('Realtime subscription status:', status);
+            });
 
+        return this.channel!;
+    }
+
+
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase
+            .from('mesas')
+            .select(`
+            *,
+            reservas(*)
+            `);
+
+		if (error) {
+			console.error(error);
+			throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+		}
+
+		const mesas = data as Mesa[];
+
+		const disponibles = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
+
+		return disponibles;
+	}
+
+	async obtenerColeccion<T>(query: string, tabla: string) {
+		const { data, error } = await this.supabase.from(tabla).select(query);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);
+		}
+		return data as T[];
+	}
+
+	async obtenerColeccionContains<T>(query: string, tabla: string, clave: string, valores: any[]) {
+		const { data, error } = await this.supabase.from(tabla).select(query).in(clave, valores);
+		if (error) {
+			console.log(error);
+			throw new Error(`Se produjo un error al obtener objeto por filtro: ${error.message}`);
+		}
+		return data as T[];
+	}
 }

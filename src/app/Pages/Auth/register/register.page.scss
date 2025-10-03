@@ -1,28 +1,82 @@
-.register-container{
+.register-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+    overflow: auto;
+	/* centra verticalmente */
+	background-image: url("../../../../assets/images/fondo-app.png");
+	background-size: cover; // ajusta la imagen al contenedor
+	background-position: center; // centra la imagen
+}
+
+.custom-bg {
+    background: var(--ion-background-color-step-200);
+}
+
+.custom-item {
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.titulo {
+	width: 70%;
+	text-align: center;
+	font-size: x-large;
+	color: var(--ion-color-secondary);
+}
+
+.botones-primarios {
+	margin-top: 1rem;
+}
+
+.text-danger {
+	color: rgb(223, 100, 100);
+}
+
+.camera {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* espacio entre botón y preview */
+  margin-top: 1rem;
+
+  ion-fab-button {
+    --background: var(--ion-color-secondary); /* colorcito acorde */
+    --box-shadow: none;
+    width: 50px;
+    height: 50px;
+  }
+
+  .image-preview {
+    border: 2px dashed var(--ion-color-medium); /* borde tipo placeholder */
+    border-radius: 8px;
+    overflow: hidden;
+    width: 120px;
+    height: 80px;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    /* centra verticalmente */
-    height: 100%;
-    background-image: url('../../../../assets/images/fondo-app.png');
-        background-size: cover; // ajusta la imagen al contenedor
-        background-position: center; // centra la imagen
+    align-items: center;
+    background: #fafafa;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+
+    &.not-blank {
+      border: none;
+    }
+  }
 
 }
 
-
-.titulo{
-    width: 100%;
+.header{
+    display: flex;
+    align-items: center;
     text-align: center;
-    font-size: x-large;
-    color: var(--ion-color-secondary);
 }
 
-.botones-primarios{
-    margin-top: 3rem;
-}
 
-.text-danger{
-    color: rgb(223, 100, 100);
+.texto-boton-escaneo{
+    padding-left: 1rem;
 }
-

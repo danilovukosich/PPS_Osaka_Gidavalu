@@ -1,0 +1,91 @@
+import { Injectable } from '@angular/core';
+import { Pedido } from '../models/pedido';
+import { SupabaseService } from './supabase-service';
+import { EEstadoPedido } from '../enums/EEstadoPedido';
+import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import { EEstadoComanda } from '../enums/EEstadoComanda';
+import { Comanda } from '../models/comanda';
+import { Notificacion } from '../models/notificacion';
+import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
+import { NotificacionesService } from './notificaciones-service';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class PedidosService {
+	constructor(private supabaseService: SupabaseService, private notificacionesService: NotificacionesService) {}
+
+	async crearPedido(pedido: Pedido) {
+		const pedidoBd = await this.supabaseService.insertar(
+			{
+				estado: EEstadoPedido.Pendiente,
+				monto: pedido.monto,
+				tiempoElaboracion: pedido.tiempoElaboracion,
+				reservaId: pedido.reservaId,
+			},
+			TABLA_PEDIDOS
+		);
+
+		const comandasBd = await this.supabaseService.insertarMultiples(
+			pedido.comandas.map(c => ({
+				estado: EEstadoComanda.Pendiente,
+				pedidoId: pedidoBd.id,
+				sectorPreparacion: c.sectorPreparacion,
+			})),
+			TABLA_COMANDAS
+		);
+
+		const comandaProductos = pedido.comandas.flatMap((c, i) =>
+			c.productos.map(p => ({
+				productoId: p.productoId,
+				cantidad: p.cantidad,
+				comandaId: comandasBd[i].id,
+			}))
+		);
+
+		await this.supabaseService.insertarMultiples(comandaProductos, TABLA_COMANDA_PRODUCTO);
+		const noti: Notificacion = {
+			titulo: `Nuevo pedido pendiente de aprobación`,
+			contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
+		};
+		this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+		return pedidoBd.id;
+	}
+
+	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
+		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+	}
+
+	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
+		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { estado: estado });
+	}
+
+	async obtenerPedidoDeMesa(mesaId: any): Promise<Pedido | undefined> {
+		let pedidos = await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId);
+
+		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
+		return pedido;
+	}
+
+	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
+		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS, {
+			estado: EEstadoPedido.Rechazado,
+			'reserva.mesaId': mesaId,
+		});
+
+		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
+		return pedido;
+	}
+
+	async eliminarPedido(id: string | undefined) {
+		await this.supabaseService.eliminarPorId(TABLA_PEDIDOS, id!);
+	}
+
+	async actualizarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {
+		return await this.supabaseService.actualizarPorId(TABLA_COMANDAS, comanda.id!, { estado: estado });
+	}
+
+    async asignarDescuentoPedido(id: string | undefined, descuento: number) {
+        return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
+    }
+}

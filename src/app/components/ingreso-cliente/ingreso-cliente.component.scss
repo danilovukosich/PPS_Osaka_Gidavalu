@@ -1,0 +1,128 @@
+.container{
+    padding: 1.5rem;
+    height: 100%;
+        background-image: url("../../../assets/images/fondo-app.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        background-position: center; // centra la imagen
+}
+
+.osaka{
+    font-family: var(--ion-font-family-heading);
+    font-weight: 500;
+}
+
+.cards{
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5rem;
+}
+
+.card-1{
+   height: 100%;
+    background-image: url("../../../assets/images/ver-encuestas.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    display: flex;
+        flex-direction: column;
+        justify-content:right;
+}
+
+.card-2{
+    height: 100%;
+        background-image: url("../../../assets/images/solicitar-mesa.png");
+        background-size: cover; // ajusta la imagen al contenedor
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+}
+
+.bg-reserva-activa {
+    background-image: url("../../../assets/images/hacer-pedido.png");
+}
+
+.bg-reserva-inactiva {
+    background-image: url("../../../assets/images/solicitar-mesa.png");
+}
+
+.card-3 {
+    height: 100%;
+    background-image: url("../../../assets/images/chatear-mozo.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-wrap{
+    overflow: hidden;
+    height: 10rem;
+        border: 2px, solid var(--ion-text-color-step-100);
+        border-radius: 15px;
+        padding-top: 10px;
+        padding-left: 10px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        background-color: var(--ion-background-color);
+}
+
+.botones-1 {
+    margin-top: auto;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}
+
+.botones-2 {
+    margin-top: auto;
+    text-align: end;
+    padding-bottom: 10px;
+    padding-right: 20px;
+  
+}
+
+.botones-3 {
+    margin-top: auto;
+    text-align: end;
+    padding-bottom: 10px;
+    padding-right: 20px;
+
+}
+
+
+.titulo{
+    font-size: x-large;
+    font-weight: 500;
+    padding-bottom: 20px;
+}
+
+
+@keyframes wiggle {
+
+    0%,
+    10%,
+    20%,
+    30% {
+        transform: rotate(-2deg);
+    }
+
+    5%,
+    15%,
+    25% {
+        transform: rotate(2deg);
+    }
+
+    30%,
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.btn-wiggle {
+    display: inline-block;
+    animation: wiggle 4s ease-in-out infinite;
+}
+
+.texto-boton
+{
+    margin-left: 6px;
+}
+
+

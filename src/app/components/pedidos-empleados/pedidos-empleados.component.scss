@@ -1,0 +1,25 @@
+.container {
+    padding: 1.5rem;
+    height: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+    text-align: center;
+}
+
+
+.titulo {
+    padding: 1.5%;
+    border: 5px, solid var(--ion-color-primary);
+    border-radius: 15px;
+    background-color: var(--ion-background-color);
+}
+
+.sin-pedidos {
+    margin-top: 6rem;
+    text-align: center;
+}
+
+.texto-sin-pedidos {
+    margin-top: 1.5rem;
+}
