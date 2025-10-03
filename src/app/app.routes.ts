@@ -104,6 +104,10 @@ export const routes: Routes = [
                 path: 'simon',
                 loadComponent: () => import('./components/juegos/simon/simon.component').then(m => m.SimonComponent),
             },
+            {
+                path: 'ahorcado',
+                loadComponent: () => import('./components/juegos/ahorcado/ahorcado.component').then(m => m.AhorcadoComponent),
+            },
 		],
 	},
 

@@ -1,12 +1,29 @@
-<ion-content class="ion-padding">
+
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button (click)="volverAlSelector()" color="secondary">
+                <span class="material-icons">arrow_back</span>
+                Volver
+            </ion-button>
+            
+        </ion-buttons>
+        
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
 	<div class="container">
 		<!-- Panel de información -->
-		<div class="header-interno">
-			<h1 class="titulo-juego">💣 Busca Minas</h1>
-			<ion-button fill="clear" color="secondary" (click)="volverAlSelector()" class="btn-volver">
-				<span class="material-icons">arrow_back</span>
-			</ion-button>
-		</div>
+         <div class="titulo">
+            <div class="titulo-2">
+                <h1 class="titulo-juego">Busca Minas</h1>
+                <div>
+                    ¡Ganá en tu primer intento <br> para obtener el descuento!
+                </div>
+            </div>
+        </div>
+		
 		<div class="info-panel">
 			<div class="info-item">
 				<span class="material-icons">military_tech</span>

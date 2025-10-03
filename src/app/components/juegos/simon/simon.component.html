@@ -3,10 +3,11 @@
         <ion-buttons slot="start">
             <ion-button (click)="volverAlSelector()" color="secondary">
                 <span class="material-icons">arrow_back</span>
+                Volver
             </ion-button>
             
         </ion-buttons>
-        <ion-title class="titulo-simon">Simon</ion-title>
+        
     </ion-toolbar>
 </ion-header>
 <ion-content>
@@ -15,7 +16,8 @@
         <div class="content">
             <div class="titulo">
                 <div class="titulo-2">
-                    <h3>Ronda :{{secuencia.length}}/10</h3>
+                    <h1 class="titulo-juego">Simon</h1>
+                    <h3>Ronda :{{secuencia.length >= 10 ? 10 : secuencia.length}}/10</h3>
                     <div>
                         ¡Gana las 10 rondas en tu primer intento <br> para obtener el descuento!
                     </div>

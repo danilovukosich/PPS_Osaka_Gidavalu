@@ -2,7 +2,10 @@ ion-content{
     text-align: center;
 }
 
-
+.titulo-juego{
+    font-family: var(--ion-font-family-heading);
+    font-size: 34px;
+}
 
 .titulo-simon{
     font-size: x-large;
@@ -17,12 +20,12 @@ ion-content{
     background-position: center; // centra la imagen
     display: flex;
     justify-content: center;
-    align-items: center;
     text-align: center;
 
 }
 
 .titulo {
+    width: 100%;
     padding: 1.5%;
     border: 5px, solid var(--ion-color-primary);
     border-radius: 15px;
