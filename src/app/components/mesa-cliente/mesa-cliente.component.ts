@@ -188,7 +188,7 @@ export class MesaClienteComponent implements OnInit {
 				await this.chatService.mandarMensaje(mensaje);
 
 				const noti: Notificacion = {
-					titulo: `Consulta mesa nro. ${this.mesa[0].numeroMesa}`,
+					titulo: `Consulta mesa nro. ${this.mesa.numeroMesa}`,
 					contenido: this.mensaje,
 				};
 				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
