@@ -6,7 +6,7 @@ import { IonContent, IonButton, IonFab } from '@ionic/angular/standalone';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MesaService } from 'src/app/services/mesa-service';
-import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS } from 'src/app/constantes';
+import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS, TABLA_PEDIDOS } from 'src/app/constantes';
 import { ReservaService } from 'src/app/services/reserva-service';
 import { Mensaje } from 'src/app/models/mensaje';
 import { SpinnerService } from 'src/app/services/spinner-service';
@@ -80,6 +80,7 @@ export class MesaClienteComponent implements OnInit {
 			console.log('ID Mesa:', this.mesaId);
 		});
 	}
+
 	async ngOnInit() {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
 		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
@@ -94,7 +95,9 @@ export class MesaClienteComponent implements OnInit {
 			})
 			.catch(error => console.error(error));
 
-		console.log(this.pedidoCliente);
+		this.supabaseService.subscribeToChanges(async change => {
+			this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+		}, TABLA_PEDIDOS);
 	}
 	hacerModificarPedido() {
 		this.router.navigate([`/home/pedido-cliente/${this.mesaId}`]);
@@ -207,14 +210,11 @@ export class MesaClienteComponent implements OnInit {
 		this.modalChatAbierto = false;
 	}
 
+	jugarPorDescuentos() {
+		this.router.navigate(['home/selector']);
+	}
 
-    jugarPorDescuentos()
-    {
-        this.router.navigate(['home/selector']);
-    }
-
-    verEncuestas() 
-    {
-        this.router.navigate(['home/resultado-encuestas']);
-    }
+	verEncuestas() {
+		this.router.navigate(['home/resultado-encuestas']);
+	}
 }

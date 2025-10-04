@@ -61,10 +61,12 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoDeMesa(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId);
+		let pedidos = (await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId)).filter(
+			p => p.estado != EEstadoPedido.Finalizado
+		);
 
 		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
-		return pedido.estado != EEstadoPedido.Finalizado ? pedido : undefined;
+		return pedido;
 	}
 
 	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
