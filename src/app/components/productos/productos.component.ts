@@ -28,6 +28,7 @@ import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { chevronForward, chevronBack } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 
 interface Categoria {
 	id: string;
@@ -199,6 +200,11 @@ export class ProductosComponent implements OnInit {
 			console.log(this.productoForm.value);
 			this.productoForm.markAllAsTouched();
 			this.toast.danger('Por favor, revisá todos los campos');
+			try {
+				await Haptics.impact({ style: ImpactStyle.Medium });
+			} catch (hapticError) {
+				console.log('Vibration not available:', hapticError);
+			}
 			return;
 		}
 		try {

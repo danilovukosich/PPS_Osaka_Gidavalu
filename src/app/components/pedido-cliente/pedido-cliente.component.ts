@@ -33,6 +33,7 @@ import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -118,6 +119,22 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	async ionViewWillEnter() {
 		// Recargar pedido existente por si cambió (ej: se agregó propina)
 		await this.cargarPedidoExistente();
+	}
+
+	// Métodos helper para vibración más fuerte
+	private async vibracionFuerte() {
+		try {
+			await Haptics.notification({ type: NotificationType.Error });
+			setTimeout(async () => {
+				try {
+					await Haptics.impact({ style: ImpactStyle.Heavy });
+				} catch (error) {
+					console.log('Second vibration failed:', error);
+				}
+			}, 200);
+		} catch (hapticError) {
+			console.log('Vibration not available:', hapticError);
+		}
 	}
 
 	completarCantidadesSiCorresponde() {
@@ -212,9 +229,12 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 
 	async confirmarPedido() {
 		try {
-			if (Object.keys(this.cantidades).length == 0) this.toast.danger('Debes seleccionar por lo menos un producto!');
-			else if (this.pedidoExistente && this.sonIgualesCantidades(this.cantidades, this.cantidadesOriginales)) {
+			if (Object.keys(this.cantidades).length == 0) {
+				this.toast.danger('Debes seleccionar por lo menos un producto!');
+				await this.vibracionFuerte();
+			} else if (this.pedidoExistente && this.sonIgualesCantidades(this.cantidades, this.cantidadesOriginales)) {
 				this.toast.danger('Tu pedido estaba rechazado, debes modificar algo. ');
+				await this.vibracionFuerte();
 			} else {
 				this.spinner.show();
 				const comandasMap: { [sector: number]: Comanda } = {};
@@ -263,6 +283,7 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 			}
 		} catch (err: any) {
 			this.toast.danger(`Error al crear pedido: ${err.message}`);
+			await this.vibracionFuerte();
 		} finally {
 			this.spinner.hide();
 		}

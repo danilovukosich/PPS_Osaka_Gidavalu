@@ -8,6 +8,7 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { TABLA_PEDIDOS } from 'src/app/constantes';
 import { Pedido } from 'src/app/models/pedido';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 
 interface OpcionPropina {
 	calificacion: string;
@@ -65,6 +66,11 @@ export class PropinasComponent implements OnInit {
 			}
 		} catch (error: any) {
 			this.toast.danger(`Error al cargar el pedido: ${error.message}`);
+			try {
+				await Haptics.impact({ style: ImpactStyle.Medium });
+			} catch (hapticError) {
+				console.log('Vibration not available:', hapticError);
+			}
 			// Datos de ejemplo para desarrollo
 			this.pedido = {
 				id: this.pedidoId,
@@ -100,6 +106,11 @@ export class PropinasComponent implements OnInit {
 			}, 2000);
 		} catch (error: any) {
 			this.toast.danger(`Error al guardar la propina: ${error.message}`);
+			try {
+				await Haptics.impact({ style: ImpactStyle.Heavy });
+			} catch (hapticError) {
+				console.log('Vibration not available:', hapticError);
+			}
 			this.seleccionando = false;
 		} finally {
 			this.spinner.hide();
