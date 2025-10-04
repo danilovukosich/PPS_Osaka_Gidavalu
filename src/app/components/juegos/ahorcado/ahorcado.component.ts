@@ -79,6 +79,7 @@ export class AhorcadoComponent implements OnInit {
 	userId!: any;
 	reserva!: Reserva | null;
 	pedido!: Pedido | undefined;
+
 	ganoDescuento: boolean = false;
 
 	constructor(
@@ -93,6 +94,8 @@ export class AhorcadoComponent implements OnInit {
 	}
 
 	async ngOnInit() {
+		console.log('ENTRANDO ON INIT');
+
 		await this.authService
 			.getUsuarioActual()
 			.then(({ data: { user } }) => {
@@ -107,6 +110,7 @@ export class AhorcadoComponent implements OnInit {
 		this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
 
 		console.log(this.pedido);
+		debugger;
 	}
 
 	iniciarJuego() {
@@ -141,17 +145,13 @@ export class AhorcadoComponent implements OnInit {
 			if (this.pedido?.descuento == null) {
 				//GANA DESCUENTO
 				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
-				setTimeout(() => {
-					this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
-				}, 5000);
-			} else {
-				this.GameOver();
-				this.puntos = 0;
-				this.perdio = true;
-				setTimeout(() => {
-					this.reiniciarJuego();
-				}, 5000);
 			}
+			this.GameOver();
+			this.puntos = 0;
+			this.perdio = true;
+			setTimeout(() => {
+				this.reiniciarJuego();
+			}, 5000);
 		}
 
 		if (!this.palabraOculta.includes('_')) {
@@ -162,6 +162,9 @@ export class AhorcadoComponent implements OnInit {
 				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 15);
 				this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
 				this.ganoDescuento = true;
+				setTimeout(() => {
+					this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
+				}, 5000);
 			} else {
 				this.gano = true;
 			}

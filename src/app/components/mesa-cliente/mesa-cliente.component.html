@@ -11,7 +11,7 @@
 				<p><strong>ID:</strong> {{ pedidoCliente?.id }}</p>
 				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
 				<p><strong>Importe:</strong> ${{ pedidoCliente?.monto ?? 0 | number : '1.2-2' }}</p>
-				<p><strong>Descuento obtenido:</strong> %{{ pedidoCliente?.descuento ?? 0 }}</p>
+				<p><strong>Descuento obtenido:</strong> {{ pedidoCliente?.descuento ?? 0 }}%</p>
 				<p><strong>Propina:</strong> {{ pedidoCliente?.propina ?? 0 }}%</p>
 				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
 				<p><strong>Monto final:</strong> ${{ obtenerMontoFinal() | number : '1.2-2' }}</p>
@@ -70,7 +70,7 @@
 		</section>
 	</div>
 
-	@if (pedidoExiste()) {
+	@if (pedidoExiste() && puedeJugar()) {
 	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
 		<ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
 			<span class="material-symbols-outlined">percent_discount</span>

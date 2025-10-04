@@ -242,4 +242,9 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		const montoPropina = montoConDescuento * ((this.pedidoCliente!.propina ?? 0) / 100);
 		return montoConDescuento + montoPropina;
 	}
+	puedeJugar() {
+		const estados = [EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion, EEstadoPedido.PendienteEntrega, EEstadoPedido.Entregado];
+		console.log(estados.includes(this.pedidoCliente!.estado));
+		return estados.includes(this.pedidoCliente!.estado);
+	}
 }

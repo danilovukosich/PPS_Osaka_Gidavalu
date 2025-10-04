@@ -273,13 +273,15 @@ export class BuscaMinasComponent implements OnDestroy {
 
 		if (ganaste) {
 			this.reproducirSonido('win');
-			this.mensajeFinal.set('🎉 ¡Ganaste! Todos los campos seguros fueron revelados.');
 			if (this.pedido?.descuento == null) {
 				//GANA DESCUENTO
 				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 10);
+				this.mensajeFinal.set('¡Ganaste! Obtuviste un 10% de descuento.');
 				setTimeout(() => {
 					this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
 				}, 5000);
+			} else {
+				this.mensajeFinal.set('🎉 ¡Ganaste! Todos los campos seguros fueron revelados.');
 			}
 
 			const tiempoFinal = this.tiempo();
@@ -288,9 +290,11 @@ export class BuscaMinasComponent implements OnDestroy {
 				//PERDE DESCUENTO
 				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
 				this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+				this.mensajeFinal.set('💥 ¡Perdiste! Ya no podés conseguir el descuento. ');
+			} else {
+				this.mensajeFinal.set('💥 ¡Perdiste! Pisaste una mina. ');
 			}
 			this.reproducirSonido('boom-busca-minas');
-			this.mensajeFinal.set('💥 ¡Perdiste! Pisaste una mina.');
 		}
 	}
 }

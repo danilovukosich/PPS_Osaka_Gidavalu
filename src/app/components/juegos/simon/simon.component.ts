@@ -25,6 +25,9 @@ export class SimonComponent implements OnInit {
 	win!: boolean;
 	puntos!: number;
 
+	perdio!: boolean;
+	ganoDescuento: boolean = false;
+
 	userId!: any;
 	reserva!: Reserva | null;
 	pedido!: Pedido | undefined;
@@ -113,7 +116,11 @@ export class SimonComponent implements OnInit {
 				//Setear descuento si es null el campo descuento en pedido
 				if (this.pedido?.descuento == null) {
 					//GANA DESCUENTO
+					this.ganoDescuento = true;
 					await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 20);
+					setTimeout(() => {
+						this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
+					}, 5000);
 				}
 
 				this.flagJugando = false;
@@ -205,15 +212,15 @@ export class SimonComponent implements OnInit {
 			if (this.pedido?.descuento == null) {
 				//GANA DESCUENTO
 				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
-				setTimeout(() => {
-					this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
-				}, 5000);
-			} else {
-				this.GameOver();
-				this.flagJugando = false;
-				const audio = new Audio('../../../../assets/sounds/simon/lose.mp3'); //pierde
-				audio.play();
 			}
+			this.perdio = true;
+			this.GameOver();
+			this.flagJugando = false;
+			const audio = new Audio('../../../../assets/sounds/simon/lose.mp3'); //pierde
+			audio.play();
+			setTimeout(() => {
+				this.perdio = false;
+			}, 5000);
 		}
 	}
 
