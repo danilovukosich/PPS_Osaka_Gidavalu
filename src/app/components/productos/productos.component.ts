@@ -69,6 +69,7 @@ export class ProductosComponent implements OnInit {
 	ETipoProducto = ETipoProducto;
 	EPerfilEmpleado = EPerfilEmpleado;
 	swiperModules = [IonicSlides];
+	perfilEmpleado: EPerfilEmpleado | undefined;
 
 	// Variable para controlar qué segmento está activo
 	protected segmentoActivo: string = 'comidas';
@@ -106,7 +107,7 @@ export class ProductosComponent implements OnInit {
 			this.spinner.show();
 			this.productos = await this.productosService.obtenerTodosProductos();
 
-			const perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
 			this.categorias = [
 				{ id: 'comidas', label: 'Comidas', productos: this.comidas },
 				{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
@@ -114,7 +115,7 @@ export class ProductosComponent implements OnInit {
 			];
 			const tipoProductoControl = this.productoForm.get('tipoProducto');
 
-			if (perfilEmpleado === EPerfilEmpleado.Bartender) {
+			if (this.perfilEmpleado === EPerfilEmpleado.Bartender) {
 				tipoProductoControl?.setValue(ETipoProducto.Bebida);
 
 				tipoProductoControl?.clearValidators();

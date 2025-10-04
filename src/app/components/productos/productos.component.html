@@ -126,7 +126,7 @@
 								} @if(productoForm.get('tiempoElaboracion')?.errors?.['min'] &&
 								productoForm.get('tiempoElaboracion')?.touched) {
 								<div class="text-danger">El tiempo de elaboración debe ser mayor o igual a 1</div>
-								}
+								} @if (perfilEmpleado != EPerfilEmpleado.Bartender) {
 
 								<ion-item class="custom-item">
 									<ion-select
@@ -141,7 +141,7 @@
 								</ion-item>
 								@if(productoForm.get('tipoProducto')?.invalid && productoForm.get('tipoProducto')?.touched) {
 								<div class="text-danger">Tipo de producto inválido</div>
-								}
+								} }
 
 								<div class="camera ion-text-center">
 									<div class="image-preview-container">
