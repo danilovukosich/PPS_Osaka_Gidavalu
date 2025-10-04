@@ -8,11 +8,15 @@ import {
 	IonCol,
 	IonCardContent,
 	IonButton,
+	IonSegment,
+	IonSegmentButton,
+	IonLabel,
 } from '@ionic/angular/standalone';
 import { IonicSlides } from '@ionic/angular';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Producto } from 'src/app/models/Producto';
 import { ProductosService } from 'src/app/services/productos-service';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
@@ -40,7 +44,22 @@ interface Categoria {
 	templateUrl: './pedido-cliente.component.html',
 	styleUrls: ['./pedido-cliente.component.scss'],
 	standalone: true,
-	imports: [IonContent, IonRow, IonCard, IonCardHeader, IonCardTitle, IonGrid, IonCol, IonCardContent, IonButton, DecimalPipe],
+	imports: [
+		IonLabel,
+		IonSegmentButton,
+		IonSegment,
+		IonContent,
+		IonRow,
+		IonCard,
+		IonCardHeader,
+		IonCardTitle,
+		IonGrid,
+		IonCol,
+		IonCardContent,
+		IonButton,
+		DecimalPipe,
+		FormsModule,
+	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class PedidoClienteComponent implements OnInit {
@@ -52,6 +71,9 @@ export class PedidoClienteComponent implements OnInit {
 	protected cantidadesOriginales: {
 		[productoId: string]: { producto: Producto; cantidad: number };
 	} = {};
+
+	// Variable para controlar qué segmento está activo
+	protected segmentoActivo: string = 'comidas';
 
 	categorias: Categoria[] = [
 		{ id: 'comidas', label: 'Comidas', productos: [] },
@@ -142,6 +164,25 @@ export class PedidoClienteComponent implements OnInit {
 
 	get postres() {
 		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
+	}
+
+	// Método para manejar el cambio de segmento
+	onSegmentChange(event: any) {
+		this.segmentoActivo = event.detail.value;
+	}
+
+	// Método para obtener productos de la categoría activa
+	get productosActivos() {
+		switch (this.segmentoActivo) {
+			case 'comidas':
+				return this.comidas;
+			case 'bebidas':
+				return this.bebidas;
+			case 'postres':
+				return this.postres;
+			default:
+				return [];
+		}
 	}
 
 	async confirmarPedido() {
