@@ -4,6 +4,7 @@ import { IonModal, IonHeader, IonToolbar } from '@ionic/angular/standalone';
 import { EEstadoReserva } from './../../enums/EEstadoReserva';
 import { IonContent, IonButton, IonFab } from '@ionic/angular/standalone';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MesaService } from 'src/app/services/mesa-service';
 import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS, TABLA_PEDIDOS } from 'src/app/constantes';
@@ -44,7 +45,7 @@ import { PedidosService } from 'src/app/services/pedidos-service';
 		HorarioReservaPipe,
 	],
 })
-export class MesaClienteComponent implements OnInit {
+export class MesaClienteComponent implements OnInit, ViewWillEnter {
 	mesaId!: any;
 	mesa!: any;
 	pedidoCliente: Pedido | undefined;
@@ -83,7 +84,7 @@ export class MesaClienteComponent implements OnInit {
 
 	async ngOnInit() {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
-		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+		await this.cargarPedidoCliente();
 		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
 		await this.authService
 			.getUsuarioActual()
@@ -99,6 +100,17 @@ export class MesaClienteComponent implements OnInit {
 			this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
 		}, TABLA_PEDIDOS);
 	}
+
+	async cargarPedidoCliente() {
+		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+	}
+
+	async ionViewWillEnter() {
+		// Recargar el pedido cada vez que el usuario entra a esta vista
+		// Esto asegura que los datos estén actualizados después de agregar propina
+		await this.cargarPedidoCliente();
+	}
+
 	hacerModificarPedido() {
 		this.router.navigate([`/home/pedido-cliente/${this.mesaId}`]);
 	}
@@ -127,6 +139,13 @@ export class MesaClienteComponent implements OnInit {
 		} finally {
 			this.spinnerService.hide();
 		}
+	}
+
+	onAgregarPropina(pedido: Pedido) {
+		// Navegar al componente de propinas pasando el ID del pedido y la mesa
+		this.router.navigate([`/home/propinas/${pedido.id}`], {
+			queryParams: { mesaId: this.mesaId },
+		});
 	}
 
 	async onPedirCuenta(pedido: Pedido) {
@@ -219,6 +238,8 @@ export class MesaClienteComponent implements OnInit {
 	}
 
 	obtenerMontoFinal() {
-		return this.pedidoCliente!.monto - this.pedidoCliente!.monto * ((this.pedidoCliente!.descuento ?? 0) / 100);
+		const montoConDescuento = this.pedidoCliente!.monto - this.pedidoCliente!.monto * ((this.pedidoCliente!.descuento ?? 0) / 100);
+		const montoPropina = montoConDescuento * ((this.pedidoCliente!.propina ?? 0) / 100);
+		return montoConDescuento + montoPropina;
 	}
 }

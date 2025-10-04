@@ -17,11 +17,12 @@
 
 				<ion-card-content>
 					<div class="texto"><strong>Mesa:</strong></div>
-					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
+					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto | number : '1.2-2' }}</div>
 					<div class="texto"><strong>Descuento obtenido:</strong> %{{ pedido?.descuento ?? 0 }}</div>
+					<div class="texto"><strong>Propina:</strong> {{ pedido?.propina ?? 0 }}%</div>
 					<div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
 					<p class="monto-final">
-						<strong>Monto final: ${{ obtenerMontoFinal(pedido) }}</strong>
+						<strong>Monto final: ${{ obtenerMontoFinal(pedido) | number : '1.2-2' }}</strong>
 					</p>
 
 					<div class="comandas">

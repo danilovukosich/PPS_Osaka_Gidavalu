@@ -1,5 +1,6 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonButton, IonCardSubtitle } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 import { TABLA_PEDIDOS } from 'src/app/constantes';
@@ -21,9 +22,9 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 	selector: 'app-pedidos-mozo',
 	templateUrl: './pedidos-mozo.component.html',
 	styleUrls: ['./pedidos-mozo.component.scss'],
-	imports: [IonButton, IonContent, IonCard, IonCardHeader, IonCardContent, ColorPedidoPorEstado, DatePipe],
+	imports: [IonButton, IonContent, IonCard, IonCardHeader, IonCardContent, ColorPedidoPorEstado, DatePipe, DecimalPipe],
 })
-export class PedidosMozoComponent implements OnInit {
+export class PedidosMozoComponent implements OnInit, ViewWillEnter {
 	pedidos: Pedido[] = [];
 	EEstadoPedido = EEstadoPedido;
 	ESectorPreparacion = ESectorPreparacion;
@@ -39,25 +40,29 @@ export class PedidosMozoComponent implements OnInit {
 	async ngOnInit() {
 		try {
 			this.spinner.show();
-			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([
-				EEstadoPedido.Pendiente,
-				EEstadoPedido.CuentaSolicitada,
-				EEstadoPedido.PendienteEntrega,
-				EEstadoPedido.PagoPendienteAprobacion,
-			]);
+			await this.cargarPedidos();
 			this.supabaseService.subscribeToChanges(async change => {
-				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([
-					EEstadoPedido.Pendiente,
-					EEstadoPedido.CuentaSolicitada,
-					EEstadoPedido.PendienteEntrega,
-					EEstadoPedido.PagoPendienteAprobacion,
-				]);
+				await this.cargarPedidos();
 			}, TABLA_PEDIDOS);
 			console.log(this.pedidos);
 		} catch (err: any) {
 		} finally {
 			this.spinner.hide();
 		}
+	}
+
+	async cargarPedidos() {
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([
+			EEstadoPedido.Pendiente,
+			EEstadoPedido.CuentaSolicitada,
+			EEstadoPedido.PendienteEntrega,
+			EEstadoPedido.PagoPendienteAprobacion,
+		]);
+	}
+
+	async ionViewWillEnter() {
+		// Recargar pedidos cada vez que el usuario entra a esta vista
+		await this.cargarPedidos();
 	}
 
 	async aprobarPedido(pedido: Pedido) {
@@ -163,6 +168,8 @@ export class PedidosMozoComponent implements OnInit {
 		await this.modificarEstadoPedido(pedido, EEstadoPedido.Entregado);
 	}
 	obtenerMontoFinal(pedido: Pedido) {
-		return pedido!.monto - pedido!.monto * ((pedido!.descuento ?? 0) / 100);
+		const montoConDescuento = pedido!.monto - pedido!.monto * ((pedido!.descuento ?? 0) / 100);
+		const montoPropina = montoConDescuento * ((pedido!.propina ?? 0) / 100);
+		return montoConDescuento + montoPropina;
 	}
 }
