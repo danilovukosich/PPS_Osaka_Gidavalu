@@ -249,7 +249,7 @@ export class ProductosComponent implements OnInit {
 
 	async takePicture(index: number) {
 		try {
-			const image = await this.photo.takePhoto();
+			const image = await this.photo.takeOrUploadPhoto();
 
 			if (!image) return;
 			this.imagenes.at(index).setValue(image);
