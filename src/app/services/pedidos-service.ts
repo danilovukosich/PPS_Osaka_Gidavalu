@@ -44,11 +44,14 @@ export class PedidosService {
 		);
 
 		await this.supabaseService.insertarMultiples(comandaProductos, TABLA_COMANDA_PRODUCTO);
-		const noti: Notificacion = {
-			titulo: `Nuevo pedido pendiente de aprobación`,
-			contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
-		};
-		this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+
+		// Notificación se envía desde el componente para tener más contexto específico
+		// const noti: Notificacion = {
+		// 	titulo: `Nuevo pedido pendiente de aprobación`,
+		// 	contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
+		// };
+		// this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+
 		return pedidoBd.id;
 	}
 
