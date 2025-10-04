@@ -58,7 +58,7 @@
 				</div>
 			</div>
 
-			@if (pedidoExiste() && pedidoCliente!.estado >= EEstadoPedido.Entregado) {
+			@if (pedidoExiste() && pedidoCliente!.estado >= EEstadoPedido.Entregado && esClienteRegistrado()) {
 			<div class="card-wrap">
 				<div class="card-4">
 					<div class="botones-4">
