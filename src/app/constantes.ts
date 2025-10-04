@@ -58,6 +58,7 @@ export const QUERY_PEDIDOS = `
   estado,
   descuento,
   created_at,
+  propina,
   reserva:reservaId (
     id,
     clienteId,

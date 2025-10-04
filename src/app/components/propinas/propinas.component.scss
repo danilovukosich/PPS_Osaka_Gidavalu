@@ -1,0 +1,192 @@
+.container {
+	padding: 1.5rem;
+	height: 100%;
+	background-image: url('../../../assets/images/fondo-app.png');
+	background-size: cover;
+	background-position: center;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.5rem;
+	max-width: 600px;
+	margin: 0 auto;
+}
+
+.titulo {
+	font-weight: 600;
+	text-align: center;
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
+	color: var(--ion-color-primary);
+}
+
+.pedido-info {
+	width: 100%;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+	ion-card-content {
+		font-size: 1.1rem;
+
+		p {
+			margin: 0.5rem 0;
+		}
+
+		.monto-base {
+			font-size: 1.2rem;
+			color: var(--ion-color-primary);
+			border-top: 1px solid var(--ion-color-light);
+			padding-top: 0.5rem;
+			margin-top: 1rem;
+		}
+	}
+}
+
+.opciones-propina {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+}
+
+.opcion-card {
+	border-radius: 16px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+	cursor: pointer;
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+	}
+
+	&.seleccionando {
+		opacity: 0.6;
+		cursor: not-allowed;
+
+		&:hover {
+			transform: none;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+		}
+	}
+
+	ion-card-content {
+		padding: 1.5rem;
+		text-align: center;
+	}
+}
+
+.opcion-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.emoji {
+	font-size: 3rem;
+	margin-bottom: 0.5rem;
+}
+
+.calificacion {
+	font-size: 1.3rem;
+	font-weight: 600;
+	color: var(--ion-color-dark);
+}
+
+.porcentaje {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--ion-color-primary);
+	margin: 0.5rem 0;
+}
+
+.monto-propina {
+	font-size: 1.4rem;
+	font-weight: 600;
+	color: var(--ion-color-secondary);
+	margin: 0.5rem 0;
+}
+
+.total-final {
+	margin-top: 1rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--ion-color-light);
+
+	small {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--ion-color-success);
+	}
+}
+
+.acciones {
+	width: 100%;
+	text-align: center;
+	margin-top: 1rem;
+
+	ion-button {
+		font-size: 1.1rem;
+	}
+}
+
+.loading {
+	text-align: center;
+	padding: 2rem;
+
+	p {
+		font-size: 1.2rem;
+		color: var(--ion-color-medium);
+	}
+}
+
+// Estilos específicos para las diferentes calificaciones
+.opcion-card:nth-child(1) {
+	background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+	border: 2px solid var(--ion-color-success);
+
+	.calificacion {
+		color: var(--ion-color-success);
+	}
+}
+
+.opcion-card:nth-child(2) {
+	background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+	border: 2px solid var(--ion-color-primary);
+
+	.calificacion {
+		color: var(--ion-color-primary);
+	}
+}
+
+.opcion-card:nth-child(3) {
+	background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+	border: 2px solid var(--ion-color-secondary);
+
+	.calificacion {
+		color: var(--ion-color-secondary);
+	}
+}
+
+.opcion-card:nth-child(4) {
+	background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+	border: 2px solid var(--ion-color-warning);
+
+	.calificacion {
+		color: var(--ion-color-warning);
+	}
+}
+
+.opcion-card:nth-child(5) {
+	background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+	border: 2px solid var(--ion-color-danger);
+
+	.calificacion {
+		color: var(--ion-color-danger);
+	}
+}

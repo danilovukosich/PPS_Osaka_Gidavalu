@@ -14,6 +14,7 @@ import {
 } from '@ionic/angular/standalone';
 import { IonicSlides } from '@ionic/angular';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -62,7 +63,7 @@ interface Categoria {
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class PedidoClienteComponent implements OnInit {
+export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	mesaId!: any;
 	protected cantidades: {
 		[productoId: string]: { producto: Producto; cantidad: number };
@@ -109,6 +110,16 @@ export class PedidoClienteComponent implements OnInit {
 		this.completarCantidadesSiCorresponde();
 	}
 
+	async cargarPedidoExistente() {
+		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
+		this.completarCantidadesSiCorresponde();
+	}
+
+	async ionViewWillEnter() {
+		// Recargar pedido existente por si cambió (ej: se agregó propina)
+		await this.cargarPedidoExistente();
+	}
+
 	completarCantidadesSiCorresponde() {
 		if (!this.pedidoExistente) return;
 
@@ -145,6 +156,20 @@ export class PedidoClienteComponent implements OnInit {
 
 	get importeTotal() {
 		return Object.values(this.cantidades).reduce((acc, item) => acc + item.producto.precio * item.cantidad, 0);
+	}
+
+	get importeTotalConPropina() {
+		const importeBase = this.importeTotal;
+
+		// Si hay un pedido existente con propina, calcular el total incluyendo propina
+		if (this.pedidoExistente && this.pedidoExistente.propina) {
+			const montoConDescuento = importeBase - importeBase * ((this.pedidoExistente.descuento ?? 0) / 100);
+			const montoPropina = montoConDescuento * (this.pedidoExistente.propina / 100);
+			return montoConDescuento + montoPropina;
+		}
+
+		// Si no hay pedido existente o no tiene propina, devolver solo el importe base
+		return importeBase;
 	}
 
 	get cantidadTotal() {
