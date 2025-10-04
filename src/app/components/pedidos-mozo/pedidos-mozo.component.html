@@ -4,81 +4,70 @@
 			<h1 class="titulo">Pedidos pendientes</h1>
 
 			@for (pedido of pedidos; track pedido.id) {
-                <ion-card class="pedido-card" [appColorPedidoPorEstado]="pedido.estado">
-                    <ion-card-header>
-                        <div class="header-info">
-                            <div class="mesa">Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin asignar' }}</div>
-                            <div class="estado">
-                                {{ EEstadoPedido[pedido.estado] }}
-                            </div>
-                        </div>
-                    </ion-card-header>
+			<ion-card class="pedido-card" [appColorPedidoPorEstado]="pedido.estado">
+				<ion-card-header>
+					<div class="header-info">
+						<div class="mesa">Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin asignar' }}</div>
+						<div class="estado">
+							{{ EEstadoPedido[pedido.estado] }}
+						</div>
+						<div>{{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }}</div>
+					</div>
+				</ion-card-header>
 
-                    <ion-card-content>
-                        <div class="texto"><strong>Mesa:</strong></div>
-                        <div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
-                        <div class="texto"><strong>Descuento obtenido:</strong> 
-                            %{{ pedido?.descuento ?? 0 }}
-                        </div>
-                        <div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
+				<ion-card-content>
+					<div class="texto"><strong>Mesa:</strong></div>
+					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
+					<div class="texto"><strong>Descuento obtenido:</strong> %{{ pedido?.descuento ?? 0 }}</div>
+					<div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
+					<p><strong>Monto final:</strong> ${{ obtenerMontoFinal(pedido) }}</p>
 
-                        <div class="comandas">
-                            @for (comanda of pedido.comandas; track comanda.id) {
-                            <div class="comanda">
-                                <h3>Sector: {{ ESectorPreparacion[comanda.sectorPreparacion] }}</h3>
-                                <ul>
-                                    @for (prod of comanda.productos; track prod.id) {
-                                    <li>{{ prod.cantidad }}x {{ prod.producto?.nombre }} - ${{ prod.producto?.precio }}</li>
-                                    }
-                                </ul>
-                            </div>
-                            }
-                        </div>
+					<div class="comandas">
+						@for (comanda of pedido.comandas; track comanda.id) {
+						<div class="comanda">
+							<h3>Sector: {{ ESectorPreparacion[comanda.sectorPreparacion] }}</h3>
+							<ul>
+								@for (prod of comanda.productos; track prod.id) {
+								<li>{{ prod.cantidad }}x {{ prod.producto?.nombre }} - ${{ prod.producto?.precio }}</li>
+								}
+							</ul>
+						</div>
+						}
+					</div>
 
-                        @switch (pedido.estado) { @case (EEstadoPedido.Pendiente) {
-                        <div class="acciones">
-                            <ion-button color="success" (click)="aprobarPedido(pedido)">Aprobar</ion-button>
-                            <ion-button color="danger" (click)="rechazarPedido(pedido)">Rechazar</ion-button>
-                        </div>
-                        } @case (EEstadoPedido.PendienteEntrega) {
-                        <div class="acciones">
-                            <ion-button color="primary" (click)="entregarPedido(pedido)">Entregar pedido</ion-button>
-                        </div>
-                        } @case (EEstadoPedido.CuentaSolicitada) {
-                        <div class="acciones">
-                            <ion-button color="tertiary" (click)="llevarCuenta(pedido)">Llevar cuenta</ion-button>
-                        </div>
-                        } @case (EEstadoPedido.PagoPendienteAprobacion) {
-                        <div class="acciones">
-                            <ion-button color="success" (click)="confirmarPago(pedido)">Confirmar pago</ion-button>
-                        </div>
-                        } @default {
-                        <div class="texto">Sin acciones disponibles</div>
-                        } }
-                    </ion-card-content>
-                </ion-card>
+					@switch (pedido.estado) { @case (EEstadoPedido.Pendiente) {
+					<div class="acciones">
+						<ion-button color="success" (click)="aprobarPedido(pedido)">Aprobar</ion-button>
+						<ion-button color="danger" (click)="rechazarPedido(pedido)">Rechazar</ion-button>
+					</div>
+					} @case (EEstadoPedido.PendienteEntrega) {
+					<div class="acciones">
+						<ion-button color="primary" (click)="entregarPedido(pedido)">Entregar pedido</ion-button>
+					</div>
+					} @case (EEstadoPedido.CuentaSolicitada) {
+					<div class="acciones">
+						<ion-button color="tertiary" (click)="llevarCuenta(pedido)">Llevar cuenta</ion-button>
+					</div>
+					} @case (EEstadoPedido.PagoPendienteAprobacion) {
+					<div class="acciones">
+						<ion-button color="success" (click)="confirmarPago(pedido)">Confirmar pago</ion-button>
+					</div>
+					} @default {
+					<div class="texto">Sin acciones disponibles</div>
+					} }
+				</ion-card-content>
+			</ion-card>
+			} @if (pedidos.length==0) {
+			<section class="sin-pedidos">
+				<div>
+					<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
+
+					<div>
+						<div class="texto-sin-pedidos">No hay pedidos por el momento...</div>
+					</div>
+				</div>
+			</section>
 			}
-            @if (pedidos.length>=0)
-            {
-                <section class="sin-pedidos">
-                    <div>
-
-                        <img class="imagen"
-                            src="assets/images/question.png"
-                            alt="descripcion"
-                            width="280"
-                        />
-
-                        <div>
-                            
-                            <div class="texto-sin-pedidos">
-                                No hay pedidos por el momento...
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-            }
 		</div>
 	</div>
 </ion-content>

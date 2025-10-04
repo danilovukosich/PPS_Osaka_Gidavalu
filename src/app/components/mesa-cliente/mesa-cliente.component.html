@@ -10,11 +10,10 @@
 				<h2 style="margin: 0 0 8px 0" class="ion-text-center">Su pedido</h2>
 				<p><strong>ID:</strong> {{ pedidoCliente?.id }}</p>
 				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
-				<p><strong>Monto:</strong> ${{ pedidoCliente?.monto }}</p>
-                <p><strong>Descuento obtenido:</strong> 
-                    %{{ pedidoCliente?.descuento ?? 0 }}
-                </p>
+				<p><strong>Importe:</strong> ${{ pedidoCliente?.monto }}</p>
+				<p><strong>Descuento obtenido:</strong> %{{ pedidoCliente?.descuento ?? 0 }}</p>
 				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
+				<p><strong>Monto final:</strong> ${{ obtenerMontoFinal() }}</p>
 
 				@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
 				<div class="ion-text-center" style="margin-top: 16px">
@@ -68,15 +67,14 @@
 		</section>
 	</div>
 
-    @if (pedidoExiste()) 
-    {
-        <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-            <ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
-                <span class="material-symbols-outlined">percent_discount</span>
-                <div class="texto-boton">Juegos</div>
-            </ion-button>
-        </ion-fab>
-    }
+	@if (pedidoExiste()) {
+	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+		<ion-button class="btn-wiggle" color="primary" shape="round" (click)="jugarPorDescuentos()">
+			<span class="material-symbols-outlined">percent_discount</span>
+			<div class="texto-boton">Juegos</div>
+		</ion-button>
+	</ion-fab>
+	}
 
 	<!-- CHAT -->
 	<ion-modal [isOpen]="modalChatAbierto">

@@ -217,4 +217,8 @@ export class MesaClienteComponent implements OnInit {
 	verEncuestas() {
 		this.router.navigate(['home/resultado-encuestas']);
 	}
+
+	obtenerMontoFinal() {
+		return this.pedidoCliente!.monto - this.pedidoCliente!.monto * ((this.pedidoCliente!.descuento ?? 0) / 100);
+	}
 }

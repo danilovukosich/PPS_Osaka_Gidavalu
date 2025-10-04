@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonButton, IonCardSubtitle } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
@@ -6,6 +7,7 @@ import { ColorPedidoPorEstado } from 'src/app/directives/color-pedido-por-estado
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
 import { EEstadoReserva } from 'src/app/enums/EEstadoReserva';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
 import { Notificacion } from 'src/app/models/notificacion';
 import { Pedido } from 'src/app/models/pedido';
@@ -19,7 +21,7 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 	selector: 'app-pedidos-mozo',
 	templateUrl: './pedidos-mozo.component.html',
 	styleUrls: ['./pedidos-mozo.component.scss'],
-	imports: [IonButton, IonContent, IonCard, IonCardHeader, IonCardContent, ColorPedidoPorEstado],
+	imports: [IonButton, IonContent, IonCard, IonCardHeader, IonCardContent, ColorPedidoPorEstado, DatePipe],
 })
 export class PedidosMozoComponent implements OnInit {
 	pedidos: Pedido[] = [];
@@ -150,7 +152,7 @@ export class PedidosMozoComponent implements OnInit {
 		const titulo = `Mesa ${pedido.reserva.mesa?.numeroMesa} liberada`;
 		const contenido = `El pago fue aprobado`;
 		const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
-		await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+		await this.notificacionesService.sendPushNotificationPorRoles(noti, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
 	}
 
 	async llevarCuenta(pedido: Pedido) {
@@ -159,5 +161,8 @@ export class PedidosMozoComponent implements OnInit {
 
 	async entregarPedido(pedido: Pedido) {
 		await this.modificarEstadoPedido(pedido, EEstadoPedido.Entregado);
+	}
+	obtenerMontoFinal(pedido: Pedido) {
+		return pedido!.monto - pedido!.monto * ((pedido!.descuento ?? 0) / 100);
 	}
 }

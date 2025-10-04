@@ -57,6 +57,7 @@ export const QUERY_PEDIDOS = `
   monto,
   estado,
   descuento,
+  created_at,
   reserva:reservaId (
     id,
     clienteId,
