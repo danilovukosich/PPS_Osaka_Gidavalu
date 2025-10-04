@@ -22,8 +22,10 @@ import { HorarioReservaPipe } from 'src/app/pipes/horario-reserva-pipe';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { Pedido } from 'src/app/models/pedido';
 import { PedidosService } from 'src/app/services/pedidos-service';
+import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 
 @Component({
 	selector: 'app-mesa-cliente',
@@ -50,6 +52,8 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 	mesa!: any;
 	pedidoCliente: Pedido | undefined;
 	EEstadoPedido = EEstadoPedido;
+	ERolUsuario = ERolUsuario;
+	rolUsuario: ERolUsuario | null | undefined = null;
 
 	EEstadoReserva = EEstadoReserva;
 	EPerfilEmpleado = EPerfilEmpleado;
@@ -74,7 +78,8 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		private supabaseService: SupabaseService,
 		private notificacionesService: NotificacionesService,
 		private pedidoService: PedidosService,
-		private router: Router
+		private router: Router,
+		private rolPerfilService: RolPerfilService
 	) {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
@@ -86,6 +91,10 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
 		await this.cargarPedidoCliente();
 		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+
+		// Obtener rol del usuario
+		this.rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
+
 		await this.authService
 			.getUsuarioActual()
 			.then(({ data: { user } }) => {
@@ -109,6 +118,10 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		// Recargar el pedido cada vez que el usuario entra a esta vista
 		// Esto asegura que los datos estén actualizados después de agregar propina
 		await this.cargarPedidoCliente();
+	}
+
+	esClienteRegistrado(): boolean {
+		return this.rolUsuario === ERolUsuario.ClienteRegistrado;
 	}
 
 	hacerModificarPedido() {
