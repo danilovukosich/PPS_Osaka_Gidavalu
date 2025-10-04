@@ -64,7 +64,7 @@
 <ion-fab slot="fixed" vertical="bottom" horizontal="center">
 	<ion-button color="primary" shape="round" (click)="confirmarPedido()">
 		<div class="texto-boton">
-			{{ cantidadTotal }} productos - ${{ importeTotal }} <br />
+			<strong>{{ cantidadTotal }} productos - ${{ importeTotal }}</strong> <br />
 			@if (tiempoTotal > 0) {
 			<small>Tiempo: {{ tiempoTotal }} min</small>
 			}

@@ -1,27 +1,27 @@
 .container {
-    padding: 1.5rem;
-    height: 100%;
-    background-image: url("../../../assets/images/fondo-app.png");
-    background-size: cover; // ajusta la imagen al contenedor
-    background-position: center; // centra la imagen
-    text-align: center;
+	padding: 1.5rem;
+	height: 100%;
+	background-image: url('../../../assets/images/fondo-app.png');
+	background-size: cover; // ajusta la imagen al contenedor
+	background-position: center; // centra la imagen
+	text-align: center;
 }
 
 .content {
 	display: flex;
 	flex-direction: column;
-    justify-content: center;
-    align-items: center;
+	justify-content: center;
+	align-items: center;
 	gap: 5rem;
 }
 
-.sin-pedidos{
-    margin-top: 4rem;
-    text-align: center;
+.sin-pedidos {
+	margin-top: 4rem;
+	text-align: center;
 }
 
-.texto-sin-pedidos{
-    margin-top: 1.5rem;
+.texto-sin-pedidos {
+	margin-top: 1.5rem;
 }
 
 h1 {
@@ -47,10 +47,20 @@ h1 {
 .texto {
 	display: flex;
 	gap: 0.5rem;
+	font-size: 1.1rem;
+	margin: 0.5rem 0;
+}
+
+// Estilo especial para el monto final
+.monto-final {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--ion-color-primary);
+	margin: 1rem 0;
 }
 
 ion-card-content {
-	font-size: medium;
+	font-size: 1.1rem;
 }
 .pedido-card {
 	border-radius: 12px;
@@ -64,8 +74,9 @@ ion-card-content {
 
 .comanda h3 {
 	margin: 0.5rem 0;
-	font-size: 1rem;
+	font-size: 1.2rem;
 	color: var(--ion-color-primary);
+	font-weight: 600;
 }
 
 .comanda ul {
@@ -76,14 +87,13 @@ ion-card-content {
 
 .comanda li {
 	margin-bottom: 0.3rem;
+	font-size: 1.1rem;
 }
-
-
 
 .header-info {
 	display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+	flex-direction: column;
+	gap: 0.5rem;
 	justify-content: space-between;
 	align-items: center;
 	width: 100%;

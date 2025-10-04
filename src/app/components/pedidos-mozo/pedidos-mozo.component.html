@@ -20,7 +20,9 @@
 					<div class="texto"><strong>Monto:</strong> ${{ pedido.monto }}</div>
 					<div class="texto"><strong>Descuento obtenido:</strong> %{{ pedido?.descuento ?? 0 }}</div>
 					<div class="texto"><strong>Tiempo elaboración:</strong> {{ pedido.tiempoElaboracion }} min</div>
-					<p><strong>Monto final:</strong> ${{ obtenerMontoFinal(pedido) }}</p>
+					<p class="monto-final">
+						<strong>Monto final: ${{ obtenerMontoFinal(pedido) }}</strong>
+					</p>
 
 					<div class="comandas">
 						@for (comanda of pedido.comandas; track comanda.id) {
