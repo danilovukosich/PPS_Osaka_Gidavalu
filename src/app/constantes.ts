@@ -95,6 +95,48 @@ export const QUERY_PEDIDOS = `
   )
 `;
 
+export const QUERY_PEDIDOS_2 = `
+  id,
+  tiempoElaboracion,
+  monto,
+  estado,
+  descuento,
+  created_at,
+  propina,
+  reserva:reservaId (
+    id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )
+  ),
+  comandas:comandas (
+    id,
+    sectorPreparacion,
+	estado,
+    productos:comandaProducto (
+      id,
+      cantidad,
+      producto:productoId (
+        id,
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto,
+        imagenes:imagenesProductos (
+          id,
+          urlImagen
+        )
+      )
+    )
+  )
+`;
+
 export const QUERY_RESERVA = `
 id,
     clienteId,

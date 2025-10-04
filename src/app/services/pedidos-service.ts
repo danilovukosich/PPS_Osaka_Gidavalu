@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Pedido } from '../models/pedido';
 import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
-import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import { QUERY_PEDIDOS, QUERY_PEDIDOS_2, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 import { Comanda } from '../models/comanda';
 import { Notificacion } from '../models/notificacion';
@@ -56,7 +56,7 @@ export class PedidosService {
 	}
 
 	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
-		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS_2, TABLA_PEDIDOS, 'estado', estados);
 	}
 
 	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {

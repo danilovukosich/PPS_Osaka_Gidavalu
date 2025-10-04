@@ -41,6 +41,7 @@ import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { chevronForward, chevronBack } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 interface Categoria {
 	id: string;
@@ -80,6 +81,7 @@ interface Categoria {
 		IonTextarea,
 		IonSelect,
 		IonSelectOption,
+		SpinnerComponent,
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

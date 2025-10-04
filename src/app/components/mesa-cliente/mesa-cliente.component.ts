@@ -26,6 +26,8 @@ import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { Pedido } from 'src/app/models/pedido';
 import { PedidosService } from 'src/app/services/pedidos-service';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
+import { QrService } from 'src/app/services/qr-service';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 @Component({
 	selector: 'app-mesa-cliente',
@@ -79,7 +81,8 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		private notificacionesService: NotificacionesService,
 		private pedidoService: PedidosService,
 		private router: Router,
-		private rolPerfilService: RolPerfilService
+		private rolPerfilService: RolPerfilService,
+		private qrService: QrService
 	) {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
@@ -100,6 +103,7 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 			.then(({ data: { user } }) => {
 				if (user) {
 					this.userId = user.id;
+					this.userRol = user.user_metadata['displayName'];
 					console.log(this.userId);
 				}
 			})
@@ -154,11 +158,42 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		}
 	}
 
-	onAgregarPropina(pedido: Pedido) {
-		// Navegar al componente de propinas pasando el ID del pedido y la mesa
-		this.router.navigate([`/home/propinas/${pedido.id}`], {
-			queryParams: { mesaId: this.mesaId },
-		});
+	private async vibracionFuerte() {
+		try {
+			await Haptics.notification({ type: NotificationType.Error });
+			setTimeout(async () => {
+				try {
+					await Haptics.impact({ style: ImpactStyle.Heavy });
+				} catch (error) {
+					console.log('Second vibration failed:', error);
+				}
+			}, 200);
+		} catch (hapticError) {
+			console.log('Vibration not available:', hapticError);
+		}
+	}
+
+	reservaActiva: any = false;
+	userRol: any;
+
+	async onAgregarPropina(pedido: Pedido) {
+		const rawValue = await this.qrService.scanQrRawValue();
+		if (rawValue == null) {
+			return;
+		}
+		const qrData = JSON.parse(rawValue);
+
+		try {
+			if (qrData.type == 'qr-propinas') {
+				this.router.navigate([`/home/propinas/${pedido.id}`], {
+					queryParams: { mesaId: this.mesaId },
+				});
+			} else {
+				this.toast.info('Este QR no es valido');
+			}
+		} catch (err: any) {
+			this.toast.danger(`Error ${err.message}! Valor del QR: ', ${qrData ?? 'nada'}`);
+		}
 	}
 
 	async onPedirCuenta(pedido: Pedido) {
