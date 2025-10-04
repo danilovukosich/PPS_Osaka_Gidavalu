@@ -59,32 +59,34 @@ export const QUERY_PEDIDOS = `
   descuento,
   created_at,
   propina,
-  reserva:reservaId (
+  reservaId,
+  reservas (
     id,
     clienteId,
     estado,
-    mesa:mesaId (
+    mesaId,
+    mesas (
       id,
       numeroMesa,
       cantidadComensales,
       tipoMesa
     )
   ),
-  comandas:comandas (
+  comandas (
     id,
     sectorPreparacion,
 	estado,
-    productos:comandaProducto (
+    comandaProducto (
       id,
       cantidad,
-      producto:productoId (
+      productos (
         id,
         nombre,
         descripcion,
         precio,
         tiempoElaboracion,
         tipoProducto,
-        imagenes:imagenesProductos (
+        imagenesProductos (
           id,
           urlImagen
         )

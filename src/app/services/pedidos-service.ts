@@ -64,11 +64,29 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoDeMesa(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = (await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId)).filter(
-			p => p.estado != EEstadoPedido.Finalizado
-		);
+		console.log(mesaId);
+
+		// Primero obtenemos las reservas de esa mesa
+		const reservas = await this.supabaseService.obtenerConFiltro('reservas', 'id', 'mesaId', mesaId);
+
+		if (reservas.length === 0) {
+			console.log('No hay reservas para esta mesa');
+			return undefined;
+		}
+
+		const reservaIds = reservas.map(r => r.id);
+
+		// Luego obtenemos los pedidos de esas reservas
+		let pedidos = await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'reservaId', reservaIds);
+
+		// Filtramos los pedidos que no estén finalizados
+		pedidos = pedidos.filter(p => p.estado != EEstadoPedido.Finalizado);
+
+		console.log(pedidos);
 
 		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
+		console.log(pedido);
+
 		return pedido;
 	}
 
