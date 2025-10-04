@@ -92,7 +92,7 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS, {
+		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS_2, {
 			estado: EEstadoPedido.Rechazado,
 			'reserva.mesaId': mesaId,
 		});
