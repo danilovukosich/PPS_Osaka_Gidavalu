@@ -237,6 +237,10 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		this.router.navigate(['home/resultado-encuestas']);
 	}
 
+	irAEncuestas() {
+		this.router.navigate(['home/form-encuestas']);
+	}
+
 	obtenerMontoFinal() {
 		const montoConDescuento = this.pedidoCliente!.monto - this.pedidoCliente!.monto * ((this.pedidoCliente!.descuento ?? 0) / 100);
 		const montoPropina = montoConDescuento * ((this.pedidoCliente!.propina ?? 0) / 100);
