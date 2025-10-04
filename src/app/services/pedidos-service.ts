@@ -78,6 +78,7 @@ export class PedidosService {
 
 		// Luego obtenemos los pedidos de esas reservas
 		let pedidos = await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'reservaId', reservaIds);
+		console.log(pedidos);
 
 		// Filtramos los pedidos que no estén finalizados
 		pedidos = pedidos.filter(p => p.estado != EEstadoPedido.Finalizado);
