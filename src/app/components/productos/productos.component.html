@@ -11,7 +11,6 @@
 		</ion-segment-button>
 	</ion-segment>
 
-	<!-- Contenido de los productos según el segmento activo -->
 	@for (producto of productosActivos; track $index) {
 	<ion-card>
 		<ion-card-header>
@@ -174,10 +173,10 @@
 						</ion-card-content>
 					</ion-card>
 				</section>
-				<ng-toast class="toast" />
-				<app-spinner></app-spinner>
 			</ion-content>
 		</ng-template>
+		<ng-toast class="toast" />
+		<app-spinner></app-spinner>
 	</ion-modal>
 
 	<ion-fab slot="fixed" vertical="bottom" horizontal="end">
