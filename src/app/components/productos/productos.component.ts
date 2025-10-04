@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import {
 	IonContent,
 	IonFab,
@@ -12,6 +12,9 @@ import {
 	IonGrid,
 	IonRow,
 	IonCol,
+	IonSegment,
+	IonSegmentButton,
+	IonLabel,
 } from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
@@ -37,6 +40,9 @@ interface Categoria {
 	templateUrl: './productos.component.html',
 	styleUrls: ['./productos.component.scss'],
 	imports: [
+		IonLabel,
+		IonSegmentButton,
+		IonSegment,
 		IonCol,
 		IonRow,
 		IonGrid,
@@ -49,6 +55,7 @@ interface Categoria {
 		IonContent,
 		IonModal,
 		ReactiveFormsModule,
+		FormsModule,
 		CommonModule,
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -62,6 +69,9 @@ export class ProductosComponent implements OnInit {
 	ETipoProducto = ETipoProducto;
 	EPerfilEmpleado = EPerfilEmpleado;
 	swiperModules = [IonicSlides];
+
+	// Variable para controlar qué segmento está activo
+	protected segmentoActivo: string = 'comidas';
 
 	protected categorias: Categoria[] = [
 		{ id: 'comidas', label: 'Comidas', productos: [] },
@@ -132,6 +142,26 @@ export class ProductosComponent implements OnInit {
 	get postres() {
 		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
 	}
+
+	// Método para manejar el cambio de segmento
+	onSegmentChange(event: any) {
+		this.segmentoActivo = event.detail.value;
+	}
+
+	// Método para obtener productos de la categoría activa
+	get productosActivos() {
+		switch (this.segmentoActivo) {
+			case 'comidas':
+				return this.comidas;
+			case 'bebidas':
+				return this.bebidas;
+			case 'postres':
+				return this.postres;
+			default:
+				return [];
+		}
+	}
+
 	cancel() {
 		this.resetForm();
 		this.modal.dismiss(null, 'cancel');
