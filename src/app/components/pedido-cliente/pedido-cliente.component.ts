@@ -106,7 +106,6 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 			{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
 			{ id: 'postres', label: 'Postres', productos: this.postres },
 		];
-		debugger;
 		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
 
 		this.completarCantidadesSiCorresponde();
