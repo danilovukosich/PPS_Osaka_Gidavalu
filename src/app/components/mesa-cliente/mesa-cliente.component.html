@@ -6,33 +6,47 @@
 
 		<section class="cards">
 			@if (pedidoExiste()) {
-			<div class="pedido-resumen" style="padding: 16px; background: #f9f9f9; border-radius: 8px; margin-bottom: 16px">
-				<h2 style="margin: 0 0 8px 0" class="ion-text-center">Su pedido</h2>
-				<p><strong>ID:</strong> {{ pedidoCliente?.id }}</p>
-				<p><strong>Estado:</strong> {{ EEstadoPedido[pedidoCliente!.estado] }}</p>
-				<p><strong>Importe:</strong> ${{ pedidoCliente?.monto ?? 0 | number : '1.2-2' }}</p>
-				<p><strong>Descuento obtenido:</strong> {{ pedidoCliente?.descuento ?? 0 }}%</p>
-				<p><strong>Propina:</strong> {{ pedidoCliente?.propina ?? 0 }}%</p>
-				<p><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</p>
-				<p><strong>Monto final:</strong> ${{ obtenerMontoFinal() | number : '1.2-2' }}</p>
+			<ion-card class="pedido-card">
+				<ion-card-header>
+					<div class="header-info">
+						<div class="mesa">Su pedido</div>
+						<div class="estado">
+							{{ EEstadoPedido[pedidoCliente!.estado] }}
+						</div>
+						<div class="fecha">{{ pedidoCliente?.created_at | date : 'dd/MM/yyyy HH:mm:ss' }}</div>
+					</div>
+				</ion-card-header>
 
-				@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
-				<div class="ion-text-center" style="margin-top: 16px">
-					<ion-button expand="block" color="primary" (click)="onModificarPedido(pedidoCliente!)"> Modificar pedido </ion-button>
-				</div>
-				} @case(EEstadoPedido.Entregado) {
-				<div class="ion-text-center" style="margin-top: 16px">
-					<ion-button expand="block" color="success" (click)="onPedirCuenta(pedidoCliente!)"> Pedir cuenta </ion-button>
-				</div>
-				} @case(EEstadoPedido.PendientePago) {
-				<div class="ion-text-center" style="margin-top: 16px">
-					<ion-button expand="block" color="secondary" (click)="onAgregarPropina(pedidoCliente!)" style="margin-bottom: 8px">
-						✨ Agregar propina
-					</ion-button>
-					<ion-button expand="block" color="warning" (click)="onPagarPedido(pedidoCliente!)"> Pagar </ion-button>
-				</div>
-				} }
-			</div>
+				<ion-card-content>
+					<div class="texto"><strong>ID:</strong> {{ pedidoCliente?.id }}</div>
+					<div class="texto"><strong>Importe:</strong> ${{ pedidoCliente?.monto ?? 0 | number : '1.2-2' }}</div>
+					<div class="texto"><strong>Descuento obtenido:</strong> {{ pedidoCliente?.descuento ?? 0 }}%</div>
+					<div class="texto"><strong>Propina:</strong> {{ pedidoCliente?.propina ?? 0 }}%</div>
+					<div class="texto"><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</div>
+					<p class="monto-final">
+						<strong>Monto final: ${{ obtenerMontoFinal() | number : '1.2-2' }}</strong>
+					</p>
+
+					@switch(pedidoCliente?.estado) { @case(EEstadoPedido.Rechazado) {
+					<div class="acciones">
+						<ion-button expand="block" color="primary" (click)="onModificarPedido(pedidoCliente!)">
+							Modificar pedido
+						</ion-button>
+					</div>
+					} @case(EEstadoPedido.Entregado) {
+					<div class="acciones">
+						<ion-button expand="block" color="success" (click)="onPedirCuenta(pedidoCliente!)"> Pedir cuenta </ion-button>
+					</div>
+					} @case(EEstadoPedido.PendientePago) {
+					<div class="acciones">
+						<ion-button expand="block" color="secondary" (click)="onAgregarPropina(pedidoCliente!)" style="margin-bottom: 8px">
+							✨ Agregar propina
+						</ion-button>
+						<ion-button expand="block" color="warning" (click)="onPagarPedido(pedidoCliente!)"> Pagar </ion-button>
+					</div>
+					} }
+				</ion-card-content>
+			</ion-card>
 			} @if(puedeCrearModificarPedido()) {
 
 			<div class="card-wrap">
