@@ -1,5 +1,5 @@
 import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
-import { IonButtons, IonTitle } from '@ionic/angular/standalone';
+import { IonButtons, IonTitle, IonCard, IonCardHeader, IonCardContent } from '@ionic/angular/standalone';
 import { IonModal, IonHeader, IonToolbar } from '@ionic/angular/standalone';
 import { EEstadoReserva } from './../../enums/EEstadoReserva';
 import { IonContent, IonButton, IonFab } from '@ionic/angular/standalone';
@@ -35,6 +35,9 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 	styleUrls: ['./mesa-cliente.component.scss'],
 	standalone: true,
 	imports: [
+		IonCardContent,
+		IonCardHeader,
+		IonCard,
 		IonFab,
 		IonButton,
 		IonContent,
