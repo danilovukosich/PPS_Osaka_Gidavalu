@@ -7,9 +7,7 @@
 		<ion-card>
 			<ion-card-header>
 				<ion-card-title> Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa' }} </ion-card-title>
-				<ion-card-subtitle>
-					{{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }}
-				</ion-card-subtitle>
+				<ion-card-subtitle> {{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }} </ion-card-subtitle>
 			</ion-card-header>
 
 			<ion-card-content>
@@ -38,32 +36,16 @@
 				</div>
 			</ion-card-content>
 		</ion-card>
+		} } } @if (pedidos.length==0) {
+		<section class="sin-pedidos">
+			<div>
+				<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
+
+				<div>
+					<div class="texto-sin-pedidos">No hay comandas por el momento...</div>
+				</div>
+			</div>
+		</section>
 		}
-    
-    
-    } }
-
-     @if (pedidos.length>=0)
-    {
-        <section class="sin-pedidos">
-            <div>
-
-                <img class="imagen"
-                    src="assets/images/question.png"
-                    alt="descripcion"
-                    width="280"
-                />
-
-                <div>
-                    
-                    <div class="texto-sin-pedidos">
-                        No hay comandas por el momento...
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    }
-
 	</div>
 </ion-content>

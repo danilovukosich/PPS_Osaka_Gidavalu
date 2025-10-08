@@ -1,0 +1,62 @@
+<ion-content>
+	<div class="container">
+		<div class="content">
+			<h1 class="titulo">¿Cómo fue tu experiencia?</h1>
+
+			@if (pedido) {
+			<!-- Información del pedido -->
+			<ion-card class="pedido-info">
+				<ion-card-header>
+					<ion-card-title>Resumen de tu pedido</ion-card-title>
+				</ion-card-header>
+				<ion-card-content>
+					<p><strong>Monto:</strong> ${{ pedido.monto | number : '1.2-2' }}</p>
+					@if (pedido.descuento && pedido.descuento > 0) {
+					<p><strong>Descuento:</strong> {{ pedido.descuento }}%</p>
+					}
+					<p class="monto-base"><strong>Subtotal:</strong> ${{ calcularMontoConDescuento() | number : '1.2-2' }}</p>
+				</ion-card-content>
+			</ion-card>
+
+			<!-- Opciones de propina -->
+			<div class="opciones-propina">
+				@for (opcion of opcionesPropina; track opcion.calificacion) {
+				<ion-card
+					class="opcion-card"
+					[class.seleccionando]="seleccionando"
+					(click)="seleccionarPropina(opcion)"
+					[disabled]="seleccionando"
+				>
+					<ion-card-content>
+						<div class="opcion-header">
+							<div class="emoji">{{ opcion.emoji }}</div>
+							<div class="calificacion">{{ opcion.calificacion }}</div>
+						</div>
+						<div class="porcentaje">{{ opcion.porcentaje }}%</div>
+						<div class="monto-propina">${{ calcularMontoPropina(opcion.porcentaje) | number : '1.2-2' }}</div>
+						@if (opcion.porcentaje > 0) {
+						<div class="total-final">
+							<small
+								>Total: ${{
+									calcularMontoConDescuento() + calcularMontoPropina(opcion.porcentaje) | number : '1.2-2'
+								}}</small
+							>
+						</div>
+						}
+					</ion-card-content>
+				</ion-card>
+				}
+			</div>
+
+			<!-- Botón para saltar propina -->
+			<div class="acciones">
+				<ion-button fill="clear" color="medium" (click)="volverAlOrigen()" [disabled]="seleccionando"> Saltar propina </ion-button>
+			</div>
+			} @if (!pedido) {
+			<div class="loading">
+				<p>Cargando información del pedido...</p>
+			</div>
+			}
+		</div>
+	</div>
+</ion-content>

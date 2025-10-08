@@ -1,7 +1,47 @@
 .container {
-    padding: 1.5rem;
-    height: 100%;
-    background-image: url("../../../assets/images/fondo-app.png");
-    background-size: cover; // ajusta la imagen al contenedor
-    background-position: center; // centra la imagen
+	padding: 1.5rem;
+	height: 100%;
+	background-image: url('../../../assets/images/fondo-app.png');
+	background-size: cover; // ajusta la imagen al contenedor
+	background-position: center; // centra la imagen
+}
+
+// Aumentar tamaño de textos generales
+ion-card-content {
+	font-size: 1.1rem;
+}
+
+ion-card-title {
+	font-size: 1.3rem;
+	font-weight: 600;
+}
+
+.descripcion {
+	font-size: 1rem;
+	margin: 1rem 0;
+}
+
+.info-row {
+	font-size: 1.1rem;
+}
+
+.info-precio {
+	font-weight: 600;
+	color: var(--ion-color-primary);
+}
+
+.cantidad-row {
+	font-size: 1.2rem;
+}
+
+// Estilos para el botón FAB con precio final más grande y en negrita
+.texto-boton {
+	font-size: 1.2rem;
+	font-weight: 600;
+	line-height: 1.3;
+
+	small {
+		font-size: 0.9rem;
+		font-weight: 400;
+	}
 }

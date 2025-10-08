@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Pedido } from '../models/pedido';
 import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
-import { QUERY_PEDIDOS, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import { QUERY_PEDIDOS, QUERY_PEDIDOS_2, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 import { Comanda } from '../models/comanda';
 import { Notificacion } from '../models/notificacion';
@@ -44,16 +44,19 @@ export class PedidosService {
 		);
 
 		await this.supabaseService.insertarMultiples(comandaProductos, TABLA_COMANDA_PRODUCTO);
-		const noti: Notificacion = {
-			titulo: `Nuevo pedido pendiente de aprobación`,
-			contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
-		};
-		this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+
+		// Notificación se envía desde el componente para tener más contexto específico
+		// const noti: Notificacion = {
+		// 	titulo: `Nuevo pedido pendiente de aprobación`,
+		// 	contenido: `Se creó un pedido para la mesa ${pedido.reserva.mesa!.numeroMesa}`,
+		// };
+		// this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+
 		return pedidoBd.id;
 	}
 
 	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
-		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS_2, TABLA_PEDIDOS, 'estado', estados);
 	}
 
 	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
@@ -61,14 +64,35 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoDeMesa(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = await this.supabaseService.obtenerConFiltro(TABLA_PEDIDOS, QUERY_PEDIDOS, 'reserva.mesaId', mesaId);
+		console.log(mesaId);
+
+		// Primero obtenemos las reservas de esa mesa
+		const reservas = await this.supabaseService.obtenerConFiltro('reservas', 'id', 'mesaId', mesaId);
+
+		if (reservas.length === 0) {
+			console.log('No hay reservas para esta mesa');
+			return undefined;
+		}
+
+		const reservaIds = reservas.map(r => r.id);
+
+		// Luego obtenemos los pedidos de esas reservas
+		let pedidos = await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'reservaId', reservaIds);
+		console.log(pedidos);
+
+		// Filtramos los pedidos que no estén finalizados
+		pedidos = pedidos.filter(p => p.estado != EEstadoPedido.Finalizado);
+
+		console.log(pedidos);
 
 		const pedido = pedidos.length > 0 ? pedidos[0] : undefined;
-		return pedido.estado != EEstadoPedido.Finalizado ? pedido : undefined;
+		console.log(pedido);
+
+		return pedido;
 	}
 
 	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS, {
+		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS_2, {
 			estado: EEstadoPedido.Rechazado,
 			'reserva.mesaId': mesaId,
 		});

@@ -8,11 +8,16 @@ import {
 	IonCol,
 	IonCardContent,
 	IonButton,
+	IonSegment,
+	IonSegmentButton,
+	IonLabel,
 } from '@ionic/angular/standalone';
 import { IonicSlides } from '@ionic/angular';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Producto } from 'src/app/models/Producto';
 import { ProductosService } from 'src/app/services/productos-service';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
@@ -28,6 +33,7 @@ import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -40,10 +46,25 @@ interface Categoria {
 	templateUrl: './pedido-cliente.component.html',
 	styleUrls: ['./pedido-cliente.component.scss'],
 	standalone: true,
-	imports: [IonContent, IonRow, IonCard, IonCardHeader, IonCardTitle, IonGrid, IonCol, IonCardContent, IonButton, DecimalPipe],
+	imports: [
+		IonLabel,
+		IonSegmentButton,
+		IonSegment,
+		IonContent,
+		IonRow,
+		IonCard,
+		IonCardHeader,
+		IonCardTitle,
+		IonGrid,
+		IonCol,
+		IonCardContent,
+		IonButton,
+		DecimalPipe,
+		FormsModule,
+	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class PedidoClienteComponent implements OnInit {
+export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	mesaId!: any;
 	protected cantidades: {
 		[productoId: string]: { producto: Producto; cantidad: number };
@@ -52,6 +73,9 @@ export class PedidoClienteComponent implements OnInit {
 	protected cantidadesOriginales: {
 		[productoId: string]: { producto: Producto; cantidad: number };
 	} = {};
+
+	// Variable para controlar qué segmento está activo
+	protected segmentoActivo: string = 'comidas';
 
 	categorias: Categoria[] = [
 		{ id: 'comidas', label: 'Comidas', productos: [] },
@@ -85,6 +109,32 @@ export class PedidoClienteComponent implements OnInit {
 		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
 
 		this.completarCantidadesSiCorresponde();
+	}
+
+	async cargarPedidoExistente() {
+		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
+		this.completarCantidadesSiCorresponde();
+	}
+
+	async ionViewWillEnter() {
+		// Recargar pedido existente por si cambió (ej: se agregó propina)
+		await this.cargarPedidoExistente();
+	}
+
+	// Métodos helper para vibración más fuerte
+	private async vibracionFuerte() {
+		try {
+			await Haptics.notification({ type: NotificationType.Error });
+			setTimeout(async () => {
+				try {
+					await Haptics.impact({ style: ImpactStyle.Heavy });
+				} catch (error) {
+					console.log('Second vibration failed:', error);
+				}
+			}, 200);
+		} catch (hapticError) {
+			console.log('Vibration not available:', hapticError);
+		}
 	}
 
 	completarCantidadesSiCorresponde() {
@@ -125,6 +175,20 @@ export class PedidoClienteComponent implements OnInit {
 		return Object.values(this.cantidades).reduce((acc, item) => acc + item.producto.precio * item.cantidad, 0);
 	}
 
+	get importeTotalConPropina() {
+		const importeBase = this.importeTotal;
+
+		// Si hay un pedido existente con propina, calcular el total incluyendo propina
+		if (this.pedidoExistente && this.pedidoExistente.propina) {
+			const montoConDescuento = importeBase - importeBase * ((this.pedidoExistente.descuento ?? 0) / 100);
+			const montoPropina = montoConDescuento * (this.pedidoExistente.propina / 100);
+			return montoConDescuento + montoPropina;
+		}
+
+		// Si no hay pedido existente o no tiene propina, devolver solo el importe base
+		return importeBase;
+	}
+
 	get cantidadTotal() {
 		return Object.values(this.cantidades).reduce((acc, item) => acc + item.cantidad, 0);
 	}
@@ -144,11 +208,33 @@ export class PedidoClienteComponent implements OnInit {
 		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
 	}
 
+	// Método para manejar el cambio de segmento
+	onSegmentChange(event: any) {
+		this.segmentoActivo = event.detail.value;
+	}
+
+	// Método para obtener productos de la categoría activa
+	get productosActivos() {
+		switch (this.segmentoActivo) {
+			case 'comidas':
+				return this.comidas;
+			case 'bebidas':
+				return this.bebidas;
+			case 'postres':
+				return this.postres;
+			default:
+				return [];
+		}
+	}
+
 	async confirmarPedido() {
 		try {
-			if (Object.keys(this.cantidades).length == 0) this.toast.danger('Debes seleccionar por lo menos un producto!');
-			else if (this.pedidoExistente && this.sonIgualesCantidades(this.cantidades, this.cantidadesOriginales)) {
+			if (Object.keys(this.cantidades).length == 0) {
+				this.toast.danger('Debes seleccionar por lo menos un producto!');
+				await this.vibracionFuerte();
+			} else if (this.pedidoExistente && this.sonIgualesCantidades(this.cantidades, this.cantidadesOriginales)) {
 				this.toast.danger('Tu pedido estaba rechazado, debes modificar algo. ');
+				await this.vibracionFuerte();
 			} else {
 				this.spinner.show();
 				const comandasMap: { [sector: number]: Comanda } = {};
@@ -197,6 +283,7 @@ export class PedidoClienteComponent implements OnInit {
 			}
 		} catch (err: any) {
 			this.toast.danger(`Error al crear pedido: ${err.message}`);
+			await this.vibracionFuerte();
 		} finally {
 			this.spinner.hide();
 		}

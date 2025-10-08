@@ -1,29 +1,26 @@
-
-
 <ion-content>
-    <div class="container">
-        <ion-header class="ion-no-border">
-            <ion-toolbar>
-                <ion-buttons slot="start">
-                    <ion-button (click)="volverAlSelector()" color="secondary">
-                        <span class="material-icons">arrow_back</span>
-                        Volver
-                    </ion-button>
-                    
-                </ion-buttons>
-                
-            </ion-toolbar>
-        </ion-header>
+	<div class="container">
+		<ion-header class="ion-no-border">
+			<ion-toolbar>
+				<ion-buttons slot="start">
+					<ion-button (click)="volverAlSelector()" color="secondary">
+						<span class="material-icons">arrow_back</span>
+						Volver
+					</ion-button>
+				</ion-buttons>
+			</ion-toolbar>
+		</ion-header>
 		<!-- Panel de información -->
-         <div class="titulo">
-            <div class="titulo-2">
-                <h1 class="titulo-juego">Busca Minas</h1>
-                <div>
-                    ¡Ganá en tu primer intento <br> para obtener el descuento!
-                </div>
-            </div>
-        </div>
-		
+		<div class="titulo">
+			<div class="titulo-2">
+				<h1 class="titulo-juego">Busca Minas</h1>
+				<div>
+					¡Ganá en tu primer intento <br />
+					para obtener el descuento!
+				</div>
+			</div>
+		</div>
+
 		<div class="info-panel">
 			<div class="info-item">
 				<span class="material-icons">military_tech</span>
@@ -84,7 +81,7 @@
 			[class.derrota]="mensajeFinal()?.includes('Perdiste')"
 		>
 			{{ mensajeFinal() }}
-			<ion-button color="primary" (click)="iniciarJuego()" class="btn-reiniciar"> Jugar de nuevo </ion-button>
+			<!-- <ion-button color="primary" (click)="iniciarJuego()" class="btn-reiniciar"> Jugar de nuevo </ion-button> -->
 		</div>
 	</div>
 </ion-content>

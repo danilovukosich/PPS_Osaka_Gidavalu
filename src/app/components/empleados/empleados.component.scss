@@ -15,7 +15,7 @@ ion-card {
 
 .contenido-principal {
 	height: 100%;
-	background-image: url("../../../assets/images/fondo-app.png");
+	background-image: url('../../../assets/images/fondo-app.png');
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
 }
@@ -23,7 +23,7 @@ ion-card {
 .modal-container {
 	height: 100%;
 	width: 100%;
-	background-image: url("../../../assets/images/fondo-app.png");
+	background-image: url('../../../assets/images/fondo-app.png');
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
 	padding-top: 5%;
@@ -91,4 +91,8 @@ ion-card {
 	object-fit: cover;
 	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 	margin-bottom: 10px;
+}
+
+.texto-boton-escaneo {
+	padding-left: 1rem;
 }
