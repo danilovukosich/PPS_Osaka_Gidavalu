@@ -11,7 +11,7 @@ import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
 import { Comanda } from 'src/app/models/comanda';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
 import { SupabaseService } from 'src/app/services/supabase-service';
-import { TABLA_PEDIDOS } from 'src/app/constantes';
+import { TABLA_COMANDAS, TABLA_PEDIDOS } from 'src/app/constantes';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { NgToastService } from 'ng-angular-popup';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
@@ -43,6 +43,10 @@ export class PedidosEmpleadosComponent implements OnInit {
 			this.supabaseService.subscribeToChanges(async (change: any) => {
 				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
 			}, TABLA_PEDIDOS);
+			this.supabaseService.subscribeToChanges(async (change: any) => {
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+			}, TABLA_COMANDAS);
+
 			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
 		} catch (error: any) {
 			this.toast.danger(`Error al obtener pedidos del empleado: ${error.message}`);
@@ -58,7 +62,7 @@ export class PedidosEmpleadosComponent implements OnInit {
 	async marcarPreparada(comanda: Comanda, pedidoDeComanda: Pedido) {
 		comanda.estado = EEstadoComanda.ParaRetirar;
 		await this.cambiarEstadoComanda(comanda, EEstadoComanda.ParaRetirar);
-
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
 		const todasParaRetirar = pedidoDeComanda.comandas
 			.filter(c => c.id != comanda.id)
 			.every(c => c.estado === EEstadoComanda.ParaRetirar);

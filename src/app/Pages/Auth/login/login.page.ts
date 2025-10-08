@@ -126,6 +126,14 @@ export class LoginPage implements OnInit {
 			rol: ERolUsuario.ClienteRegistrado,
 			perfil: undefined,
 		},
+		{
+			email: 'cliente2@yopmail.com',
+			password: '123456',
+			src: 'assets/juancarlosmessi.jpg',
+			nombre: 'Juan Carlos Messi',
+			rol: ERolUsuario.ClienteRegistrado,
+			perfil: undefined,
+		},
 	];
 
 	constructor(
