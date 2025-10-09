@@ -122,6 +122,9 @@ export class WelcomeComponent implements OnInit {
 
 	async solicitarMesa() {
 		try {
+
+            this.spinner.show();
+
 			const mesaSolicitada = await this.reservaService.realizarReserva(this.userId);
 			if (mesaSolicitada == false) {
 				this.toast.danger('¡Ya existe una solicitud a su nombre!');
@@ -136,7 +139,11 @@ export class WelcomeComponent implements OnInit {
 				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Maitre);
 			}
 		} catch (error) {
+            
 			throw error;
 		}
+        finally{
+            this.spinner.hide();
+        }
 	}
 }
