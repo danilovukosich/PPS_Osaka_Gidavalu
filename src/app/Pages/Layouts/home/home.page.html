@@ -23,72 +23,86 @@
 	</div>
 </ion-content>
 <ion-tab-bar slot="bottom">
-	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="mesas">
-		<span class="material-icons">table_bar</span>
-		Mesas
-	</ion-tab-button>
-	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" routerLink="productos">
-		<span class="material-icons">restaurant</span>
-		Menú
-	</ion-tab-button>
-	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" routerLink="gestion-reservas">
-		<span class="material-icons">timer</span>
-		Lista de espera
-	</ion-tab-button>
-    <ion-tab-button routerLink="chat-mozo" *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo]">
-        <span class="material-symbols-outlined"> forum </span>
-		Consultas
-	</ion-tab-button>
-    <ion-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"  color="primary" shape="round" routerLink="welcome">
-        <span class="material-icons">home</span>
-    </ion-button>
-	<ion-tab-button
-		*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
-		(click)="navegarAPedidos()"
-	>
-		<span class="material-symbols-outlined"> receipt </span>
-		Pedidos
-	</ion-tab-button>
+	<!-- Spinner mientras cargan los datos -->
+	<div *ngIf="isLoadingTabBar" class="loading-container">
+		<ion-spinner name="dots"></ion-spinner>
+		<p>Cargando...</p>
+	</div>
 
-    
-	<ion-tab-button *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" color="primary" shape="round" routerLink="welcome">
-        <span class="material-icons">qr_code_scanner</span>
-		Escaner QR
-	</ion-tab-button>
-    
-    <ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" color="primary" shape="round" routerLink="welcome">
-        <span class="material-icons">qr_code_scanner</span>
-		Escaner QR
-	</ion-tab-button>
-    
-    
-    
-    
-	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="empleados">
-        <span class="material-icons">person_add</span>
-		Empleados
-	</ion-tab-button>
-    <ion-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"  color="primary" shape="round" routerLink="welcome">
-        <span class="material-icons">home</span>
-    </ion-button>
-	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" routerLink="clientes">
-        <span class="material-icons">person_add</span>
-		Clientes
-	</ion-tab-button>
-	
-	<!-- <ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado]" routerLink="selector">
-		<span class="material-icons">bolt</span>
-		Juegos
-	</ion-tab-button> -->
-	<ion-tab-button *appMostrarSiEsRol="[ERolUsuario.ClienteRegistrado, ERolUsuario.ClienteAnonimo]" routerLink="form-encuestas">
-		<span class="material-icons">note_add</span>
-		Cargar encuesta
-	</ion-tab-button>
-	<ion-tab-button
-		*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"
-		routerLink="resultado-encuestas"
-	>
-		<span class="material-icons">analytics</span>
-		Ver encuestas
-	</ion-tab-button>
+	<!-- Botones cuando ya están los datos cargados -->
+	<ng-container *ngIf="!isLoadingTabBar">
+		<!-- Botones para Dueño/Supervisor -->
+		<ion-tab-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" routerLink="mesas">
+			<span class="material-icons">table_bar</span>
+			Mesas
+		</ion-tab-button>
+
+		<ion-tab-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" routerLink="empleados">
+			<span class="material-icons">person_add</span>
+			Empleados
+		</ion-tab-button>
+
+		<ion-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" color="primary" shape="round" routerLink="welcome">
+			<span class="material-icons">home</span>
+		</ion-button>
+
+		<ion-tab-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" routerLink="clientes">
+			<span class="material-icons">person_add</span>
+			Clientes
+		</ion-tab-button>
+
+		<ion-tab-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" routerLink="resultado-encuestas">
+			<span class="material-icons">analytics</span>
+			Ver encuestas
+		</ion-tab-button>
+
+		<!-- Botones para Empleados por Perfil -->
+		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender])" routerLink="productos">
+			<span class="material-icons">restaurant</span>
+			Menú
+		</ion-tab-button>
+
+		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Maitre])" routerLink="gestion-reservas">
+			<span class="material-icons">timer</span>
+			Lista de espera
+		</ion-tab-button>
+
+		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Mozo])" routerLink="chat-mozo">
+			<span class="material-symbols-outlined">forum</span>
+			Consultas
+		</ion-tab-button>
+
+		<ion-button
+			*ngIf="tienePerfil([EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender])"
+			color="primary"
+			shape="round"
+			routerLink="welcome"
+		>
+			<span class="material-icons">home</span>
+		</ion-button>
+
+		<ion-tab-button
+			*ngIf="tienePerfil([EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender])"
+			(click)="navegarAPedidos()"
+		>
+			<span class="material-symbols-outlined">receipt</span>
+			Pedidos
+		</ion-tab-button>
+
+		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Maitre])" color="primary" shape="round" routerLink="welcome">
+			<span class="material-icons">qr_code_scanner</span>
+			Escaner QR
+		</ion-tab-button>
+
+		<!-- Botones para Clientes -->
+		<ion-tab-button
+			*ngIf="tieneRol([ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado])"
+			color="primary"
+			shape="round"
+			routerLink="welcome"
+		>
+			<span class="material-icons">qr_code_scanner</span>
+			Escaner QR
+		</ion-tab-button>
+	</ng-container>
 </ion-tab-bar>

@@ -11,5 +11,6 @@ export interface Pedido {
 	monto: number;
 	estado: EEstadoPedido;
 	created_at?: Date;
-    descuento?:number;
+	descuento?: number;
+	propina?: number;
 }

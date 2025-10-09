@@ -15,16 +15,14 @@ import { ClientesService } from 'src/app/services/clientes-service';
 import { MostrarSiEsRol } from 'src/app/directives/mostrar-si-es-rol';
 import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
 import { SpinnerService } from 'src/app/services/spinner-service';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 @Component({
 	selector: 'app-welcome',
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonButton,
-        MostrarSiEsRol, 
-        MostrarSiEsPerfil]
-            
+	imports: [IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;
@@ -43,42 +41,53 @@ export class WelcomeComponent implements OnInit {
 		private reservaService: ReservaService,
 		private supabaseService: SupabaseService,
 		private notificacionesService: NotificacionesService,
-        private spinner: SpinnerService,
+		private spinner: SpinnerService
 	) {}
 
 	async ngOnInit() {
-
-        
 		try {
-            this.spinner.show();
-            await this.authService
-            			.getUsuarioActual()
-            			.then(({ data: { user } }) => {
-            				if (user) {
-            					this.userId = user.id;
-            					this.userRol = user.user_metadata['displayName'];
-            				}
-            			})
-            			.catch(error => console.error(error));
-            		console.log('ROL del usuario:', this.userRol);
-            		console.log('ID del usuario:', this.userId);
-        
-        } catch (error) {
-            console.log(error);
-            
-        }
-        finally{
-            this.spinner.hide();
-        }
+			this.spinner.show();
+			await this.authService
+				.getUsuarioActual()
+				.then(({ data: { user } }) => {
+					if (user) {
+						this.userId = user.id;
+						this.userRol = user.user_metadata['displayName'];
+					}
+				})
+				.catch(error => console.error(error));
+			console.log('ROL del usuario:', this.userRol);
+			console.log('ID del usuario:', this.userId);
+		} catch (error) {
+			console.log(error);
+		} finally {
+			this.spinner.hide();
+		}
 
-        this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
-        console.log('Tiene reserva activa: ', this.reservaActiva);
+		this.reservaActiva = await this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]);
+		console.log('Tiene reserva activa: ', this.reservaActiva);
 
 		this.supabaseService.subscribeToChanges((change: any) => {
 			this.supabaseService.existeReservaEstados('clienteId', this.userId, [2]).then(res => {
 				this.reservaActiva = res;
 			});
 		}, TABLA_RESERVAS);
+	}
+
+	// Métodos helper para vibración más fuerte
+	private async vibracionFuerte() {
+		try {
+			await Haptics.notification({ type: NotificationType.Error });
+			setTimeout(async () => {
+				try {
+					await Haptics.impact({ style: ImpactStyle.Heavy });
+				} catch (error) {
+					console.log('Second vibration failed:', error);
+				}
+			}, 200);
+		} catch (hapticError) {
+			console.log('Vibration not available:', hapticError);
+		}
 	}
 
 	async escanearQr() {
@@ -104,9 +113,11 @@ export class WelcomeComponent implements OnInit {
 							this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
 						} else {
 							this.toast.danger('¡No tenes asignada esta mesa!');
+							await this.vibracionFuerte();
 						}
 					} else {
 						this.toast.danger('Debe solicitar una mesa primero!');
+						await this.vibracionFuerte();
 					}
 				} else {
 					this.router.navigate([`/home/detalle-mesa/${qrData.data}`]);
@@ -128,6 +139,7 @@ export class WelcomeComponent implements OnInit {
 			const mesaSolicitada = await this.reservaService.realizarReserva(this.userId);
 			if (mesaSolicitada == false) {
 				this.toast.danger('¡Ya existe una solicitud a su nombre!');
+				await this.vibracionFuerte();
 			} else {
 				this.toast.success('¡Mesa solicitada con exito!');
 

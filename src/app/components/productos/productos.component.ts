@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import {
 	IonContent,
 	IonFab,
@@ -12,6 +12,21 @@ import {
 	IonGrid,
 	IonRow,
 	IonCol,
+	IonSegment,
+	IonSegmentButton,
+	IonLabel,
+	IonInput,
+	IonItem,
+	IonHeader,
+	IonToolbar,
+	IonButtons,
+	IonButton,
+	IonTitle,
+	IonAvatar,
+	IonList,
+	IonSelect,
+	IonSelectOption,
+	IonTextarea,
 } from '@ionic/angular/standalone';
 import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { ETipoProducto } from 'src/app/enums/ETipoProducto';
@@ -25,6 +40,8 @@ import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { chevronForward, chevronBack } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 interface Categoria {
 	id: string;
@@ -37,6 +54,9 @@ interface Categoria {
 	templateUrl: './productos.component.html',
 	styleUrls: ['./productos.component.scss'],
 	imports: [
+		IonLabel,
+		IonSegmentButton,
+		IonSegment,
 		IonCol,
 		IonRow,
 		IonGrid,
@@ -49,7 +69,19 @@ interface Categoria {
 		IonContent,
 		IonModal,
 		ReactiveFormsModule,
+		FormsModule,
 		CommonModule,
+		IonInput,
+		IonItem,
+		IonHeader,
+		IonToolbar,
+		IonButtons,
+		IonButton,
+		IonTitle,
+		IonTextarea,
+		IonSelect,
+		IonSelectOption,
+		SpinnerComponent,
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
@@ -62,6 +94,10 @@ export class ProductosComponent implements OnInit {
 	ETipoProducto = ETipoProducto;
 	EPerfilEmpleado = EPerfilEmpleado;
 	swiperModules = [IonicSlides];
+	perfilEmpleado: EPerfilEmpleado | undefined;
+
+	// Variable para controlar qué segmento está activo
+	protected segmentoActivo: string = 'comidas';
 
 	protected categorias: Categoria[] = [
 		{ id: 'comidas', label: 'Comidas', productos: [] },
@@ -96,7 +132,7 @@ export class ProductosComponent implements OnInit {
 			this.spinner.show();
 			this.productos = await this.productosService.obtenerTodosProductos();
 
-			const perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
+			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
 			this.categorias = [
 				{ id: 'comidas', label: 'Comidas', productos: this.comidas },
 				{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
@@ -104,7 +140,7 @@ export class ProductosComponent implements OnInit {
 			];
 			const tipoProductoControl = this.productoForm.get('tipoProducto');
 
-			if (perfilEmpleado === EPerfilEmpleado.Bartender) {
+			if (this.perfilEmpleado === EPerfilEmpleado.Bartender) {
 				tipoProductoControl?.setValue(ETipoProducto.Bebida);
 
 				tipoProductoControl?.clearValidators();
@@ -132,6 +168,26 @@ export class ProductosComponent implements OnInit {
 	get postres() {
 		return this.productos.filter(p => p.tipoProducto === ETipoProducto.Postre);
 	}
+
+	// Método para manejar el cambio de segmento
+	onSegmentChange(event: any) {
+		this.segmentoActivo = event.detail.value;
+	}
+
+	// Método para obtener productos de la categoría activa
+	get productosActivos() {
+		switch (this.segmentoActivo) {
+			case 'comidas':
+				return this.comidas;
+			case 'bebidas':
+				return this.bebidas;
+			case 'postres':
+				return this.postres;
+			default:
+				return [];
+		}
+	}
+
 	cancel() {
 		this.resetForm();
 		this.modal.dismiss(null, 'cancel');
@@ -168,6 +224,11 @@ export class ProductosComponent implements OnInit {
 			console.log(this.productoForm.value);
 			this.productoForm.markAllAsTouched();
 			this.toast.danger('Por favor, revisá todos los campos');
+			try {
+				await Haptics.impact({ style: ImpactStyle.Medium });
+			} catch (hapticError) {
+				console.log('Vibration not available:', hapticError);
+			}
 			return;
 		}
 		try {
@@ -218,7 +279,7 @@ export class ProductosComponent implements OnInit {
 
 	async takePicture(index: number) {
 		try {
-			const image = await this.photo.takePhoto();
+			const image = await this.photo.takeOrUploadPhoto();
 
 			if (!image) return;
 			this.imagenes.at(index).setValue(image);

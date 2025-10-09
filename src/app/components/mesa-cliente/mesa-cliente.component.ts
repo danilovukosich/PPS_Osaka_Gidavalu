@@ -1,12 +1,13 @@
 import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
-import { IonButtons, IonTitle } from '@ionic/angular/standalone';
+import { IonButtons, IonTitle, IonCard, IonCardHeader, IonCardContent } from '@ionic/angular/standalone';
 import { IonModal, IonHeader, IonToolbar } from '@ionic/angular/standalone';
 import { EEstadoReserva } from './../../enums/EEstadoReserva';
 import { IonContent, IonButton, IonFab } from '@ionic/angular/standalone';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MesaService } from 'src/app/services/mesa-service';
-import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS } from 'src/app/constantes';
+import { CLAVE_ID, SELECT_MESA, TABLA_MENSAJES, TABLA_MESAS, TABLA_PEDIDOS } from 'src/app/constantes';
 import { ReservaService } from 'src/app/services/reserva-service';
 import { Mensaje } from 'src/app/models/mensaje';
 import { SpinnerService } from 'src/app/services/spinner-service';
@@ -21,8 +22,12 @@ import { HorarioReservaPipe } from 'src/app/pipes/horario-reserva-pipe';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { Pedido } from 'src/app/models/pedido';
 import { PedidosService } from 'src/app/services/pedidos-service';
+import { RolPerfilService } from 'src/app/services/rol-perfil-service';
+import { QrService } from 'src/app/services/qr-service';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 @Component({
 	selector: 'app-mesa-cliente',
@@ -30,6 +35,9 @@ import { PedidosService } from 'src/app/services/pedidos-service';
 	styleUrls: ['./mesa-cliente.component.scss'],
 	standalone: true,
 	imports: [
+		IonCardContent,
+		IonCardHeader,
+		IonCard,
 		IonFab,
 		IonButton,
 		IonContent,
@@ -44,11 +52,13 @@ import { PedidosService } from 'src/app/services/pedidos-service';
 		HorarioReservaPipe,
 	],
 })
-export class MesaClienteComponent implements OnInit {
+export class MesaClienteComponent implements OnInit, ViewWillEnter {
 	mesaId!: any;
 	mesa!: any;
 	pedidoCliente: Pedido | undefined;
 	EEstadoPedido = EEstadoPedido;
+	ERolUsuario = ERolUsuario;
+	rolUsuario: ERolUsuario | null | undefined = null;
 
 	EEstadoReserva = EEstadoReserva;
 	EPerfilEmpleado = EPerfilEmpleado;
@@ -73,29 +83,54 @@ export class MesaClienteComponent implements OnInit {
 		private supabaseService: SupabaseService,
 		private notificacionesService: NotificacionesService,
 		private pedidoService: PedidosService,
-		private router: Router
+		private router: Router,
+		private rolPerfilService: RolPerfilService,
+		private qrService: QrService
 	) {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
 			console.log('ID Mesa:', this.mesaId);
 		});
 	}
+
 	async ngOnInit() {
 		this.mesa = await this.mesaService.obtenerMesa(CLAVE_ID, this.mesaId, SELECT_MESA, TABLA_MESAS);
-		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+		await this.cargarPedidoCliente();
 		this.reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+
+		// Obtener rol del usuario
+		this.rolUsuario = await this.rolPerfilService.obtenerRolUsuarioLogueado();
+
 		await this.authService
 			.getUsuarioActual()
 			.then(({ data: { user } }) => {
 				if (user) {
 					this.userId = user.id;
+					this.userRol = user.user_metadata['displayName'];
 					console.log(this.userId);
 				}
 			})
 			.catch(error => console.error(error));
 
-		console.log(this.pedidoCliente);
+		this.supabaseService.subscribeToChanges(async change => {
+			this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+		}, TABLA_PEDIDOS);
 	}
+
+	async cargarPedidoCliente() {
+		this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+	}
+
+	async ionViewWillEnter() {
+		// Recargar el pedido cada vez que el usuario entra a esta vista
+		// Esto asegura que los datos estén actualizados después de agregar propina
+		await this.cargarPedidoCliente();
+	}
+
+	esClienteRegistrado(): boolean {
+		return this.rolUsuario === ERolUsuario.ClienteRegistrado;
+	}
+
 	hacerModificarPedido() {
 		this.router.navigate([`/home/pedido-cliente/${this.mesaId}`]);
 	}
@@ -123,6 +158,44 @@ export class MesaClienteComponent implements OnInit {
 		} catch (error) {
 		} finally {
 			this.spinnerService.hide();
+		}
+	}
+
+	private async vibracionFuerte() {
+		try {
+			await Haptics.notification({ type: NotificationType.Error });
+			setTimeout(async () => {
+				try {
+					await Haptics.impact({ style: ImpactStyle.Heavy });
+				} catch (error) {
+					console.log('Second vibration failed:', error);
+				}
+			}, 200);
+		} catch (hapticError) {
+			console.log('Vibration not available:', hapticError);
+		}
+	}
+
+	reservaActiva: any = false;
+	userRol: any;
+
+	async onAgregarPropina(pedido: Pedido) {
+		const rawValue = await this.qrService.scanQrRawValue();
+		if (rawValue == null) {
+			return;
+		}
+		const qrData = JSON.parse(rawValue);
+
+		try {
+			if (qrData.type == 'qr-propinas') {
+				this.router.navigate([`/home/propinas/${pedido.id}`], {
+					queryParams: { mesaId: this.mesaId },
+				});
+			} else {
+				this.toast.info('Este QR no es valido');
+			}
+		} catch (err: any) {
+			this.toast.danger(`Error ${err.message}! Valor del QR: ', ${qrData ?? 'nada'}`);
 		}
 	}
 
@@ -207,14 +280,26 @@ export class MesaClienteComponent implements OnInit {
 		this.modalChatAbierto = false;
 	}
 
+	jugarPorDescuentos() {
+		this.router.navigate(['home/selector']);
+	}
 
-    jugarPorDescuentos()
-    {
-        this.router.navigate(['home/selector']);
-    }
+	verEncuestas() {
+		this.router.navigate(['home/resultado-encuestas']);
+	}
 
-    verEncuestas() 
-    {
-        this.router.navigate(['home/resultado-encuestas']);
-    }
+	irAEncuestas() {
+		this.router.navigate(['home/form-encuestas']);
+	}
+
+	obtenerMontoFinal() {
+		const montoConDescuento = this.pedidoCliente!.monto - this.pedidoCliente!.monto * ((this.pedidoCliente!.descuento ?? 0) / 100);
+		const montoPropina = montoConDescuento * ((this.pedidoCliente!.propina ?? 0) / 100);
+		return montoConDescuento + montoPropina;
+	}
+	puedeJugar() {
+		const estados = [EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion, EEstadoPedido.PendienteEntrega, EEstadoPedido.Entregado];
+		console.log(estados.includes(this.pedidoCliente!.estado));
+		return estados.includes(this.pedidoCliente!.estado);
+	}
 }

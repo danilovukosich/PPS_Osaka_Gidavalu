@@ -38,36 +38,36 @@ export class BuscaMinasComponent implements OnDestroy {
 	private temporizadorId: ReturnType<typeof setInterval> | null = null;
 	private audios: Record<string, HTMLAudioElement> = {};
 
-    userId!:any;
-    reserva!:Reserva | null;
-    pedido!: Pedido | undefined;
+	userId!: any;
+	reserva!: Reserva | null;
+	pedido!: Pedido | undefined;
 
-	constructor(private router: Router,
-                private authService:AuthService, 
-                private reservaService:ReservaService,
-                private pedidoService:PedidosService
-    ) {
+	constructor(
+		private router: Router,
+		private authService: AuthService,
+		private reservaService: ReservaService,
+		private pedidoService: PedidosService
+	) {
 		this.preloadAudios();
 		this.iniciarJuego();
 	}
 
-    async ngOnInit() {
+	async ngOnInit() {
+		await this.authService
+			.getUsuarioActual()
+			.then(({ data: { user } }) => {
+				if (user) {
+					this.userId = user.id;
+					console.log('BUSCAMINAS ID', this.userId);
+				}
+			})
+			.catch(error => console.error(error));
 
-        await this.authService
-            .getUsuarioActual()
-            .then(({ data: { user } }) => {
-                if (user) {
-                    this.userId = user.id;
-                    console.log("BUSCAMINAS ID", this.userId);
-                }
-            })
-            .catch(error => console.error(error));
+		this.reserva = await this.reservaService.obtenerUltimaReservaPorUsuario(this.userId);
+		this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
 
-        this.reserva = await this.reservaService.obtenerUltimaReservaPorUsuario(this.userId);
-        this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
-
-        console.log(this.pedido);
-    }
+		console.log(this.pedido);
+	}
 
 	ngOnDestroy(): void {
 		if (this.temporizadorId) clearInterval(this.temporizadorId);
@@ -272,23 +272,29 @@ export class BuscaMinasComponent implements OnDestroy {
 		this.juegoTerminado.set(true);
 
 		if (ganaste) {
-            if (this.pedido?.descuento == null) {
-                //GANA DESCUENTO
-                await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 10);
-                this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
-            }
 			this.reproducirSonido('win');
-			this.mensajeFinal.set('🎉 ¡Ganaste! Todos los campos seguros fueron revelados.');
+			if (this.pedido?.descuento == null) {
+				//GANA DESCUENTO
+				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 10);
+				this.mensajeFinal.set('¡Ganaste! Obtuviste un 10% de descuento.');
+				setTimeout(() => {
+					this.router.navigate([`/home/mesa-cliente/${this.reserva?.mesaId}`]);
+				}, 5000);
+			} else {
+				this.mensajeFinal.set('🎉 ¡Ganaste! Todos los campos seguros fueron revelados.');
+			}
 
 			const tiempoFinal = this.tiempo();
 		} else {
-            if (this.pedido?.descuento == null) {
-                //PERDE DESCUENTO
-                await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
-                this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
-            }
+			if (this.pedido?.descuento == null) {
+				//PERDE DESCUENTO
+				await this.pedidoService.asignarDescuentoPedido(this.pedido?.id, 0);
+				this.pedido = await this.pedidoService.obtenerPedidoDeMesa(this.reserva?.mesaId);
+				this.mensajeFinal.set('💥 ¡Perdiste! Ya no podés conseguir el descuento. ');
+			} else {
+				this.mensajeFinal.set('💥 ¡Perdiste! Pisaste una mina. ');
+			}
 			this.reproducirSonido('boom-busca-minas');
-			this.mensajeFinal.set('💥 ¡Perdiste! Pisaste una mina.');
 		}
 	}
 }

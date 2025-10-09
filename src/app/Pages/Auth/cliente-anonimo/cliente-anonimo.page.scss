@@ -1,10 +1,10 @@
 .register-container {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	/* centra verticalmente */
-	height: 100%;
-	background-image: url("../../../../assets/images/fondo-app.png");
+	justify-content: flex-start; // Cambiado de center a flex-start
+	padding-top: 2rem; // Añadido padding superior
+	min-height: 100vh; // Cambiado de height fijo a min-height
+	background-image: url('../../../../assets/images/fondo-app.png');
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
 }
@@ -17,12 +17,7 @@
 }
 
 .custom-bg {
-    background: var(--ion-background-color-step-200);
-}
-
-.custom-item {
-    border-radius: 5px;
-    margin-top: 15px;
+	background: var(--ion-background-color-step-200);
 }
 
 .botones-primarios {
@@ -66,5 +61,28 @@
 		&.not-blank {
 			border: none;
 		}
+	}
+}
+
+// Estilos adicionales para mejorar el comportamiento con el teclado virtual
+ion-content {
+	--keyboard-offset: 0px; // Evita que el contenido se desplace automáticamente
+	--offset-top: 0px;
+	--offset-bottom: 0px;
+}
+
+// Asegurar que el contenido no se vea afectado por el teclado
+.keyboard-is-open {
+	--keyboard-offset: 0px;
+}
+
+// Configuración específica para inputs en formularios
+.custom-item {
+	border-radius: 5px;
+	margin-top: 15px;
+
+	ion-input {
+		--padding-start: 12px;
+		--padding-end: 12px;
 	}
 }

@@ -67,9 +67,11 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Implementacion de servicio de mails con emailJs
   - Juego Bucaminas
   - Pagos
+  - encuestas
+  - graficos de encuestas
   - Push notifications
-    - aaa
-    - aaa  
+    - Nuevo registro
+    - Pedido solicitado 
   
     
 - Valentín Thourte
@@ -82,8 +84,8 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Sector cocina
   - Juego Ahorcado
   - Push notifications
-    - aaa
-    - aaa  
+    - Pedido pendiente de entrega
+    - Solicitud de cuenta
   
  
 - Danilo Vukosich
@@ -109,10 +111,11 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 ## 📸 Codigos QRs <a name = "qrs"></a>
 
-### QR De ingreso al local
+### QR De ingreso al local Y QR de propinas
 
 <div align="center">
-  <img width="280" height="280" alt="qr-entrada" src="https://github.com/user-attachments/assets/7c2a5314-91d8-488d-8133-361317ca72d5" />
+  <img width="250" height="250" alt="qr-entrada" src="https://github.com/user-attachments/assets/7c2a5314-91d8-488d-8133-361317ca72d5" />
+<img width="250" height="250" alt="qr-code" src="https://github.com/user-attachments/assets/29b055c9-b3a3-4452-ba03-872e9884023f" />
 </div>
 
 

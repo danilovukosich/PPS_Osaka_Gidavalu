@@ -3,25 +3,28 @@
 	flex-direction: column;
 	justify-content: center;
 	/* centra verticalmente */
-	height: 100%;
-	background-image: url("../../../../assets/images/fondo-app.png");
+	height: 100vh; /* Usar viewport height en lugar de 100% */
+	background-image: url('../../../../assets/images/fondo-app.png');
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
+	position: relative;
 }
 
 ion-content {
-	height: 100%;
+	height: 100vh; /* Usar viewport height */
+	--overflow: hidden; /* Previene el scroll */
 }
 
-
-
 .custom-bg {
-    background: var(--ion-background-color-step-200);
+	background: var(--ion-background-color-step-200);
+	position: relative;
+	transform: translateY(0);
+	transition: none; /* Evitar animaciones que puedan causar movimiento */
 }
 
 .custom-item {
-    border-radius: 5px;
-    margin-top: 15px;
+	border-radius: 5px;
+	margin-top: 15px;
 }
 
 .titulo {
@@ -29,8 +32,8 @@ ion-content {
 	text-align: center;
 	font-size: x-large;
 	color: var(--ion-color-secondary);
-    padding-top: 20PX;
-    font-weight: 600;
+	padding-top: 20px;
+	font-weight: 600;
 }
 
 .botones-primarios {
@@ -43,4 +46,30 @@ ion-content {
 
 .autocomplete-label {
 	margin-top: 50px;
+}
+
+/* Prevenir que el contenido se mueva cuando aparece el teclado */
+ion-content.keyboard-is-open {
+	--overflow: hidden;
+}
+
+/* Mantener el card centrado y con posición fija */
+.custom-bg {
+	background: var(--ion-background-color-step-200);
+	position: relative;
+	transform: translateY(0);
+	transition: none; /* Evitar animaciones que puedan causar movimiento */
+}
+
+/* Media query para dispositivos móviles cuando el teclado está abierto */
+@media screen and (max-height: 600px) {
+	.login-container {
+		justify-content: flex-start;
+		padding-top: 20px;
+	}
+
+	.custom-bg {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
 }
