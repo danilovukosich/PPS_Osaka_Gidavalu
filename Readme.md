@@ -183,3 +183,9 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Empleados esta OK, solo agrandarle un poco las fuentes ✅
 - Alta de empleado lo veo OK, solo centrar mejor el formulario para que no se vaya tan abajo que arriba del form hay algo de espacio  ✅
 - Registro anónimo lo veo bien pero muy vacía la pagina, le pueden sumar el icono de la app en algún lugar, le podrían poder una descripción de que significa ser cliente anónimo o lo que se les ocurra para llenar un poco mejor ✅
+
+  ### Preentrega
+  - Agranden un poco mas el total a abonar en la cuenta del cliente ✅
+  - Saquen el tiempo de espera de la cuenta, el mismo tiene que verse en el estado del pedido pero no en la cuenta final.✅
+  - El resto esta ok ✅
+  - Perdón, me falto ponerles que agreguen mas preguntas en las encuestas con otros tipos de campos. ✅
