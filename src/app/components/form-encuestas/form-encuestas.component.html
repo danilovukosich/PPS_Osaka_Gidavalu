@@ -1,8 +1,21 @@
 <ion-content class="ion-padding">
+    <div class="ion-no-border">
+       <div>
+           <ion-buttons slot="start">
+               <ion-button (click)="volverAtras()" color="secondary">
+                   <span class="material-icons">arrow_back</span>
+                   Volver
+               </ion-button>
+               
+           </ion-buttons>
+           
+       </div>
+   </div>
+
 	<app-spinner></app-spinner>
 	<ion-card>
 		<ion-card-header>
-			<ion-card-title>Califica tu experiencia</ion-card-title>
+			<h1 class="titulo">Califica tu experiencia</h1>
 		</ion-card-header>
 
 		<ion-card-content>
@@ -18,8 +31,8 @@
 			<form *ngIf="!cargandoValidacion && mostrarFormulario" [formGroup]="encuestaForm" (ngSubmit)="enviarEncuesta()">
 				<!-- Sección de puntuación con estrellas -->
 				<div class="rating-section">
-					<ion-label class="rating-label">
-						<h3>¿Cómo calificarías tu experiencia?</h3>
+                     <ion-label class="rating-label">
+						<h2 class="subtitulo">¿Cómo calificarías tu experiencia?</h2>
 					</ion-label>
 
 					<div class="stars-container">
@@ -37,9 +50,38 @@
 					</ion-text>
 				</div>
 
+
+                <section class="ion-padding ion-text-center">
+                    <ion-label class="rating-label">
+						<h2 class="subtitulo">¿Cómo calificarías a tu mozo?</h2>
+					</ion-label>
+                    <ion-range [ticks]="true" [snaps]="true" 
+                    [min]="0" [max]="10" 
+                    [value]="encuestaForm.value.calificacionMozo"
+                    (ionChange)="onCambiarCalificacionMozo($event)">
+                        <div slot="start" >1</div>
+                        <div slot="end">10</div>
+                    </ion-range>
+                </section>
+
+                <section class="ion-padding ion-text-center">
+                    <ion-label class="rating-label">
+						<h2 class="subtitulo">¿Nos recomendarias?</h2>
+					</ion-label>
+                    <ion-radio-group [value]="encuestaForm.value.recomendaria"
+                    (ionChange)="onCambiarRecomendacion($event)">
+                        <div class="botones-si-no">
+                            <ion-radio value="si">Si</ion-radio>
+                            <ion-radio value="no">No</ion-radio>
+                        </div>
+                    </ion-radio-group>
+                </section>
+
 				<!-- Sección de comentario -->
 
-				<ion-label position="stacked">Comentario *</ion-label>
+				<ion-label class=" ion-text-center">
+                    <h2 class="subtitulo">Dejanos un comentario</h2>
+                </ion-label>
 				<div class="box">
 					<ion-textarea
 						formControlName="comentario"
