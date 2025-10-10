@@ -6,6 +6,11 @@
 	background-position: center; // centra la imagen
 }
 
+.paddings-content {
+	--padding-start: 0px !important;
+	--padding-end: 0px !important;
+	--padding-bottom: 2.5rem;
+}
 // Aumentar tamaño de textos generales
 ion-card-content {
 	font-size: 1.1rem;

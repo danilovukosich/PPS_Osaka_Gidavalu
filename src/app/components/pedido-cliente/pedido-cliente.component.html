@@ -1,4 +1,4 @@
-<ion-content>
+<ion-content class="ion-padding paddings-content">
 	<ion-segment [(ngModel)]="segmentoActivo" (ionChange)="onSegmentChange($event)">
 		<ion-segment-button value="comidas">
 			<ion-label>Comidas</ion-label>
@@ -60,7 +60,6 @@
 	</ion-card>
 	}
 </ion-content>
-
 <ion-fab slot="fixed" vertical="bottom" horizontal="center">
 	<ion-button color="primary" shape="round" (click)="confirmarPedido()">
 		<div class="texto-boton">
