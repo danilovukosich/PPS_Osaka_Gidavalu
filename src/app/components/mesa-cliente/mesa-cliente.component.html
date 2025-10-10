@@ -18,12 +18,16 @@
 				</ion-card-header>
 
 				<ion-card-content>
-					<div class="texto"><strong>ID:</strong> {{ pedidoCliente?.id }}</div>
+					<!-- <div class="texto"><strong>ID:</strong> {{ pedidoCliente?.id }}</div> -->
 					<div class="texto"><strong>Importe:</strong> ${{ pedidoCliente?.monto ?? 0 | number : '1.2-2' }}</div>
 					<div class="texto"><strong>Descuento obtenido:</strong> {{ pedidoCliente?.descuento ?? 0 }}%</div>
 					<div class="texto"><strong>Propina:</strong> {{ pedidoCliente?.propina ?? 0 }}%</div>
-					<div class="texto"><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</div>
-					<p class="monto-final">
+                    @if ((pedidoCliente?.estado?? 0) < 5)
+                    {
+					    <div class="texto"><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</div>
+                    }
+					
+                    <p class="monto-final">
 						<strong>Monto final: ${{ obtenerMontoFinal() | number : '1.2-2' }}</strong>
 					</p>
 
