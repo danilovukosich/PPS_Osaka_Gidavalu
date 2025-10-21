@@ -56,7 +56,7 @@ export class PedidosService {
 	}
 
 	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
-		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS_2, TABLA_PEDIDOS, 'estado', estados);
+		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
 	}
 
 	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
@@ -92,7 +92,7 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoRechazadoPorMesaId(mesaId: any): Promise<Pedido | undefined> {
-		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS_2, {
+		let pedidos = await this.supabaseService.obtenerConFiltros(TABLA_PEDIDOS, QUERY_PEDIDOS, {
 			estado: EEstadoPedido.Rechazado,
 			'reserva.mesaId': mesaId,
 		});

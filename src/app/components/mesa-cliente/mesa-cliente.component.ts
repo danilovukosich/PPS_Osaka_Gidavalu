@@ -114,7 +114,12 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 
 		this.supabaseService.subscribeToChanges(async change => {
 			this.pedidoCliente = await this.pedidoService.obtenerPedidoDeMesa(this.mesaId);
+			this.verificarPedidoFinalizado();
 		}, TABLA_PEDIDOS);
+	}
+	verificarPedidoFinalizado() {
+		if (this.pedidoCliente == undefined || this.pedidoCliente.estado == EEstadoPedido.Finalizado)
+			this.router.navigate(['/home/welcome']);
 	}
 
 	async cargarPedidoCliente() {
