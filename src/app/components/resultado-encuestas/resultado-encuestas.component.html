@@ -105,8 +105,18 @@
 					</div>
 					<ion-badge color="success" class="rank-badge">#{{ i + 1 }}</ion-badge>
 				</div>
-
+                <div class="calificaciones-container">
+                    <div class="calificacion">
+                        <h2>Nos Recomendarias?</h2>
+                        <div>{{comentario.recomendaria.toUpperCase()}}</div>
+                    </div>
+                    <div class="calificacion">
+                        <h2>Puntuacion del mozo</h2>
+                        <div>{{comentario.calificacionMozo}}pts.</div>
+                    </div>
+                </div>
 				<div class="comment-text">
+                    <h2>Comentario:</h2>
 					<ion-text>
 						<p>{{ truncarComentario(comentario.comentario, 150) }}</p>
 					</ion-text>

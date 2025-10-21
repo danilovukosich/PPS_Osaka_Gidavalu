@@ -11,6 +11,16 @@ ion-card-content{
     padding: 0px;
 }
 
+.calificaciones-container{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.calificacion{
+    text-align: center;
+}
+
+
 .stats-card {
 	margin-bottom: 20px;
 	border-radius: var(--card-border-radius);
