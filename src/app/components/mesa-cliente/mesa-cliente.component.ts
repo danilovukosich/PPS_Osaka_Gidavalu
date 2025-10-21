@@ -259,6 +259,7 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 					mensaje: this.mensaje,
 					usuarioId: this.userId,
 					reservaId: this.reserva.id,
+					rol: ERolUsuario.ClienteRegistrado,
 				};
 				console.log('mensaje construido', mensaje);
 

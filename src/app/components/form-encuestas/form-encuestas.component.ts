@@ -5,15 +5,13 @@ import {
 	IonContent,
 	IonCard,
 	IonCardHeader,
-	IonCardTitle,
 	IonCardContent,
-	IonItem,
 	IonLabel,
 	IonTextarea,
 	IonButton,
 	IonIcon,
-	IonText,
-} from '@ionic/angular/standalone';
+    IonText, IonRange, IonRadioGroup,
+    IonRadio, IonButtons, NavController } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { star, starOutline, informationCircle, restaurant, heart } from 'ionicons/icons';
 import { NgToastService } from 'ng-angular-popup';
@@ -27,14 +25,13 @@ import { ReservaService } from 'src/app/services/reserva-service';
 	selector: 'app-form-encuestas',
 	templateUrl: './form-encuestas.component.html',
 	styleUrls: ['./form-encuestas.component.scss'],
-	imports: [
+	imports: [IonButtons,  
 		CommonModule,
 		FormsModule,
 		ReactiveFormsModule,
 		IonContent,
 		IonCard,
 		IonCardHeader,
-		IonCardTitle,
 		IonCardContent,
 		IonLabel,
 		IonTextarea,
@@ -42,6 +39,9 @@ import { ReservaService } from 'src/app/services/reserva-service';
 		IonIcon,
 		IonText,
 		SpinnerComponent,
+        IonRange,
+        IonRadioGroup,
+        IonRadio,
 	],
 })
 export class FormEncuestasComponent implements OnInit {
@@ -62,12 +62,15 @@ export class FormEncuestasComponent implements OnInit {
 		private authService: AuthService,
 		private toast: NgToastService,
 		private spinner: SpinnerService,
-		private reservaService: ReservaService
+		private reservaService: ReservaService,
+        private navCtrl: NavController
 	) {
 		addIcons({ star, starOutline, informationCircle, restaurant, heart });
 
 		this.encuestaForm = this.fb.group({
 			comentario: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(500)]],
+            calificacionMozo: [5, [Validators.required]], // valor por defecto 5/10
+            recomendaria: ['si', [Validators.required]],
 		});
 	}
 
@@ -212,6 +215,8 @@ export class FormEncuestasComponent implements OnInit {
 				usuarioId: this.usuarioActual.data.user.id,
 				reservaId: this.reservaIdValida,
 				puntaje: this.puntaje,
+                calificacionMozo: this.encuestaForm.value.calificacionMozo,
+                recomendaria: this.encuestaForm.value.recomendaria,
 				comentario: this.encuestaForm.value.comentario.trim(),
 			};
 
@@ -260,4 +265,19 @@ export class FormEncuestasComponent implements OnInit {
 				return 'Selecciona una puntuación';
 		}
 	}
+
+
+    onCambiarCalificacionMozo(event: any) {
+        this.encuestaForm.patchValue({ calificacionMozo: event.detail.value });
+    }
+
+    onCambiarRecomendacion(event: any) {
+        this.encuestaForm.patchValue({ recomendaria: event.detail.value });
+    }
+
+
+    volverAtras()
+    {
+        this.navCtrl.back();
+    }
 }

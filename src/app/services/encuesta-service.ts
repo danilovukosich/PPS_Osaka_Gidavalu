@@ -21,6 +21,8 @@ export class EncuestaService {
 				puntaje: encuesta.puntaje,
 				comentario: encuesta.comentario,
 				reservaId: encuesta.reservaId,
+                calificacionMozo: encuesta.calificacionMozo,
+                recomendaria: encuesta.recomendaria
 			};
 
 			const data = await this.supabaseService.insertar(nuevaEncuesta, TABLA_ENCUESTAS);
