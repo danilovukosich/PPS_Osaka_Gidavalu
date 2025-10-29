@@ -18,7 +18,7 @@
                         
                         <section class="formulario">
 
-                            @if (minDate)
+                            @if(minDate)
                             {
                                 <div>
                                     <ion-datetime
@@ -49,8 +49,7 @@
                             </div>
                             
 
-                            <div>
-
+                            <!-- <div>
                                 <ion-label>
                                     Selecciona una mesa
                                 </ion-label>
@@ -59,14 +58,14 @@
                                     @for (mesa of mesas; track $index) 
                                     {
                                         <ion-select-option [value]="mesa.id">
-                                            Mesa {{ mesa.numero }}
+                                            Mesa {{ mesa.numeroMesa }}
                                         </ion-select-option>
                                     }
                                     </ion-select>
                                 </ion-item>
-                            </div>
+                            </div> -->
 
-                            <ion-button expand="block" type="submit" [disabled]="reservaForm.invalid || cargando">
+                            <ion-button expand="block" type="submit" >
                                 Solicitar reserva
                             </ion-button>
                         </section>

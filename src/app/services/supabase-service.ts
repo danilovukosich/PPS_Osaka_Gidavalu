@@ -8,6 +8,7 @@ import {
   CLAVE_ID,
   OBJECT_ORDEN,
   QUERY_RESERVA,
+  TABLA_SOLICITUD_RESERVAS,
   TABLA_USUARIO_DISPOSITIVO,
 } from '../constantes';
 import { ERolUsuario } from "../enums/ERolUsuario";
@@ -15,6 +16,7 @@ import { Mesa } from '../models/mesa';
 import { Reserva } from '../models/reserva';
 import { UsuarioDispositivoRolPerfil } from '../models/usuario-dispositivo';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
+import { EEstadoSolicitudReserva } from '../enums/EEstadoSolicitudReserva';
 
 @Injectable({
 	providedIn: 'root',
@@ -301,4 +303,30 @@ export class SupabaseService {
 		}
 		return data as T[];
 	}
+
+
+    async existeSolicitudReservaActiva(mesaId: number, fechaSeleccionada: Date) {
+        
+        const inicio = new Date(fechaSeleccionada);
+        inicio.setMinutes(inicio.getMinutes() - 45);
+
+        const fin = new Date(fechaSeleccionada);
+        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+
+        const { data, error } = await this.supabase
+            .from(TABLA_SOLICITUD_RESERVAS)
+            .select('*')
+            .eq('mesaId', mesaId)
+            .eq('estado', EEstadoSolicitudReserva.Aceptada)
+            .gte('fechaHora', inicio.toISOString())
+            .lte('fechaHora', fin.toISOString());
+
+        if (error) {
+            console.error(error);
+            throw new Error('Error al verificar reservas activas');
+        }
+
+        return data.length > 0;
+    }
+
 }

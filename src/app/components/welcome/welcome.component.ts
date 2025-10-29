@@ -1,7 +1,7 @@
 import { SupabaseService } from './../../services/supabase-service';
 import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonButton } from '@ionic/angular/standalone';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { QrService } from 'src/app/services/qr-service';
@@ -22,7 +22,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
+	imports: [IonButton, MostrarSiEsRol, MostrarSiEsPerfil,RouterLink],
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;

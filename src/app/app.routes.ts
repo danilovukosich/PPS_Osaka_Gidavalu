@@ -140,6 +140,11 @@ export const routes: Routes = [
                 loadComponent: () =>
                     import('./components/form-solicitud-reserva/form-solicitud-reserva.component').then(m => m.FormSolicitudReservaComponent),
             },
+            {
+                path: 'gestion-solicitud-reservas',
+                loadComponent: () =>
+                    import('./components/gestion-solicitudes-reservas/gestion-solicitudes-reservas.component').then(m => m.GestionSolicitudesReservasComponent),
+            },
 		],
 	},
 

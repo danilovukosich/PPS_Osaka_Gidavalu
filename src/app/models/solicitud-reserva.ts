@@ -3,8 +3,8 @@ import { Mesa } from "./mesa";
 export interface SolicitudReserva {
     id?: string;
     clienteId: string;
-    mesaId: string | null;
+    mesaId?: string | null;
     estado: number | null;
-    fecha:Date;
+    fechaHora:Date;
     mesa?: Mesa;
 }
