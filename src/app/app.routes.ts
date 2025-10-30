@@ -31,6 +31,10 @@ export const routes: Routes = [
 		loadComponent: () => import('./Pages/Auth/confirmacion/confirmacion.page').then(m => m.ConfirmacionPage),
 	},
 	{
+		path: 'google-sign-in',
+		loadComponent: () => import('./Pages/Auth/google-sign-in/google-sign-in.page').then(m => m.GoogleSignInPage),
+	},
+	{
 		path: 'home',
 		loadComponent: () => import('./Pages/Layouts/home/home.page').then(m => m.HomePage),
 		children: [
