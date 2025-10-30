@@ -39,7 +39,7 @@
                                 </span>
                             </ion-avatar>
                             <ion-label>
-                                <h2>{{ reserva.fechaHora | date:'short':'America/Argentina/Buenos_Aires' }}</h2>
+                                <h2>{{ reserva.fechaHora | date:'dd/MM/yy, h:mm a':'America/Argentina/Buenos_Aires' }}</h2>
                                 <p>
                                     <strong>Mesa: </strong> {{reserva.mesa?.numeroMesa ?? 'Sin mesa asignada'}}
                                 </p>

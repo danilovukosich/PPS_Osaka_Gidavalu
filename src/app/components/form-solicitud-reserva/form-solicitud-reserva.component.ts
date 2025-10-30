@@ -23,10 +23,6 @@ import { CommonModule } from '@angular/common';
         IonToolbar,
         IonButtons,
         IonTitle,
-        IonItem,
-        IonLabel,
-        IonSelect,
-        IonSelectOption,
         ReactiveFormsModule,
         CommonModule]
 })
@@ -140,13 +136,6 @@ export class FormSolicitudReservaComponent  implements OnInit {
 
         if(this.reservaForm.valid)
         {
-           
-            // const existeConflicto = await this.supabaseService.existeSolicitudReservaActiva(mesaId, this.fechaSeleccionada);
-
-            // if (existeConflicto) {
-            //     this.toast.warning('Ya existe una reserva activa para esa mesa en ese rango horario!');
-            //     return;
-            // }
 
             await this.solicitudReservaService.realizarSolicitudReserva(this.userId, this.fechaSeleccionada)
             this.toast.success('¡Reserva realizada con éxito!')

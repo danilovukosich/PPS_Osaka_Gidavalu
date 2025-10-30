@@ -2,9 +2,9 @@
     <div class="container">
         <section>
             <h1 class="titulo">
-                Gestion Reservas
+                Gestión Reservas
             </h1>
-            <div>Gestion de solicitudes de reserva pendientes</div>
+            <div>Gestión de solicitudes de reserva pendientes</div>
         </section>
         <section class="lista-solicitudes-reserva">
             @if(solicitudesReservas && solicitudesReservas.length > 0) 
@@ -40,19 +40,19 @@
                                 </span>
                             </ion-avatar>
                             <ion-label>
-                                <h2>{{ reserva.fechaHora | date:'short':'America/Argentina/Buenos_Aires' }}</h2>
+                                <h2>{{ reserva.fechaHora | date:'dd/MM/yy, h:mm a':'America/Argentina/Buenos_Aires' }}</h2>
                                 <p>
-                                    <strong>Mesa: </strong> {{reserva.mesa?.numeroMesa ?? 'Sin mesa asignada'}}
+                                    <strong>Cliente: </strong> {{reserva.usuario?.nombres ?? '---'}} {{reserva.usuario?.apellidos ?? '---'}}
                                 </p>
                                 <p>
                                     <strong>Estado: </strong> {{EEstadoSolicitudReserva[reserva.estado ?? 0]}}
                                 </p>
                             </ion-label>
                             <div>
-                                <ion-button color="secondary">
+                                <ion-button color="secondary" (click)="rechazarReserva(reserva.id ?? '')">
                                     <span class="material-icons">close</span>
                                 </ion-button>
-                                <ion-button>
+                                <ion-button  (click)="abrirModalAsignacionMesaReserva(reserva)">
 			                        <span class="material-icons">check</span>
 		                        </ion-button>
                             </div>
@@ -82,4 +82,61 @@
             }
         </section>
     </div>
+    <ion-modal [isOpen]="modalAsignacionAbierto" >
+        <ng-template>
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-button (click)="cerrarModalAsignacionMesaReserva()" color="secondary">
+                            <span class="material-icons">arrow_back</span>
+                        </ion-button>
+                    </ion-buttons>
+                    <ion-title >Seleccion de mesa</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            
+        <ion-content class="">
+            <section class="container">
+                <ion-card class="ion-padding custom-bg">
+                    <ion-card-content>
+
+                        <form [formGroup]="reservaForm" (ngSubmit)="aprobarSolicitudReserva()" class="ion-padding">
+                            <div>
+                                <h2 class="titulo-confimacion"> Selecciona una mesa para la reserva</h2>
+                                <section class="contenido-card">
+                                    <div>
+                                        <h2>Info de la reserva:</h2>
+                                        <p><strong>Fecha:</strong>{{reservaSeleccionada?.fechaHora  | date:'dd/MM/yy, h:mm a':'America/Argentina/Buenos_Aires' }}</p>
+                                        <p><strong>Cliente: </strong> {{reservaSeleccionada?.usuario?.nombres ?? '---'}} {{reservaSeleccionada?.usuario?.apellidos ?? '---'}}</p>
+    
+                                    </div>
+    
+                                    <ion-item class="seleccion-mesa">
+                                        <ion-select formControlName="mesaId" placeholder="Seleccioná una mesa">
+                                        @for (mesa of mesasDisponibles; track $index) 
+                                        {
+                                            <ion-select-option [value]="mesa.id">
+                                                Mesa {{ mesa.numeroMesa }}
+                                            </ion-select-option>
+                                        }
+                                        </ion-select>
+                                    </ion-item>
+
+                                </section>
+                            </div>
+                           <ion-button type="submit" color="primary" expand="block" class="boton-agregar" [disabled]="!reservaForm.valid">
+                                <span class="material-icons">add</span>
+                                Asignar mesa
+                            </ion-button>
+                        </form>
+                            
+                        
+                    </ion-card-content>
+                </ion-card>
+                
+            </section>
+            
+        </ion-content>
+        </ng-template>
+    </ion-modal>
 </ion-content>

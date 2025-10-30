@@ -29,8 +29,24 @@
 
 .lista-solicitudes-reserva {
     width: 100%;
+    margin-top: 1.5rem;
 }
 
 ion-item {
     width: 100%;
+}
+
+.titulo-confimacion{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ion-color-secondary);
+    padding-bottom: 1.5rem;
+}
+
+.contenido-card{
+    padding: 1.5rem 0rem;
+}
+
+.seleccion-mesa{
+    padding: 1.5rem 0rem;
 }

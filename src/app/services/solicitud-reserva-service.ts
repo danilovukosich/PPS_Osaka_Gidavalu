@@ -26,6 +26,7 @@ export class SolicitudReservaService {
 
             const reserva: SolicitudReserva = {
                 clienteId: clienteId,
+                usuarioId:clienteId,
                 estado: 0,
                 fechaHora:fecha,
             };

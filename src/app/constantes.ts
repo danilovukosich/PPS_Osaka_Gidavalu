@@ -176,4 +176,6 @@ export const QUERY_SOLICITUDES_RESERVAS = `
       cantidadComensales,
       tipoMesa,
       foto
-    )`;
+    ),
+    cliente:clienteId(*),
+    usuario:usuarioId(*)`;
