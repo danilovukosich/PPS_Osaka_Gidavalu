@@ -71,7 +71,7 @@ export class AuthService {
 	}
 
 	async loginWithGoogle() {
-		const redirectUrl = `${environment.baseUrl}home/welcome`;
+		const redirectUrl = `${environment.baseUrl}google-sign-in`;
 		const result = await this.supabaseService.signInWithGoogle(redirectUrl);
 		return result;
 	}

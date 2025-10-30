@@ -11,7 +11,7 @@ export class DeepLinkService {
 
 	initialize() {
 		App.addListener('appUrlOpen', (event: URLOpenListenerEvent) => {
-			// La URL será algo como: osaka://home/welcome#access_token=xxx&refresh_token=yyy
+			console.log('🔗 Deep link received:', event.url);
 			const url = event.url;
 			const params: Record<string, string> = {};
 
@@ -19,6 +19,7 @@ export class DeepLinkService {
 			const hashIndex = url.indexOf('#');
 			if (hashIndex !== -1) {
 				const hashPart = url.substring(hashIndex + 1);
+				console.log('📋 Hash part:', hashPart);
 
 				hashPart.split('&').forEach(param => {
 					const [key, value] = param.split('=');
@@ -30,26 +31,30 @@ export class DeepLinkService {
 
 			const accessToken = params['access_token'] || '';
 			const refreshToken = params['refresh_token'] || '';
+			console.log('🔑 Has tokens:', !!accessToken && !!refreshToken);
 
 			// Si hay access token, configurar la sesión
 			if (accessToken && refreshToken) {
+				console.log('⏳ Setting session...');
 				this.supabaseService
 					.setSession(accessToken, refreshToken)
 					.then(() => {
 						console.log('✅ Session set successfully');
+						console.log('🚀 Navigating to: /google-sign-in');
 						// Navegar a la página de bienvenida
-						this.router.navigateByUrl('/home/welcome', { replaceUrl: true });
+						this.router.navigateByUrl('/google-sign-in', { replaceUrl: true });
 					})
 					.catch(error => {
 						console.error('❌ Error setting session:', error);
+						console.log('🚀 Navigating to: /google-sign-in anyway');
 						// Navegar de todas formas
-						this.router.navigateByUrl('/home/welcome', { replaceUrl: true });
+						this.router.navigateByUrl('/google-sign-in', { replaceUrl: true });
 					});
 			} else {
 				// Si no hay tokens, extraer la ruta del deep link
 				console.log('ℹ️ No tokens found, extracting route from URL');
 				const urlObj = new URL(url.replace('osaka://', 'http://placeholder/'));
-				const slug = urlObj.pathname || '/home/welcome';
+				const slug = urlObj.pathname || '/google-sign-in';
 				console.log('🚀 Navigating to:', slug);
 				this.router.navigateByUrl(slug, { replaceUrl: true });
 			}
