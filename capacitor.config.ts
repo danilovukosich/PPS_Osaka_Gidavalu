@@ -20,6 +20,10 @@ const config: CapacitorConfig = {
 		PushNotifications: {
 			presentationOptions: ['badge', 'sound', 'alert'],
 		},
+		Browser: {
+			// Configuración para OAuth/Deep Links
+			windowName: '_self',
+		},
 	},
 	ios: {
 		// ... additional configuration

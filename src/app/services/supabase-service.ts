@@ -299,6 +299,7 @@ export class SupabaseService {
 			provider: 'google',
 			options: {
 				redirectTo,
+				skipBrowserRedirect: false, // Permite que Capacitor Browser maneje el redirect
 				queryParams: {
 					access_type: 'offline',
 					prompt: 'consent',

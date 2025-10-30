@@ -11,47 +11,47 @@ export class DeepLinkService {
 
 	initialize() {
 		App.addListener('appUrlOpen', (event: URLOpenListenerEvent) => {
-			console.log('App opened with URL:', event.url);
-
-			// La URL será algo como: myapp://logged#access_token=xxx&refresh_token=yyy
-			const url = new URL(event.url);
+			// La URL será algo como: osaka://home/welcome#access_token=xxx&refresh_token=yyy
+			const url = event.url;
 			const params: Record<string, string> = {};
 
-			// Parsear los parámetros del hash
-			if (url.hash) {
-				url.hash
-					.substring(1) // Remover el #
-					.split('&')
-					.forEach(param => {
-						const [key, value] = param.split('=');
+			// Parsear los parámetros del hash (después del #)
+			const hashIndex = url.indexOf('#');
+			if (hashIndex !== -1) {
+				const hashPart = url.substring(hashIndex + 1);
+
+				hashPart.split('&').forEach(param => {
+					const [key, value] = param.split('=');
+					if (key && value) {
 						params[key] = decodeURIComponent(value);
-					});
+					}
+				});
 			}
 
 			const accessToken = params['access_token'] || '';
 			const refreshToken = params['refresh_token'] || '';
 
-			console.log('Tokens received:', {
-				hasAccessToken: !!accessToken,
-				hasRefreshToken: !!refreshToken,
-			});
-
-			// Solo hacer sign in si tenemos un access token
-			if (accessToken) {
+			// Si hay access token, configurar la sesión
+			if (accessToken && refreshToken) {
 				this.supabaseService
 					.setSession(accessToken, refreshToken)
 					.then(() => {
-						console.log('Session set successfully');
-						// Navegar a la página de logged in
-						this.router.navigateByUrl('/home/welcome');
+						console.log('✅ Session set successfully');
+						// Navegar a la página de bienvenida
+						this.router.navigateByUrl('/home/welcome', { replaceUrl: true });
 					})
 					.catch(error => {
-						console.error('Error setting session:', error);
+						console.error('❌ Error setting session:', error);
+						// Navegar de todas formas
+						this.router.navigateByUrl('/home/welcome', { replaceUrl: true });
 					});
 			} else {
-				// Si no hay token, solo navegar a la ruta
-				const slug = url.pathname || '/home/welcome';
-				this.router.navigateByUrl(slug);
+				// Si no hay tokens, extraer la ruta del deep link
+				console.log('ℹ️ No tokens found, extracting route from URL');
+				const urlObj = new URL(url.replace('osaka://', 'http://placeholder/'));
+				const slug = urlObj.pathname || '/home/welcome';
+				console.log('🚀 Navigating to:', slug);
+				this.router.navigateByUrl(slug, { replaceUrl: true });
 			}
 		});
 	}
