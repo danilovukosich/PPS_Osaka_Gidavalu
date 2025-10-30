@@ -273,4 +273,8 @@ export class LoginPage implements OnInit {
 			password: user.password,
 		});
 	}
+
+	async loginWithGoogle() {
+		await this.auth.loginWithGoogle();
+	}
 }
