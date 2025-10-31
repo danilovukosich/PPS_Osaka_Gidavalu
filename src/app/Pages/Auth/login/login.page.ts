@@ -15,6 +15,7 @@ import {
 	IonMenu,
 	IonAvatar,
 	IonMenuToggle,
+	IonIcon,
 } from '@ionic/angular/standalone';
 import { NgToastService } from 'ng-angular-popup';
 // import { SpinnerService } from 'src/app/services/spinner-service';
@@ -29,6 +30,8 @@ import { EEstadoAprobacion } from 'src/app/enums/EEstadoAprobacion';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { ClienteCompleto } from 'src/app/models/cliente-completo';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { addIcons } from 'ionicons';
+import { logoGoogle } from 'ionicons/icons';
 
 @Component({
 	selector: 'app-login',
@@ -52,6 +55,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 		IonLabel,
 		IonAvatar,
 		IonMenuToggle,
+		IonIcon,
 		NombreRolPipe,
 		NombrePerfilPipe,
 	],
@@ -148,6 +152,9 @@ export class LoginPage implements OnInit {
 			email: ['', [Validators.required, Validators.email]],
 			password: ['', Validators.required],
 		});
+
+		// Registrar el ícono de Google
+		addIcons({ 'logo-google': logoGoogle });
 	}
 
 	ngOnInit() {}
