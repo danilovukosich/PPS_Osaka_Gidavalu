@@ -28,6 +28,7 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 import { Mesa } from 'src/app/models/mesa';
 import { MesaService } from 'src/app/services/mesa-service';
 import { NgToastService } from 'ng-angular-popup';
+import { EmailService } from 'src/app/services/email-service';
 
 @Component({
   selector: 'app-gestion-solicitudes-reservas',
@@ -65,7 +66,8 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 private form: FormBuilder,
                 private spinnerService: SpinnerService,
                 private mesaService:MesaService,
-                 private toast:NgToastService,
+                private toast:NgToastService,
+                private emailService: EmailService,
 
     ) { }
 
@@ -90,22 +92,38 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
 
     //rechazar reserva y asignar reserva
 
-    async rechazarReserva(solicitudReservaId:string)
+    async rechazarReserva(solicitudReserva: SolicitudReserva)
     {
-        this.solicitudReservaService.modificarSolicitudReserva(solicitudReservaId, {estado: EEstadoSolicitudReserva.Rechazada});
+        this.reservaSeleccionada = solicitudReserva;
+        this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id ?? '', {estado: EEstadoSolicitudReserva.Rechazada});
+
+        this.toast.success('¡Reserva rechazada!');
+        try {
+            await this.emailService.enviarEmailPersonalizado(
+                'Osaka Restaurant',
+                [this.reservaSeleccionada?.cliente?.email ?? ''],
+                '¡Tu reserva fue rechazada!',
+                'Te pedimos disculpas desde Osaka Restaurant.',
+                `Estimado ${this.reservaSeleccionada?.usuario?.nombres + ' ' + this.reservaSeleccionada?.usuario?.apellidos}`,
+                `Tu solicitud de reserva no ha sido aprobada. Lamentamos informate que tu reserva no ha podido ser aprobada, tenemos todo ocupado para el dia de la fecha.`
+            );
+            console.log('Email de notificación enviado correctamente');
+        } catch (emailError) {
+            console.error('Error enviando email de notificación:', emailError);
+        }
     }
 
     reservaSeleccionada!: SolicitudReserva | undefined;
     mesasDisponibles!:Mesa[];
 
-    async abrirModalAsignacionMesaReserva(solicitudReservaId:SolicitudReserva)
+    async abrirModalAsignacionMesaReserva(solicitudReserva:SolicitudReserva)
     {
         //abrir modal y setear id de reserva
       
         try {
             this.spinnerService.show()
 
-            this.reservaSeleccionada = solicitudReservaId;
+            this.reservaSeleccionada = solicitudReserva;
             this.mesasDisponibles = await this.mesaService.obtenerTodasLasMesas();
             console.log("Mesas disponibles:", this.mesasDisponibles, this.reservaSeleccionada);
             this.modalAsignacionAbierto = true;
@@ -138,12 +156,28 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 return;
             }
 
-            /////////////////////Poner Spinener y Toast
-            ////Envio de mails
+            ////Poner Spinener y Toast
             ////Escaneo de QR de mesa
             await this.solicitudReservaService.modificarSolicitudReserva(this.reservaSeleccionada?.id ?? '' , { estado: EEstadoSolicitudReserva.Aceptada, mesaId: mesaId })
-            
-            this.cerrarModalAsignacionMesaReserva()
+            try {
+                await this.emailService.enviarEmailPersonalizado(
+                    'Osaka Restaurant',
+                    [this.reservaSeleccionada?.cliente?.email ?? ''],
+                    '¡Su reserva ha sido aprobada, lo esperamos!',
+                    'Gracias por reservar tu mesa en Osaka Restaurant.',
+                    `Estimado ${this.reservaSeleccionada?.usuario?.nombres + ' ' + this.reservaSeleccionada?.usuario?.apellidos}`,
+                    `Tu solicitud de reserva ha sido aprobada. El dia de la fecha podes entrar y al sentarte escaneea el QR de la mesa para poder realizar tu pedido.`
+                );
+                console.log('Email de notificación enviado correctamente');
+            } catch (emailError) {
+                console.error('Error enviando email de notificación:', emailError);
+            }
+            finally{
+
+                this.cerrarModalAsignacionMesaReserva();
+                this.modalAsignacionReserva.dismiss(null, "cancel");
+            }
+
         }
     }
 
