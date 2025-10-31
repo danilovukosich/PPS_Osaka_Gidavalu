@@ -104,8 +104,15 @@
 
 						<ion-button expand="block" color="secondary" type="button" (click)="goToRegister()"> Crear cuenta </ion-button>
 
+						<div class="separador-google">
+							<div class="linea-separadora"></div>
+						</div>
+
 						<div id="login">
-							<ion-button (click)="loginWithGoogle()">Log In with Google</ion-button>
+							<ion-button (click)="loginWithGoogle()">
+								<ion-icon slot="start" name="logo-google"></ion-icon>
+								Log In with Google
+							</ion-button>
 						</div>
 					</section>
 

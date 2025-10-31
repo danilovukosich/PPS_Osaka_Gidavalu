@@ -16,7 +16,7 @@ import { SpinnerService } from 'src/app/services/spinner-service';
 	templateUrl: './google-sign-in.page.html',
 	styleUrls: ['./google-sign-in.page.scss'],
 	standalone: true,
-	imports: [IonButton, IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink],
+	imports: [IonButton, IonIcon, IonContent, CommonModule, FormsModule, RouterLink],
 })
 export class GoogleSignInPage implements OnInit {
 	mostrarError = false;
