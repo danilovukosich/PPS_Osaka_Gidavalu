@@ -1,3 +1,4 @@
+import { SolicitudReserva } from './../models/solicitud-reserva';
 import { MesasComponent } from './../components/mesas/mesas.component';
 import { createClient, RealtimeChannel } from "@supabase/supabase-js";
 import { NgToastService } from "ng-angular-popup";
@@ -305,7 +306,8 @@ export class SupabaseService {
 	}
 
 
-    async existeSolicitudReservaActiva(mesaId: number, fechaSeleccionada: Date) {
+    async existeSolicitudReservaActiva(mesaId: number, fechaSeleccionada: Date)
+    {
         
         const inicio = new Date(fechaSeleccionada);
         inicio.setMinutes(inicio.getMinutes() - 45);
@@ -326,7 +328,7 @@ export class SupabaseService {
             throw new Error('Error al verificar reservas activas');
         }
 
-        return data.length > 0;
+        return data.length > 0 ? data[0] : false;
     }
 
 }

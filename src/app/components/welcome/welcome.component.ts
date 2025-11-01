@@ -16,6 +16,9 @@ import { MostrarSiEsRol } from 'src/app/directives/mostrar-si-es-rol';
 import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { SolicitudReserva } from 'src/app/models/solicitud-reserva';
+import { SolicitudReservaService } from 'src/app/services/solicitud-reserva-service';
+import { EEstadoSolicitudReserva } from 'src/app/enums/EEstadoSolicitudReserva';
 
 @Component({
 	selector: 'app-welcome',
@@ -41,7 +44,8 @@ export class WelcomeComponent implements OnInit {
 		private reservaService: ReservaService,
 		private supabaseService: SupabaseService,
 		private notificacionesService: NotificacionesService,
-		private spinner: SpinnerService
+		private spinner: SpinnerService,
+        private solicitudReservaService:SolicitudReservaService
 	) {}
 
 	async ngOnInit() {
@@ -72,6 +76,9 @@ export class WelcomeComponent implements OnInit {
 				this.reservaActiva = res;
 			});
 		}, TABLA_RESERVAS);
+
+
+
 	}
 
 	// Métodos helper para vibración más fuerte
@@ -108,16 +115,61 @@ export class WelcomeComponent implements OnInit {
 
 			case 'qr-mesa':
 				if (this.rolPerfilService.esCliente(this.userRol)) {
-					if (this.reservaActiva) {
-						if (qrData.data == this.reservaActiva[0].mesaId) {
+					if (this.reservaActiva) 
+                    {
+						if (qrData.data == this.reservaActiva[0].mesaId) 
+                        {
 							this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
-						} else {
+						} 
+                        else 
+                        {
 							this.toast.danger('¡No tenes asignada esta mesa!');
 							await this.vibracionFuerte();
 						}
-					} else {
-						this.toast.danger('Debe solicitar una mesa primero!');
-						await this.vibracionFuerte();
+					} 
+                    else 
+                    {
+
+                        const fechaActual = new Date();
+
+                        const solicitudReserva = await this.supabaseService.existeSolicitudReservaActiva(qrData.data, fechaActual);
+
+                        this.toast.info(solicitudReserva);
+                        if(solicitudReserva == false)
+                        {
+                            this.toast.danger('Debe solicitar una mesa o poseer una reserva activa primero!');
+                            await this.vibracionFuerte();
+                            return;
+                        }
+
+
+                        try {
+                            this.spinner.show()
+
+                            if (solicitudReserva.mesaId == qrData.data)
+                            {
+                                const reserva = await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
+                                await this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id, { estado: EEstadoSolicitudReserva.Presente });
+                                this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
+                            }
+                            else
+                            {
+                                this.toast.danger('¡La reserva perstenece a otra mesa!');
+                            }
+                            
+                            
+                            //verificar que la mesa no este disponible en la asignacion de mesas cunado esta reserva esta activa
+                            
+
+                        } catch (error) {
+                            console.log(error);
+                            
+                        }
+                        finally{
+                            this.spinner.hide()
+                        }
+
+
 					}
 				} else {
 					this.router.navigate([`/home/detalle-mesa/${qrData.data}`]);
@@ -127,6 +179,7 @@ export class WelcomeComponent implements OnInit {
 
 			default:
 				this.toast.info('Este QR no es valido');
+                await this.vibracionFuerte();
 				break;
 		}
 	}

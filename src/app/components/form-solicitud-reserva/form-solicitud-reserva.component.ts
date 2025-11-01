@@ -73,13 +73,6 @@ export class FormSolicitudReservaComponent  implements OnInit {
             //mesaId: [null, Validators.required],
         });
 
-        this.reservaForm.get('fecha')?.valueChanges.subscribe(fecha => {
-            
-            this.fechaActual = this.minDate = hoy.toISOString().slice(0, 10);
-            console.log('FECHA selecs', this.fechaActual);
-
-        });
-
 
         try {
             this.spinner.show();
@@ -134,17 +127,24 @@ export class FormSolicitudReservaComponent  implements OnInit {
             
         }
 
-        if(this.reservaForm.valid)
-        {
-
-            await this.solicitudReservaService.realizarSolicitudReserva(this.userId, this.fechaSeleccionada)
-            this.toast.success('¡Reserva realizada con éxito!')
-            this.router.navigate([`/home/solicitud-reservas`]);
-        } 
-        else
-        {
-            this.toast.danger("¡Seleccione todos los campos!")
+        if (!this.reservaForm.valid || !fechaISO || !horaISO) {
+            this.toast.danger("¡Seleccione todos los campos!");
+            return;
         }
+
+        const ahora = new Date();
+
+        if (this.fechaSeleccionada <= ahora) 
+        {
+            this.toast.danger("¡La fecha y hora seleccionadas deben ser posteriores a la actual!");
+            return;
+        }
+
+        await this.solicitudReservaService.realizarSolicitudReserva(this.userId, this.fechaSeleccionada)
+        this.toast.success('¡Reserva realizada con éxito!')
+        this.router.navigate([`/home/solicitud-reservas`]);
+        
+        
     }
 
 }

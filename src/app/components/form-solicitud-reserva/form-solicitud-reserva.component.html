@@ -24,6 +24,7 @@
                                     <ion-datetime
 
                                     formControlName="fecha"
+                                    (ionChange)="reservaForm.get('fecha')?.setValue($event.detail.value)"
                                     [preferWheel]="false"
                                     presentation="date"
                                     locale="es-AR"
@@ -39,7 +40,8 @@
                             
                             <div> 
                                 <ion-datetime 
-                                formControlName="hora" 
+                                formControlName="hora"
+                                (ionChange)="reservaForm.get('hora')?.setValue($event.detail.value)"
                                 presentation="time" 
                                 [hourCycle]="'h23'" 
                                 
@@ -49,7 +51,7 @@
                             </div>
                             
 
-                            <ion-button expand="block" type="submit" >
+                            <ion-button expand="block" type="submit" [disabled]="!reservaForm.valid">
                                 Solicitar reserva
                             </ion-button>
                         </section>

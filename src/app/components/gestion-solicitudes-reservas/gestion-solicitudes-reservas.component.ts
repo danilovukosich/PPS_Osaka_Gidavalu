@@ -27,8 +27,10 @@ import { TABLA_SOLICITUD_RESERVAS } from 'src/app/constantes';
 import { SupabaseService } from 'src/app/services/supabase-service';
 import { Mesa } from 'src/app/models/mesa';
 import { MesaService } from 'src/app/services/mesa-service';
-import { NgToastService } from 'ng-angular-popup';
+import { NgToastComponent, NgToastService } from 'ng-angular-popup';
 import { EmailService } from 'src/app/services/email-service';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { timeout } from 'rxjs';
 
 @Component({
   selector: 'app-gestion-solicitudes-reservas',
@@ -49,7 +51,9 @@ import { EmailService } from 'src/app/services/email-service';
     IonToolbar,
     IonHeader,
     IonModal,
-    IonTitle]
+    IonTitle,
+    SpinnerComponent,
+    NgToastComponent]
 })
 export class GestionSolicitudesReservasComponent  implements OnInit {
 
@@ -73,24 +77,34 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
 
     async ngOnInit() 
     {
-        this.solicitudesReservas = await this.solicitudReservaService.obtenerSolicitudesReservasPorEstado(EEstadoSolicitudReserva.Pendiente);
-        this.supabaseService.subscribeToChanges((change: any) => {
-            this.solicitudReservaService.obtenerSolicitudesReservasPorEstado(EEstadoSolicitudReserva.Pendiente).then(res => {
-                this.solicitudesReservas = res;
-                console.log(res);
-                
+
+        try {
+            this.spinnerService.show();
+
+            this.solicitudesReservas = await this.solicitudReservaService.obtenerSolicitudesReservasPorEstado(EEstadoSolicitudReserva.Pendiente);
+            this.supabaseService.subscribeToChanges((change: any) => {
+                this.solicitudReservaService.obtenerSolicitudesReservasPorEstado(EEstadoSolicitudReserva.Pendiente).then(res => {
+                    this.solicitudesReservas = res;
+                    console.log(res);
+                    
+                });
+            }, TABLA_SOLICITUD_RESERVAS);
+    
+            this.reservaForm = this.form.group({
+                mesaId: [null, Validators.required],
             });
-        }, TABLA_SOLICITUD_RESERVAS);
-
-        this.reservaForm = this.form.group({
-            mesaId: [null, Validators.required],
-        });
-
-        console.log('solicitudes reservas:', this.solicitudesReservas);
+    
+            console.log('solicitudes reservas:', this.solicitudesReservas);
+        } catch (error) {
+            console.log('ERROR:', error);
+        }
+        finally {
+            this.spinnerService.hide();
+        }
     }
 
 
-    //rechazar reserva y asignar reserva
+  
 
     async rechazarReserva(solicitudReserva: SolicitudReserva)
     {
@@ -118,8 +132,7 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
 
     async abrirModalAsignacionMesaReserva(solicitudReserva:SolicitudReserva)
     {
-        //abrir modal y setear id de reserva
-      
+        
         try {
             this.spinnerService.show()
 
@@ -139,7 +152,7 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
 
     async aprobarSolicitudReserva()
     {
-        this.toast.success('Mesa asignada!')
+        
         const mesaId = this.reservaForm.get('mesaId')?.value;
 
         if (this.reservaForm.valid) 
@@ -156,7 +169,6 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 return;
             }
 
-            ////Poner Spinener y Toast
             ////Escaneo de QR de mesa
             await this.solicitudReservaService.modificarSolicitudReserva(this.reservaSeleccionada?.id ?? '' , { estado: EEstadoSolicitudReserva.Aceptada, mesaId: mesaId })
             try {
@@ -169,6 +181,12 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                     `Tu solicitud de reserva ha sido aprobada. El dia de la fecha podes entrar y al sentarte escaneea el QR de la mesa para poder realizar tu pedido.`
                 );
                 console.log('Email de notificación enviado correctamente');
+
+                this.toast.success('Mesa asignada!');
+                
+
+
+
             } catch (emailError) {
                 console.error('Error enviando email de notificación:', emailError);
             }
