@@ -71,7 +71,8 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - graficos de encuestas
   - Push notifications
     - Nuevo registro
-    - Pedido solicitado 
+    - Pedido solicitado
+  - Login con redes sociales
   
     
 - Valentín Thourte
@@ -86,6 +87,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Push notifications
     - Pedido pendiente de entrega
     - Solicitud de cuenta
+  - Delivery
   
  
 - Danilo Vukosich
@@ -94,13 +96,15 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Readme
   - ABM de mesas
   - Gestión de mesas
-  - Gestión de reservas (Lista de espera)
+  - Gestión de lista de espera
   - Chat de mozo con clientes
   - Juego simon
   - Descuentos
   - Push notifications
     - Chat mozo/cliente
-    - Lista de espera   
+    - Lista de espera
+  - Solicitud de reservas
+  - Gestion de reservas
 
 
 
