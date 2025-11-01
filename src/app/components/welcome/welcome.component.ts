@@ -2,7 +2,7 @@ import { SupabaseService } from './../../services/supabase-service';
 import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonButton } from '@ionic/angular/standalone';
+import { IonButton, IonInput } from '@ionic/angular/standalone';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { QrService } from 'src/app/services/qr-service';
 import { NgToastService } from 'ng-angular-popup';
@@ -22,7 +22,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
+	imports: [IonInput, IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;
@@ -133,8 +133,7 @@ export class WelcomeComponent implements OnInit {
 
 	async solicitarMesa() {
 		try {
-
-            this.spinner.show();
+			this.spinner.show();
 
 			const mesaSolicitada = await this.reservaService.realizarReserva(this.userId);
 			if (mesaSolicitada == false) {
@@ -151,11 +150,13 @@ export class WelcomeComponent implements OnInit {
 				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Maitre);
 			}
 		} catch (error) {
-            
 			throw error;
+		} finally {
+			this.spinner.hide();
 		}
-        finally{
-            this.spinner.hide();
-        }
+	}
+
+	irDelivery() {
+		this.router.navigate([`/home/delivery-cliente/${this.userId}`]);
 	}
 }
