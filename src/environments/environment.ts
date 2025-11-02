@@ -13,6 +13,7 @@ export const environment = {
 	oneSignalId: 'c5169bdf-a87d-4ad6-9dc7-01cdd6ceede4',
 	oneSignalRestAPIKey:
 		'os_v2_app_yuljxx5ipvfnnhohahg5ntxn4shh3zoysroebbnd7zswg53r7np2a2l37cl3ujo2hneobgbx5plvfs4wuflhefpbvrl4vyjtb6pmm5q',
+	googleMapsApiKey: 'AIzaSyCjIq2VkkZB4AKkaWoD_c8MPQZf2Jzn7rQ',
 };
 
 export const environmentMail = {

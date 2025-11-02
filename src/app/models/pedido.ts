@@ -13,4 +13,5 @@ export interface Pedido {
 	created_at?: Date;
 	descuento?: number;
 	propina?: number;
+	direccionEntrega?: string;
 }

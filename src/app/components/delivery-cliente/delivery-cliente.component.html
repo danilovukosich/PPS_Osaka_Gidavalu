@@ -1,0 +1,57 @@
+<ion-content class="ion-padding">
+	@if (pedido) {
+	<ion-card class="ion-margin-top">
+		<ion-card-header>
+			<ion-card-title class="ion-text-center">Tu pedido está en camino 🚚</ion-card-title>
+		</ion-card-header>
+
+		<ion-card-content>
+			<ion-item lines="none">
+				<ion-label><strong>Número de pedido:</strong></ion-label>
+				<ion-note slot="end">{{ pedido.id }}</ion-note>
+			</ion-item>
+
+			<ion-item lines="none">
+				<ion-label><strong>Estado:</strong></ion-label>
+				<ion-note slot="end">{{ pedido.estado }}</ion-note>
+			</ion-item>
+
+			<ion-item lines="none">
+				<ion-label><strong>Dirección de entrega:</strong></ion-label>
+				<ion-note slot="end">{{ pedido.direccionEntrega }}</ion-note>
+			</ion-item>
+
+			<ion-item lines="none">
+				<ion-label><strong>Total:</strong></ion-label>
+				<ion-note slot="end">{{ pedido.monto | currency : 'ARS' }}</ion-note>
+			</ion-item>
+
+			<div class="ion-text-center ion-margin-top">
+				<p class="ion-text-wrap">Podés seguir el recorrido del repartidor en el mapa:</p>
+			</div>
+		</ion-card-content>
+	</ion-card>
+	}
+
+	<!-- Si el pedido NO existe -->
+	@else {
+	<ion-card class="ion-margin-top">
+		<ion-card-header>
+			<ion-card-title class="ion-text-center">¡Aún no hiciste un pedido! 🍔</ion-card-title>
+		</ion-card-header>
+
+		<ion-card-content>
+			<p class="ion-text-center ion-margin-bottom">Ingresá tu dirección o marcá tu ubicación en el mapa para comenzar tu pedido.</p>
+
+			<!-- EVENTO PARA EL MAPA PARA ACTUALIZAR UBICACION -->
+			<app-direccion-autocompletar (onCambioLugar)="ubicacion = $event" [ubicacion]="ubicacion"></app-direccion-autocompletar>
+
+			<!-- Botón para ir al menú -->
+			<div class="ion-text-center ion-margin-top">
+				<ion-button color="primary" expand="block" (click)="irAlMenu()"> Confirmar dirección</ion-button>
+			</div>
+		</ion-card-content>
+	</ion-card>
+	}
+	<app-mapa-display (onMapClick)="onMapaClickeado($event)" [destino]="ubicacion" [mostrarRuta]="false"></app-mapa-display>
+</ion-content>
