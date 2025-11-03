@@ -227,50 +227,48 @@ export class SupabaseService {
 		});
 	}
 
-    async existeReservaEstados(clave:string, valor:string, estados:any[]): Promise<any> {
-        const { data, error } = await this.supabase
-            .from('reservas')
-            .select('*')
-            .eq(clave, valor)
-            .in('estado', estados);
+	async existeReservaEstados(clave: string, valor: string, estados: any[]): Promise<any> {
+		const { data, error } = await this.supabase.from('reservas').select('*').eq(clave, valor).in('estado', estados);
 
-        if (error) throw error;
-        
-        // return data.length > 0;
-        return data.length > 0 ? data : false;
-    }
+		if (error) throw error;
 
-    async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
-        const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
+		// return data.length > 0;
+		return data.length > 0 ? data : false;
+	}
 
-        if (error) throw error;
+	async existeReservaEstadosPorMesaId(mesaId: string, estados: any[]): Promise<any> {
+		const { data, error } = await this.supabase.from('reservas').select(QUERY_RESERVA).eq('mesaId', mesaId).in('estado', estados);
 
-        // return data.length > 0;
-        return data.length > 0 ? data : false;
-    }
+		if (error) throw error;
 
+		// return data.length > 0;
+		return data.length > 0 ? data : false;
+	}
 
-    subscribeToChanges(onNewChange: (objet: any) => void, table:string ): RealtimeChannel {
-        this.channel = this.supabase.channel(`${table}-channel`)
-            .on('postgres_changes', {
-                event: '*',
-                schema: 'public',
-                table: table
-            }, (payload) => {
-                const newChange = payload.new as any;
-                onNewChange(newChange);
-            }).subscribe((status) => {
-                console.log('Realtime subscription status:', status);
-            });
+	subscribeToChanges(onNewChange: (objet: any) => void, table: string): RealtimeChannel {
+		this.channel = this.supabase
+			.channel(`${table}-channel`)
+			.on(
+				'postgres_changes',
+				{
+					event: '*',
+					schema: 'public',
+					table: table,
+				},
+				payload => {
+					const newChange = payload.new as any;
+					onNewChange(newChange);
+				}
+			)
+			.subscribe(status => {
+				console.log('Realtime subscription status:', status);
+			});
 
-        return this.channel!;
-    }
+		return this.channel!;
+	}
 
-
-    async obtenerMesasDisponibles(): Promise<Mesa[]> {
-        const { data, error } = await this.supabase
-            .from('mesas')
-            .select(`
+	async obtenerMesasDisponibles(): Promise<Mesa[]> {
+		const { data, error } = await this.supabase.from('mesas').select(`
             *,
             reservas(*)
             `);
@@ -356,4 +354,24 @@ export class SupabaseService {
         return data.length > 0 ? data[0] : false;
     }
 
+	async signInWithGoogle(redirectTo: string) {
+		return this.supabase.auth.signInWithOAuth({
+			provider: 'google',
+			options: {
+				redirectTo,
+				skipBrowserRedirect: false, // Permite que Capacitor Browser maneje el redirect
+				queryParams: {
+					access_type: 'offline',
+					prompt: 'consent',
+				},
+			},
+		});
+	}
+
+	async setSession(accessToken: string, refreshToken: string) {
+		return this.supabase.auth.setSession({
+			access_token: accessToken,
+			refresh_token: refreshToken,
+		});
+	}
 }

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
 	appId: 'io.ionic.starter',
-	appName: 'Osaka',
+	appName: 'osaka',
 	webDir: 'www',
 	plugins: {
 		StatusBar: {
@@ -19,6 +19,10 @@ const config: CapacitorConfig = {
 		},
 		PushNotifications: {
 			presentationOptions: ['badge', 'sound', 'alert'],
+		},
+		Browser: {
+			// Configuración para OAuth/Deep Links
+			windowName: '_self',
 		},
 	},
 	ios: {

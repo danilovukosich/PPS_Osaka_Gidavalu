@@ -31,6 +31,10 @@ export const routes: Routes = [
 		loadComponent: () => import('./Pages/Auth/confirmacion/confirmacion.page').then(m => m.ConfirmacionPage),
 	},
 	{
+		path: 'google-sign-in',
+		loadComponent: () => import('./Pages/Auth/google-sign-in/google-sign-in.page').then(m => m.GoogleSignInPage),
+	},
+	{
 		path: 'home',
 		loadComponent: () => import('./Pages/Layouts/home/home.page').then(m => m.HomePage),
 		children: [
@@ -130,21 +134,26 @@ export const routes: Routes = [
 				loadComponent: () =>
 					import('./components/resultado-encuestas/resultado-encuestas.component').then(m => m.ResultadoEncuestasComponent),
 			},
-            {
-                path: 'solicitud-reservas',
-                loadComponent: () =>
-                    import('./components/solicitud-reservas/solicitud-reservas.component').then(m => m.SolicitudReservasComponent),
-            },
-            {
-                path: 'form-solicitud-reservas',
-                loadComponent: () =>
-                    import('./components/form-solicitud-reserva/form-solicitud-reserva.component').then(m => m.FormSolicitudReservaComponent),
-            },
-            {
-                path: 'gestion-solicitud-reservas',
-                loadComponent: () =>
-                    import('./components/gestion-solicitudes-reservas/gestion-solicitudes-reservas.component').then(m => m.GestionSolicitudesReservasComponent),
-            },
+      {
+          path: 'solicitud-reservas',
+          loadComponent: () =>
+              import('./components/solicitud-reservas/solicitud-reservas.component').then(m => m.SolicitudReservasComponent),
+      },
+      {
+          path: 'form-solicitud-reservas',
+          loadComponent: () =>
+              import('./components/form-solicitud-reserva/form-solicitud-reserva.component').then(m => m.FormSolicitudReservaComponent),
+      },
+      {
+          path: 'gestion-solicitud-reservas',
+          loadComponent: () =>
+              import('./components/gestion-solicitudes-reservas/gestion-solicitudes-reservas.component').then(m => m.GestionSolicitudesReservasComponent),
+      },
+			{
+				path: 'delivery-cliente/:clienteId',
+				loadComponent: () =>
+					import('./components/delivery-cliente/delivery-cliente.component').then(m => m.DeliveryClienteComponent),
+			},
 		],
 	},
 

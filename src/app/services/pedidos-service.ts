@@ -112,4 +112,8 @@ export class PedidosService {
 	async asignarDescuentoPedido(id: string | undefined, descuento: number) {
 		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
 	}
+
+	obtenerPedidoDeliveryActivoDeCliente(clienteId: string): Pedido | undefined {
+		return undefined;
+	}
 }

@@ -1,53 +1,72 @@
 <div class="welcome">
-    <div class="texto-bienvenida">
-        <strong>👋 Bienvenido!</strong>
-    </div>
+	<div class="texto-bienvenida">
+		<strong>👋 Bienvenido!</strong>
+	</div>
 
+	<!-- CLIENTE y MAITRE-->
+	<section class="qr-container">
+		<div>
+			<img
+				*appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]"
+				class="imagen"
+				src="assets/images/qr-image.png"
+				alt="descripcion"
+				width="280"
+			/>
 
-    <!-- CLIENTE y MAITRE-->
-    <section class="qr-container" >
-        <div>
+			<img
+				*appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]"
+				class="imagen"
+				src="assets/images/qr-image.png"
+				alt="descripcion"
+				width="280"
+			/>
 
-            <img *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" class="imagen"
-                src="assets/images/qr-image.png"
-                alt="descripcion"
-                width="280"
-            />
+			<img
+				*appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]"
+				class="imagen"
+				src="assets/images/imagen-principal-guest.png"
+				alt="descripcion"
+				width="280"
+			/>
 
-            <img *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" class="imagen"
-                src="assets/images/qr-image.png"
-                alt="descripcion"
-                width="280"
-            />
+			<img
+				*appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]"
+				class="imagen"
+				src="assets/images/imagen-principal-guest.png"
+				alt="descripcion"
+				width="280"
+			/>
 
-            <img *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" class="imagen"
-                src="assets/images/imagen-principal-guest.png"
-                alt="descripcion"
-                width="280"
-            />
+			<div *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]">
+				<ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo"> Escaneá aquí </ion-button>
+				<div class="texto-boton">Escaneá los codigos QR del local.</div>
+			</div>
+			<div *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]">
+				<ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo"> Escaneá aquí </ion-button>
+				<div class="texto-boton">
+					Escaneá los codigos QR del local <br />
+					<div *appMostrarSiEsRol="ERolUsuario.ClienteRegistrado" class="delivery-text">
+						o <br />
+						hacé tu pedido por delivery <br />
+						<ion-button size="medium" color="secondary" (click)="irDelivery()" class="boton-escaneo"> Delivery </ion-button>
+					</div>
+				</div>
+			</div>
 
-            <img *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" class="imagen"
-                src="assets/images/imagen-principal-guest.png"
-                alt="descripcion"
-                width="280"
-            />
+			<div *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]">
+				<div class="texto-boton">
+					Bienvenido al sistema de gestión de Osaka. Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+				</div>
+			</div>
 
-            <div *appMostrarSiEsPerfil="[EPerfilEmpleado.Maitre]" >
-                <ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo">
-                    Escaneá aquí
-                </ion-button>
-                <div class="texto-boton">
-                    Escaneá los codigos QR del local.
-                </div>
-            </div>
-            <div *appMostrarSiEsRol="[ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado]" >
-                <ion-button size="medium" color="primary" (click)="escanearQr()" class="boton-escaneo">
-                    Escaneá aquí
-                </ion-button>
-                <div class="texto-boton">
-                    Escaneá los codigos QR del local.
-                </div>
-            </div>
+			<div *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]">
+				<div class="texto-boton">
+					Bienvenido al sistema de gestión de Osaka. Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+				</div>
+			</div>
+		</div>
+	</section>
 
             <div *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" >
                 
@@ -84,3 +103,6 @@
     <!-- GRAL -->
     
 </div>
+
+<!-- <ion-input type="text">Direccion</ion-input>
+<google-map height="400px" width="100%" [center]="center" [zoom]="15"> </google-map> -->
