@@ -169,9 +169,14 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 return;
             }
 
-            ////Escaneo de QR de mesa
-            await this.solicitudReservaService.modificarSolicitudReserva(this.reservaSeleccionada?.id ?? '' , { estado: EEstadoSolicitudReserva.Aceptada, mesaId: mesaId })
+            
             try {
+                this.spinnerService.show()
+
+                
+                await this.solicitudReservaService.modificarSolicitudReserva(this.reservaSeleccionada?.id ?? '' , { estado: EEstadoSolicitudReserva.Aceptada, mesaId: mesaId })
+                
+                
                 await this.emailService.enviarEmailPersonalizado(
                     'Osaka Restaurant',
                     [this.reservaSeleccionada?.cliente?.email ?? ''],
@@ -191,9 +196,11 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 console.error('Error enviando email de notificación:', emailError);
             }
             finally{
-
+                
                 this.cerrarModalAsignacionMesaReserva();
+                this.spinnerService.hide()
                 this.modalAsignacionReserva.dismiss(null, "cancel");
+
             }
 
         }
