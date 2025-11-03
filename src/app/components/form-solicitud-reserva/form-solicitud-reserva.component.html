@@ -1,0 +1,70 @@
+<ion-content>
+    <ion-header >
+        <ion-toolbar>
+            <ion-buttons slot="start">
+                <ion-button (click)="volver()" color="secondary">
+                    <span class="material-icons">arrow_back</span>
+                </ion-button>
+            </ion-buttons>
+            <ion-title class="titulo">Solicitar reserva</ion-title>
+        </ion-toolbar>
+    </ion-header>
+    <div class="container">
+        <section class="modal-container">
+            <section class="custom-bg">
+                <ion-card-content>
+                    
+                    <form [formGroup]="reservaForm" (ngSubmit)="solicitarReserva()">
+                        
+                        <section class="formulario">
+
+                            @if(minDate)
+                            {
+                                <div>
+                                    <ion-datetime
+
+                                    formControlName="fecha"
+                                    (ionChange)="reservaForm.get('fecha')?.setValue($event.detail.value)"
+                                    [preferWheel]="false"
+                                    presentation="date"
+                                    locale="es-AR"
+                                    [min]="minDate"
+                                    [hourCycle]="'h23'"
+                                    >
+                                        <span slot="title">Selecciona una fecha y un horario</span>
+                                        
+                                    </ion-datetime>
+                                </div>
+                            }
+
+                            
+                            <div> 
+                                <ion-datetime 
+                                formControlName="hora"
+                                (ionChange)="reservaForm.get('hora')?.setValue($event.detail.value)"
+                                presentation="time" 
+                                [hourCycle]="'h23'" 
+                                
+                                > 
+                                    <span slot="title">Selecciona un horario</span> 
+                                </ion-datetime> 
+                            </div>
+                            
+
+                            <ion-button expand="block" type="submit" [disabled]="!reservaForm.valid">
+                                Solicitar reserva
+                            </ion-button>
+                        </section>
+                        
+
+                    </form>
+                    
+                </ion-card-content>
+            </section>
+        </section>
+    </div>
+    
+    
+</ion-content>                                                                                              
+
+   

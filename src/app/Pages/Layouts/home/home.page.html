@@ -36,6 +36,7 @@
 			<span class="material-icons">table_bar</span>
 			Mesas
 		</ion-tab-button>
+        
 
 		<ion-tab-button *ngIf="tieneRol([ERolUsuario.Duenio, ERolUsuario.Supervisor])" routerLink="empleados">
 			<span class="material-icons">person_add</span>
@@ -103,6 +104,18 @@
 		>
 			<span class="material-icons">qr_code_scanner</span>
 			Escaner QR
+		</ion-tab-button>
+
+        <ion-tab-button
+			*ngIf="tieneRol([ERolUsuario.ClienteAnonimo, ERolUsuario.ClienteRegistrado])"
+			color="primary"
+			shape="round"
+			routerLink="solicitud-reservas"
+		>
+        <span class="material-symbols-outlined">
+        event
+        </span>
+			Reservas
 		</ion-tab-button>
 	</ng-container>
 </ion-tab-bar>

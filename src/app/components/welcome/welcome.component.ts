@@ -1,7 +1,7 @@
 import { SupabaseService } from './../../services/supabase-service';
 import { EPerfilEmpleado } from './../../enums/EPerfilEmpleado';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonInput } from '@ionic/angular/standalone';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { QrService } from 'src/app/services/qr-service';
@@ -16,13 +16,16 @@ import { MostrarSiEsRol } from 'src/app/directives/mostrar-si-es-rol';
 import { MostrarSiEsPerfil } from 'src/app/directives/mostrar-si-es-perfil';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { SolicitudReserva } from 'src/app/models/solicitud-reserva';
+import { SolicitudReservaService } from 'src/app/services/solicitud-reserva-service';
+import { EEstadoSolicitudReserva } from 'src/app/enums/EEstadoSolicitudReserva';
 
 @Component({
 	selector: 'app-welcome',
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonInput, IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
+	imports: [IonInput, IonButton, MostrarSiEsRol, MostrarSiEsPerfil,RouterLink],
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;
@@ -41,7 +44,8 @@ export class WelcomeComponent implements OnInit {
 		private reservaService: ReservaService,
 		private supabaseService: SupabaseService,
 		private notificacionesService: NotificacionesService,
-		private spinner: SpinnerService
+		private spinner: SpinnerService,
+        private solicitudReservaService:SolicitudReservaService
 	) {}
 
 	async ngOnInit() {
@@ -72,6 +76,9 @@ export class WelcomeComponent implements OnInit {
 				this.reservaActiva = res;
 			});
 		}, TABLA_RESERVAS);
+
+
+
 	}
 
 	// Métodos helper para vibración más fuerte
@@ -107,17 +114,64 @@ export class WelcomeComponent implements OnInit {
 				break;
 
 			case 'qr-mesa':
-				if (this.rolPerfilService.esCliente(this.userRol)) {
-					if (this.reservaActiva) {
-						if (qrData.data == this.reservaActiva[0].mesaId) {
+				if (this.rolPerfilService.esCliente(this.userRol)) 
+                {
+					if (this.reservaActiva)//SOLICITUD MESA
+                    {
+						if (qrData.data == this.reservaActiva[0].mesaId) 
+                        {
 							this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
-						} else {
+						} 
+                        else 
+                        {
 							this.toast.danger('¡No tenes asignada esta mesa!');
 							await this.vibracionFuerte();
 						}
-					} else {
-						this.toast.danger('Debe solicitar una mesa primero!');
-						await this.vibracionFuerte();
+					} 
+                    else //SOLICITUD RESERVA
+                    {
+
+                        const fechaActual = new Date();
+
+                        //Verifico si tiene reserva activa el usuario
+                        const solicitudReserva = await this.supabaseService.existeSolicitudReservaActivaMesaCliente(qrData.data, fechaActual, this.userId);
+                        if(solicitudReserva == false)
+                        {
+                            this.toast.danger('Debe solicitar una mesa o poseer una reserva activa primero!');
+                            await this.vibracionFuerte();
+                            return;
+                        }
+
+
+                        try {
+                            this.spinner.show()
+
+                            //Verifico si el id de la mesa de la reserva es igual al id del qr de la mesa 
+                            if (solicitudReserva.mesaId == qrData.data)
+                            {
+                                //creo una reserva con el id del cliente y de la mesa
+                                await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
+                                await this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id, { estado: EEstadoSolicitudReserva.Presente });
+                                this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
+                            }
+                            else
+                            {
+                                this.toast.danger('¡La reserva pertenece a otra mesa!');
+                            }
+                            
+                            
+                            //verificar que la mesa no este disponible en la asignacion de mesas cunado esta reserva esta activa
+                            
+
+                        } catch (err:any) {
+                            console.log(err);
+                            this.toast.danger('No se pudieron obtener las reservas: ' + err.message);
+                        }
+                        finally{
+                            this.spinner.hide()
+                        }
+
+
 					}
 				} else {
 					this.router.navigate([`/home/detalle-mesa/${qrData.data}`]);
@@ -127,6 +181,7 @@ export class WelcomeComponent implements OnInit {
 
 			default:
 				this.toast.info('Este QR no es valido');
+                await this.vibracionFuerte();
 				break;
 		}
 	}

@@ -134,6 +134,21 @@ export const routes: Routes = [
 				loadComponent: () =>
 					import('./components/resultado-encuestas/resultado-encuestas.component').then(m => m.ResultadoEncuestasComponent),
 			},
+      {
+          path: 'solicitud-reservas',
+          loadComponent: () =>
+              import('./components/solicitud-reservas/solicitud-reservas.component').then(m => m.SolicitudReservasComponent),
+      },
+      {
+          path: 'form-solicitud-reservas',
+          loadComponent: () =>
+              import('./components/form-solicitud-reserva/form-solicitud-reserva.component').then(m => m.FormSolicitudReservaComponent),
+      },
+      {
+          path: 'gestion-solicitud-reservas',
+          loadComponent: () =>
+              import('./components/gestion-solicitudes-reservas/gestion-solicitudes-reservas.component').then(m => m.GestionSolicitudesReservasComponent),
+      },
 			{
 				path: 'delivery-cliente/:clienteId',
 				loadComponent: () =>

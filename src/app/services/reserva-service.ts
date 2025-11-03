@@ -46,6 +46,35 @@ export class ReservaService {
 		}
 	}
 
+    async crearReservaConMesa(clienteId: string, mesaId:string) {
+        try {
+            const existe = await this.supabaseService.existeReservaEstados('clienteId', clienteId, [1, 2]);
+            if (existe) {
+                console.log('Existe: ', existe);
+                return false;
+            }
+
+            const reserva: Reserva = {
+                clienteId: clienteId,
+                mesaId: mesaId,
+                estado: 2,
+            };
+
+            const data = await this.supabaseService.insertar(reserva, TABLA_RESERVAS);
+            console.log('DATA', data);
+            const noti: Notificacion = {
+                titulo: 'Solicitud de mesa',
+                contenido: '¡Tenes un nuevo cliente en la lista de espera!',
+            };
+
+            await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Maitre);
+
+            return data;
+        } catch (error) {
+            return error;
+        }
+    }
+
 	async modificarReserva(reservaId: string, campos: any) {
 		await this.supabaseService.actualizarPorId(TABLA_RESERVAS, reservaId, campos);
 	}
