@@ -34,6 +34,9 @@ import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { AuthService } from 'src/app/services/auth-service';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
+import { PedidoDelivery } from 'src/app/models/pedido-delivery';
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -85,6 +88,7 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	swiperModules = [IonicSlides];
 	productos: Producto[] = [];
 	pedidoExistente: Pedido | undefined;
+	direccion: string = '';
 	constructor(
 		private route: ActivatedRoute,
 		private productosService: ProductosService,
@@ -93,21 +97,27 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 		private spinner: SpinnerService,
 		private toast: NgToastService,
 		private router: Router,
-		private notificacionesService: NotificacionesService
+		private notificacionesService: NotificacionesService,
+		private authService: AuthService
 	) {}
 	async ngOnInit() {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
 		});
-
 		this.productos = await this.productosService.obtenerTodosProductos();
 		this.categorias = [
 			{ id: 'comidas', label: 'Comidas', productos: this.comidas },
 			{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
 			{ id: 'postres', label: 'Postres', productos: this.postres },
 		];
-		debugger;
-		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
+		if (this.mesaId != '-') {
+			this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
+		} else {
+			this.mesaId = undefined;
+			const navigation = this.router.currentNavigation();
+			this.direccion = navigation?.extras.state?.['direccionSeleccionada'];
+			this.pedidoExistente = (await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado())?.pedido;
+		}
 
 		this.completarCantidadesSiCorresponde();
 	}
@@ -229,6 +239,7 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	}
 
 	async confirmarPedido() {
+		debugger;
 		try {
 			if (Object.keys(this.cantidades).length == 0) {
 				this.toast.danger('Debes seleccionar por lo menos un producto!');
@@ -262,25 +273,39 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 
 				if (this.pedidoExistente) await this.pedidosService.eliminarPedido(this.pedidoExistente.id);
 
-				const reserva = await this.reservaService.obtenerReservaPorMesaId(this.mesaId);
+				const reserva = this.mesaId ? await this.reservaService.obtenerReservaPorMesaId(this.mesaId) : null;
 
 				const pedido: Pedido = {
 					comandas: Object.values(comandasMap),
 					monto: this.importeTotal,
 					tiempoElaboracion: this.tiempoTotal,
 					reserva: reserva,
-					reservaId: reserva.id,
+					reservaId: reserva?.id,
 					estado: EEstadoPedido.Pendiente,
 				};
-
+				debugger;
 				const pedidoId = await this.pedidosService.crearPedido(pedido);
-
 				this.toast.success('¡Pedido creado con éxito!');
 				const titulo = 'Pedido pendiente';
-				const contenido = `El pedido de la mesa ${reserva.mesa.numeroMesa} está pendiente de revisión`;
+				const contenido = this.mesaId
+					? `El pedido de la mesa ${reserva.mesa.numeroMesa} está pendiente de revisión`
+					: 'Hay un nuevo pedido de delivery pendiente de revisión';
 				const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
-				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
-				this.router.navigate([`/home/mesa-cliente/${this.mesaId}`]);
+				if (this.mesaId) {
+					await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+					this.router.navigate([`/home/mesa-cliente/${this.mesaId}`]);
+				} else {
+					const user = await this.authService.getUsuarioActual();
+					const pedidoDelivery: PedidoDelivery = {
+						id: pedidoId,
+						clienteId: user.data.user?.id!,
+						direccionEntrega: this.direccion,
+					};
+
+					await this.pedidosService.crearPedidoDelivery(pedidoDelivery);
+					await this.notificacionesService.sendPushNotificationPorRoles(noti, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
+					this.router.navigate([`/home/delivery-cliente`]);
+				}
 			}
 		} catch (err: any) {
 			this.toast.danger(`Error al crear pedido: ${err.message}`);

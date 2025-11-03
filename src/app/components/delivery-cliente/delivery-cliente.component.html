@@ -6,14 +6,14 @@
 		</ion-card-header>
 
 		<ion-card-content>
-			<ion-item lines="none">
+			<!-- <ion-item lines="none">
 				<ion-label><strong>Número de pedido:</strong></ion-label>
 				<ion-note slot="end">{{ pedido.id }}</ion-note>
 			</ion-item>
 
 			<ion-item lines="none">
 				<ion-label><strong>Estado:</strong></ion-label>
-				<ion-note slot="end">{{ pedido.estado }}</ion-note>
+				<ion-note slot="end">{{ pedido.pedido!.estado }}</ion-note>
 			</ion-item>
 
 			<ion-item lines="none">
@@ -23,8 +23,8 @@
 
 			<ion-item lines="none">
 				<ion-label><strong>Total:</strong></ion-label>
-				<ion-note slot="end">{{ pedido.monto | currency : 'ARS' }}</ion-note>
-			</ion-item>
+				<ion-note slot="end">{{ pedido.pedido!.monto | currency : 'ARS' }}</ion-note>
+			</ion-item> -->
 
 			<div class="ion-text-center ion-margin-top">
 				<p class="ion-text-wrap">Podés seguir el recorrido del repartidor en el mapa:</p>

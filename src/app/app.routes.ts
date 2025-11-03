@@ -131,7 +131,7 @@ export const routes: Routes = [
 					import('./components/resultado-encuestas/resultado-encuestas.component').then(m => m.ResultadoEncuestasComponent),
 			},
 			{
-				path: 'delivery-cliente/:clienteId',
+				path: 'delivery-cliente',
 				loadComponent: () =>
 					import('./components/delivery-cliente/delivery-cliente.component').then(m => m.DeliveryClienteComponent),
 			},

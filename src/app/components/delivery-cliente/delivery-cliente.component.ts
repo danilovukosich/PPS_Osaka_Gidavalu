@@ -23,6 +23,7 @@ import { DireccionAutocompletarComponent } from '../direccion-autocompletar/dire
 import { MapaDisplayComponent } from '../mapa-display/mapa-display.component';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 import { GoogleMapsService } from 'src/app/services/google-maps-service';
+import { PedidoDelivery } from 'src/app/models/pedido-delivery';
 @Component({
 	selector: 'app-delivery-cliente',
 	templateUrl: './delivery-cliente.component.html',
@@ -45,21 +46,16 @@ import { GoogleMapsService } from 'src/app/services/google-maps-service';
 	],
 })
 export class DeliveryClienteComponent implements OnInit {
-	irAlMenu() {
-		throw new Error('Method not implemented.');
-	}
 	@ViewChild('map')
 	mapRef?: ElementRef<HTMLElement>;
 	newMap?: GoogleMap;
 
 	ubicacion: PlaceResponse | undefined;
 
-	private clienteId: string = '';
-	protected pedido?: Pedido;
+	protected pedido?: PedidoDelivery;
 
 	protected direccionIngresada: any;
 	protected coordsIngresadas: any;
-	private markerId: any;
 
 	placeAutocomplete?: any;
 	marker: any;
@@ -73,14 +69,10 @@ export class DeliveryClienteComponent implements OnInit {
 		private ngZone: NgZone
 	) {}
 
-	ngOnInit() {
+	async ngOnInit() {
 		try {
-			this.route.paramMap.subscribe(async params => {
-				this.clienteId = params.get('clienteId') ?? '';
-				console.log('ID Cliente:', this.clienteId);
-				if (this.clienteId == '') throw new Error('No se pudo leer clienteId o el mismo no fue proporcionado');
-				this.pedido = this.pedidosService.obtenerPedidoDeliveryActivoDeCliente(this.clienteId);
-			});
+			this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
+			console.log(this.pedido);
 		} catch (error: any) {
 			this.toast.danger(`Error: ${error.message}`);
 		}
@@ -88,5 +80,11 @@ export class DeliveryClienteComponent implements OnInit {
 
 	onMapaClickeado($event: PlaceResponse) {
 		this.ubicacion = $event;
+	}
+
+	irAlMenu() {
+		this.router.navigate(['/home/pedido-cliente/-'], {
+			state: { direccionSeleccionada: this.ubicacion?.address },
+		});
 	}
 }

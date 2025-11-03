@@ -22,7 +22,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 	templateUrl: './welcome.component.html',
 	styleUrls: ['./welcome.component.scss'],
 	standalone: true,
-	imports: [IonInput, IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
+	imports: [IonButton, MostrarSiEsRol, MostrarSiEsPerfil],
 })
 export class WelcomeComponent implements OnInit {
 	ERolUsuario = ERolUsuario;
@@ -156,7 +156,9 @@ export class WelcomeComponent implements OnInit {
 		}
 	}
 
-	irDelivery() {
-		this.router.navigate([`/home/delivery-cliente/${this.userId}`]);
+	async irDelivery() {
+		if ((await this.rolPerfilService.obtenerRolUsuarioLogueado()) == ERolUsuario.ClienteRegistrado)
+			this.router.navigate([`/home/delivery-cliente`]);
+		else this.toast.danger('No podes navegar a la pestaña de delivery.');
 	}
 }

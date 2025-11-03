@@ -2,12 +2,20 @@ import { Injectable } from '@angular/core';
 import { Pedido } from '../models/pedido';
 import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
-import { QUERY_PEDIDOS, QUERY_PEDIDOS_2, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import {
+	QUERY_PEDIDOS,
+	QUERY_PEDIDOS_2,
+	TABLA_COMANDA_PRODUCTO,
+	TABLA_COMANDAS,
+	TABLA_PEDIDOS,
+	TABLA_PEDIDOS_DELIVERY,
+} from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 import { Comanda } from '../models/comanda';
 import { Notificacion } from '../models/notificacion';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 import { NotificacionesService } from './notificaciones-service';
+import { PedidoDelivery } from '../models/pedido-delivery';
 
 @Injectable({
 	providedIn: 'root',
@@ -113,7 +121,13 @@ export class PedidosService {
 		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
 	}
 
-	obtenerPedidoDeliveryActivoDeCliente(clienteId: string): Pedido | undefined {
-		return undefined;
+	async obtenerPedidoDeliveryActivoDeClienteLogueado(): Promise<PedidoDelivery | undefined> {
+		// debugger;
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		return await this.supabaseService.obtenerPedidoDeliveryActivoDeCliente(userId!);
+	}
+
+	async crearPedidoDelivery(pedidoDelivery: PedidoDelivery) {
+		await this.supabaseService.insertar(pedidoDelivery, TABLA_PEDIDOS_DELIVERY);
 	}
 }
