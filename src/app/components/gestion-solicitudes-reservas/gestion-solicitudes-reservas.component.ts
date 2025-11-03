@@ -163,7 +163,7 @@ export class GestionSolicitudesReservasComponent  implements OnInit {
                 return;
             }
             
-            const existeConflicto = await this.supabaseService.existeSolicitudReservaActiva(mesaId, this.reservaSeleccionada?.fechaHora);
+            const existeConflicto = await this.supabaseService.existeSolicitudReservaActivaMesa(mesaId, this.reservaSeleccionada?.fechaHora);
             if (existeConflicto) {
                 this.toast.warning('Ya existe una reserva activa para esa mesa en ese rango horario!');
                 return;

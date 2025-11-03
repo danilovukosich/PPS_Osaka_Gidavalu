@@ -114,8 +114,9 @@ export class WelcomeComponent implements OnInit {
 				break;
 
 			case 'qr-mesa':
-				if (this.rolPerfilService.esCliente(this.userRol)) {
-					if (this.reservaActiva) 
+				if (this.rolPerfilService.esCliente(this.userRol)) 
+                {
+					if (this.reservaActiva)//SOLICITUD MESA
                     {
 						if (qrData.data == this.reservaActiva[0].mesaId) 
                         {
@@ -127,14 +128,13 @@ export class WelcomeComponent implements OnInit {
 							await this.vibracionFuerte();
 						}
 					} 
-                    else 
+                    else //SOLICITUD RESERVA
                     {
 
                         const fechaActual = new Date();
 
-                        const solicitudReserva = await this.supabaseService.existeSolicitudReservaActiva(qrData.data, fechaActual);
-
-                        this.toast.info(solicitudReserva);
+                        //Verifico si tiene reserva activa el usuario
+                        const solicitudReserva = await this.supabaseService.existeSolicitudReservaActivaMesaCliente(qrData.data, fechaActual, this.userId);
                         if(solicitudReserva == false)
                         {
                             this.toast.danger('Debe solicitar una mesa o poseer una reserva activa primero!');
@@ -146,24 +146,26 @@ export class WelcomeComponent implements OnInit {
                         try {
                             this.spinner.show()
 
+                            //Verifico si el id de la mesa de la reserva es igual al id del qr de la mesa 
                             if (solicitudReserva.mesaId == qrData.data)
                             {
-                                const reserva = await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
+                                //creo una reserva con el id del cliente y de la mesa
+                                await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
                                 await this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id, { estado: EEstadoSolicitudReserva.Presente });
                                 this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
                             }
                             else
                             {
-                                this.toast.danger('¡La reserva perstenece a otra mesa!');
+                                this.toast.danger('¡La reserva pertenece a otra mesa!');
                             }
                             
                             
                             //verificar que la mesa no este disponible en la asignacion de mesas cunado esta reserva esta activa
                             
 
-                        } catch (error) {
-                            console.log(error);
-                            
+                        } catch (err:any) {
+                            console.log(err);
+                            this.toast.danger('No se pudieron obtener las reservas: ' + err.message);
                         }
                         finally{
                             this.spinner.hide()

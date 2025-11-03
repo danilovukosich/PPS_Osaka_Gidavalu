@@ -306,7 +306,7 @@ export class SupabaseService {
 	}
 
 
-    async existeSolicitudReservaActiva(mesaId: number, fechaSeleccionada: Date)
+    async existeSolicitudReservaActivaMesa(mesaId: number, fechaSeleccionada: Date)
     {
         
         const inicio = new Date(fechaSeleccionada);
@@ -320,6 +320,31 @@ export class SupabaseService {
             .select('*')
             .eq('mesaId', mesaId)
             .eq('estado', EEstadoSolicitudReserva.Aceptada)
+            .gte('fechaHora', inicio.toISOString())
+            .lte('fechaHora', fin.toISOString());
+
+        if (error) {
+            console.error(error);
+            throw new Error('Error al verificar reservas activas');
+        }
+
+        return data.length > 0 ? data[0] : false;
+    }
+
+    async existeSolicitudReservaActivaMesaCliente(mesaId: number, fechaSeleccionada: Date, clienteId:string) {
+
+        const inicio = new Date(fechaSeleccionada);
+        inicio.setMinutes(inicio.getMinutes() - 45);
+
+        const fin = new Date(fechaSeleccionada);
+        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+
+        const { data, error } = await this.supabase
+            .from(TABLA_SOLICITUD_RESERVAS)
+            .select('*')
+            .eq('mesaId', mesaId)
+            .eq('estado', EEstadoSolicitudReserva.Aceptada)
+            .eq('clienteId', clienteId)
             .gte('fechaHora', inicio.toISOString())
             .lte('fechaHora', fin.toISOString());
 
