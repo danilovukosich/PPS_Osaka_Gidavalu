@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, Input, input, NgZone, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, input, NgZone, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonInput } from '@ionic/angular/standalone';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
@@ -10,11 +10,11 @@ import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 	styleUrls: ['./direccion-autocompletar.component.scss'],
 	imports: [IonInput, CommonModule, FormsModule],
 })
-export class DireccionAutocompletarComponent implements OnInit {
+export class DireccionAutocompletarComponent implements AfterViewInit {
 	@Input() placeholder = 'Ingresá tu dirección';
 	@ViewChild('cajaBusqueda') cajaBusqueda!: IonInput;
 
-	@Output() onCambioLugar = new EventEmitter<PlaceResponse>();
+	@Output() enCambioLugar = new EventEmitter<PlaceResponse>();
 	autocomplete: google.maps.places.Autocomplete | undefined;
 
 	private _ubicacion?: PlaceResponse;
@@ -34,8 +34,6 @@ export class DireccionAutocompletarComponent implements OnInit {
 	ubicacionTexto = '';
 	constructor(private ngZone: NgZone) {}
 
-	ngOnInit() {}
-
 	async ngAfterViewInit() {
 		const inputElement = await this.cajaBusqueda.getInputElement();
 		this.autocomplete = new google.maps.places.Autocomplete(inputElement);
@@ -49,7 +47,7 @@ export class DireccionAutocompletarComponent implements OnInit {
 			};
 			this.ubicacion = result;
 			this.ngZone.run(() => {
-				this.onCambioLugar.emit(result);
+				this.enCambioLugar.emit(result);
 			});
 		});
 	}

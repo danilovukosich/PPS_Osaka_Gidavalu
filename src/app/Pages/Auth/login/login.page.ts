@@ -56,7 +56,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 		NombrePerfilPipe,
 	],
 })
-export class LoginPage implements OnInit {
+export class LoginPage {
 	loginForm: FormGroup;
 	ERolUsuario = ERolUsuario;
 	rolUsuario: ERolUsuario = ERolUsuario.ClienteRegistrado;
@@ -149,8 +149,6 @@ export class LoginPage implements OnInit {
 			password: ['', Validators.required],
 		});
 	}
-
-	ngOnInit() {}
 
 	// Método para vibración más fuerte e intensa
 	private async vibracionFuerte() {

@@ -1,4 +1,4 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { SupabaseService } from './supabase-service';
 import { TAG_ID, TAG_PERFIL, TAG_ROL } from '../constantes';
@@ -14,10 +14,8 @@ import { RolPerfilService } from './rol-perfil-service';
 @Injectable({
 	providedIn: 'root',
 })
-export class NotificacionesService implements OnInit {
+export class NotificacionesService {
 	constructor(private supabaseService: SupabaseService, private toast: NgToastService, private rolPerfilService: RolPerfilService) {}
-
-	ngOnInit(): void {}
 
 	async init() {
 		const isPushNotificationsAvailable = Capacitor.isPluginAvailable('PushNotifications');

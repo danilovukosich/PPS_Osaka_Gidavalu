@@ -44,7 +44,7 @@
 			<p class="ion-text-center ion-margin-bottom">Ingresá tu dirección o marcá tu ubicación en el mapa para comenzar tu pedido.</p>
 
 			<!-- EVENTO PARA EL MAPA PARA ACTUALIZAR UBICACION -->
-			<app-direccion-autocompletar (onCambioLugar)="ubicacion = $event" [ubicacion]="ubicacion"></app-direccion-autocompletar>
+			<app-direccion-autocompletar (enCambioLugar)="ubicacion = $event" [ubicacion]="ubicacion"></app-direccion-autocompletar>
 
 			<!-- Botón para ir al menú -->
 			<div class="ion-text-center ion-margin-top">
@@ -53,5 +53,5 @@
 		</ion-card-content>
 	</ion-card>
 	}
-	<app-mapa-display (onMapClick)="onMapaClickeado($event)" [destino]="ubicacion" [mostrarRuta]="false"></app-mapa-display>
+	<app-mapa-display (enMapClick)="onMapaClickeado($event)" [destino]="ubicacion" [mostrarRuta]="false"></app-mapa-display>
 </ion-content>

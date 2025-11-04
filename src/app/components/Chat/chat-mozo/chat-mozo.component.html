@@ -67,7 +67,7 @@
 			<ion-content>
 				<section class="container">
 					<div class="container-mensajes">
-						@if (mensajes.length > 0) { @for (mensaje of mensajes; track $index) { @if (mensaje.usuarioId==userId) {
+						@if (mensajes.length > 0) { @for (mensaje of mensajes; track $index) { @if (mensaje.usuarioId===userId) {
 						<div class="mensajeUser">
 							<span class="msj">{{ mensaje.mensaje }}</span>
 							<br />
