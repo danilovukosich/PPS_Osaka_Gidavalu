@@ -429,4 +429,94 @@ export class SupabaseService {
 			})
 			.filter((item: any) => item !== null) as PedidoDeliveryCompleto[];
 	}
+
+	async obtenerPedidoDeliveryEnCaminoPorRepartidor(repartidorId: string): Promise<PedidoDeliveryCompleto | null> {
+		// Obtener pedidos en estado EnCamino del repartidor
+		const { data: pedidosData, error: errorPedidos } = await this.supabase
+			.from('pedidos')
+			.select(
+				`
+				id,
+				monto,
+				estado,
+				created_at,
+				descuento,
+				propina,
+				tiempoElaboracion,
+				comandas:comandas (
+					id,
+					sectorPreparacion,
+					estado,
+					productos:comandaProducto (
+						id,
+						cantidad,
+						producto:productoId (
+							id,
+							nombre,
+							descripcion,
+							precio,
+							imagenes:imagenesProductos(id, productoId, urlImagen)
+						)
+					)
+				)
+			`
+			)
+			.eq('estado', EEstadoPedido.EnCamino)
+			.is('reservaId', null);
+
+		if (errorPedidos) throw errorPedidos;
+		if (!pedidosData || pedidosData.length === 0) return null;
+
+		// Obtener datos de delivery con cliente
+		const pedidosIds = pedidosData.map((p: any) => p.id);
+		const { data: deliveryData, error: errorDelivery } = await this.supabase
+			.from('pedidoDelivery')
+			.select(QUERY_PEDIDO_DELIVERY_LISTA)
+			.in('id', pedidosIds)
+			.eq('repartidorId', repartidorId)
+			.not('direccionEntrega', 'is', null);
+
+		if (errorDelivery) throw errorDelivery;
+		if (!deliveryData || deliveryData.length === 0) return null;
+
+		// Tomar el primer pedido (debería haber solo uno)
+		const pedido = pedidosData[0];
+		const delivery = deliveryData[0];
+
+		// Normalizar comandas
+		const comandas = pedido.comandas?.map((c: any) => ({
+			...c,
+			productos: c.productos?.map((p: any) => ({
+				...p,
+				producto: p.producto?.[0],
+			})),
+		}));
+
+		// Normalizar usuario
+		const cliente = delivery.clientes?.[0] || delivery.clientes;
+		const usuario = cliente?.usuarios?.[0] || cliente?.usuarios;
+
+		return {
+			id: pedido.id,
+			comandas,
+			monto: pedido.monto,
+			estado: pedido.estado,
+			created_at: pedido.created_at,
+			descuento: pedido.descuento,
+			propina: pedido.propina,
+			direccionEntrega: delivery.direccionEntrega,
+			clienteId: delivery.clienteId,
+			nombres: usuario?.nombres || '',
+			apellidos: usuario?.apellidos || '',
+			foto: usuario?.foto || '',
+		};
+	}
+
+	async actualizarPedidoDelivery(id: string, data: Partial<PedidoDelivery>) {
+		const { error } = await this.supabase.from('pedidoDelivery').update(data).eq('id', id);
+
+		if (error) {
+			throw new Error(`Error al actualizar pedido delivery: ${error.message}`);
+		}
+	}
 }

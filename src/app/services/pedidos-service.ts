@@ -135,4 +135,23 @@ export class PedidosService {
 	async obtenerPedidosDeliveryCompletosPendientes(): Promise<PedidoDeliveryCompleto[]> {
 		return await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstado(EEstadoPedido.PendienteEntrega);
 	}
+
+	async obtenerPedidoDeliveryEnCaminoDelEmpleadoLogueado(): Promise<PedidoDeliveryCompleto | null> {
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		if (!userId) return null;
+		return await this.supabaseService.obtenerPedidoDeliveryEnCaminoPorRepartidor(userId);
+	}
+
+	async iniciarEntregaPedido(pedidoId: string, repartidorId: string): Promise<void> {
+		// Actualizar estado del pedido a EnCamino
+		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.EnCamino);
+
+		// Asignar repartidor al pedido delivery
+		await this.supabaseService.actualizarPedidoDelivery(pedidoId, { repartidorId });
+	}
+
+	async completarEntregaPedido(pedidoId: string): Promise<void> {
+		// Actualizar estado del pedido a EntregadoEnDomicilio
+		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.EntregadoEnDomicilio);
+	}
 }
