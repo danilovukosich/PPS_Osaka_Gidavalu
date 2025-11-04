@@ -89,6 +89,11 @@
 			Pedidos
 		</ion-tab-button>
 
+		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Delivery])" (click)="navegarAPedidosDelivery()">
+			<span class="material-symbols-outlined">receipt</span>
+			Pedidos
+		</ion-tab-button>
+
 		<ion-tab-button *ngIf="tienePerfil([EPerfilEmpleado.Maitre])" color="primary" shape="round" routerLink="welcome">
 			<span class="material-icons">qr_code_scanner</span>
 			Escaner QR

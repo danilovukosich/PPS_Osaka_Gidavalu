@@ -135,6 +135,11 @@ export const routes: Routes = [
 				loadComponent: () =>
 					import('./components/delivery-cliente/delivery-cliente.component').then(m => m.DeliveryClienteComponent),
 			},
+			{
+				path: 'pedidos-delivery',
+				loadComponent: () =>
+					import('./components/pedidos-delivery/pedidos-delivery.component').then(m => m.PedidosDeliveryComponent),
+			},
 		],
 	},
 

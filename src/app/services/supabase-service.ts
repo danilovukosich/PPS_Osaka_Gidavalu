@@ -8,6 +8,7 @@ import {
 	CLAVE_ID,
 	OBJECT_ORDEN,
 	QUERY_PEDIDO_DELIVERY_COMPLETO,
+	QUERY_PEDIDO_DELIVERY_LISTA,
 	QUERY_RESERVA,
 	TABLA_PEDIDOS,
 	TABLA_USUARIO_DISPOSITIVO,
@@ -20,6 +21,7 @@ import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 import { Pedido } from '../models/pedido';
 import { PedidoDelivery } from '../models/pedido-delivery';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
+import { PedidoDeliveryCompleto } from '../models/pedido-delivery-completo';
 
 @Injectable({
 	providedIn: 'root',
@@ -339,5 +341,182 @@ export class SupabaseService {
 			cliente: data.cliente?.[0],
 			pedido,
 		};
+	}
+
+	async obtenerPedidosDeliveryCompletosPorEstado(estado: number): Promise<PedidoDeliveryCompleto[]> {
+		// Primero obtenemos los IDs de los pedidos con el estado deseado y sin reserva (delivery)
+		const { data: pedidosData, error: errorPedidos } = await this.supabase
+			.from('pedidos')
+			.select(
+				`
+				id,
+				monto,
+				estado,
+				created_at,
+				descuento,
+				propina,
+				tiempoElaboracion,
+				comandas:comandas (
+					id,
+					sectorPreparacion,
+					estado,
+					productos:comandaProducto (
+						id,
+						cantidad,
+						producto:productoId (
+							id,
+							nombre,
+							descripcion,
+							precio,
+							tiempoElaboracion,
+							tipoProducto
+						)
+					)
+				)
+			`
+			)
+			.eq('estado', estado)
+			.is('reservaId', null);
+
+		if (errorPedidos) throw errorPedidos;
+		if (!pedidosData || pedidosData.length === 0) return [];
+
+		const pedidosIds = pedidosData.map(p => p.id);
+
+		// Ahora obtenemos los datos de delivery con la información del cliente
+		const { data: deliveryData, error: errorDelivery } = await this.supabase
+			.from('pedidoDelivery')
+			.select(QUERY_PEDIDO_DELIVERY_LISTA)
+			.in('id', pedidosIds)
+			.not('direccionEntrega', 'is', null);
+
+		if (errorDelivery) throw errorDelivery;
+		if (!deliveryData || deliveryData.length === 0) return [];
+
+		// Combinar los datos
+		return pedidosData
+			.map((pedido: any) => {
+				const delivery = deliveryData.find((d: any) => d.id === pedido.id);
+				if (!delivery) return null;
+
+				// Normalizar comandas
+				const comandas = pedido.comandas?.map((c: any) => ({
+					...c,
+					productos: c.productos?.map((p: any) => ({
+						...p,
+						producto: p.producto?.[0],
+					})),
+				}));
+
+				// Normalizar usuario - va por clientes → usuarios
+				const cliente = delivery.clientes?.[0] || delivery.clientes;
+				const usuario = cliente?.usuarios?.[0] || cliente?.usuarios;
+
+				return {
+					id: pedido.id,
+					comandas,
+					monto: pedido.monto,
+					estado: pedido.estado,
+					created_at: pedido.created_at,
+					descuento: pedido.descuento,
+					propina: pedido.propina,
+					direccionEntrega: delivery.direccionEntrega,
+					clienteId: delivery.clienteId,
+					nombres: usuario?.nombres || '',
+					apellidos: usuario?.apellidos || '',
+					foto: usuario?.foto || '',
+				};
+			})
+			.filter((item: any) => item !== null) as PedidoDeliveryCompleto[];
+	}
+
+	async obtenerPedidoDeliveryEnCaminoPorRepartidor(repartidorId: string): Promise<PedidoDeliveryCompleto | null> {
+		// Obtener pedidos en estado EnCamino del repartidor
+		const { data: pedidosData, error: errorPedidos } = await this.supabase
+			.from('pedidos')
+			.select(
+				`
+				id,
+				monto,
+				estado,
+				created_at,
+				descuento,
+				propina,
+				tiempoElaboracion,
+				comandas:comandas (
+					id,
+					sectorPreparacion,
+					estado,
+					productos:comandaProducto (
+						id,
+						cantidad,
+						producto:productoId (
+							id,
+							nombre,
+							descripcion,
+							precio,
+							imagenes:imagenesProductos(id, productoId, urlImagen)
+						)
+					)
+				)
+			`
+			)
+			.eq('estado', EEstadoPedido.EnCamino)
+			.is('reservaId', null);
+
+		if (errorPedidos) throw errorPedidos;
+		if (!pedidosData || pedidosData.length === 0) return null;
+
+		// Obtener datos de delivery con cliente
+		const pedidosIds = pedidosData.map((p: any) => p.id);
+		const { data: deliveryData, error: errorDelivery } = await this.supabase
+			.from('pedidoDelivery')
+			.select(QUERY_PEDIDO_DELIVERY_LISTA)
+			.in('id', pedidosIds)
+			.eq('repartidorId', repartidorId)
+			.not('direccionEntrega', 'is', null);
+
+		if (errorDelivery) throw errorDelivery;
+		if (!deliveryData || deliveryData.length === 0) return null;
+
+		// Tomar el primer pedido (debería haber solo uno)
+		const pedido = pedidosData[0];
+		const delivery = deliveryData[0];
+
+		// Normalizar comandas
+		const comandas = pedido.comandas?.map((c: any) => ({
+			...c,
+			productos: c.productos?.map((p: any) => ({
+				...p,
+				producto: p.producto?.[0],
+			})),
+		}));
+
+		// Normalizar usuario
+		const cliente = delivery.clientes?.[0] || delivery.clientes;
+		const usuario = cliente?.usuarios?.[0] || cliente?.usuarios;
+
+		return {
+			id: pedido.id,
+			comandas,
+			monto: pedido.monto,
+			estado: pedido.estado,
+			created_at: pedido.created_at,
+			descuento: pedido.descuento,
+			propina: pedido.propina,
+			direccionEntrega: delivery.direccionEntrega,
+			clienteId: delivery.clienteId,
+			nombres: usuario?.nombres || '',
+			apellidos: usuario?.apellidos || '',
+			foto: usuario?.foto || '',
+		};
+	}
+
+	async actualizarPedidoDelivery(id: string, data: Partial<PedidoDelivery>) {
+		const { error } = await this.supabase.from('pedidoDelivery').update(data).eq('id', id);
+
+		if (error) {
+			throw new Error(`Error al actualizar pedido delivery: ${error.message}`);
+		}
 	}
 }
