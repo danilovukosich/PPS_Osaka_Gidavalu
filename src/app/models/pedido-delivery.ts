@@ -7,4 +7,5 @@ export interface PedidoDelivery {
 	repartidorId?: string;
 	clienteId?: string;
 	pedido?: Pedido;
+	cliente?: any; // Información del cliente
 }

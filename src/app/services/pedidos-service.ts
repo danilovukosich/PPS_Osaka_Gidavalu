@@ -16,6 +16,7 @@ import { Notificacion } from '../models/notificacion';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 import { NotificacionesService } from './notificaciones-service';
 import { PedidoDelivery } from '../models/pedido-delivery';
+import { PedidoDeliveryCompleto } from '../models/pedido-delivery-completo';
 
 @Injectable({
 	providedIn: 'root',
@@ -129,5 +130,9 @@ export class PedidosService {
 
 	async crearPedidoDelivery(pedidoDelivery: PedidoDelivery) {
 		await this.supabaseService.insertar(pedidoDelivery, TABLA_PEDIDOS_DELIVERY);
+	}
+
+	async obtenerPedidosDeliveryCompletosPendientes(): Promise<PedidoDeliveryCompleto[]> {
+		return await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstado(EEstadoPedido.PendienteEntrega);
 	}
 }
