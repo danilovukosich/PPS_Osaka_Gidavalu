@@ -150,6 +150,21 @@ export const QUERY_PEDIDO_DELIVERY_COMPLETO = `
   )
 `;
 
+export const QUERY_PEDIDO_DELIVERY_LISTA = `
+  id,
+  direccionEntrega,
+  clienteId,
+  clientes:clienteId (
+    id,
+    usuarios!clientes_id_fkey (
+      id,
+      nombres,
+      apellidos,
+      foto
+    )
+  )
+`;
+
 export const QUERY_PEDIDOS_2 = `
   id,
   tiempoElaboracion,

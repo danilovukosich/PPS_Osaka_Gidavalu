@@ -134,6 +134,14 @@ export class LoginPage {
 			rol: ERolUsuario.ClienteRegistrado,
 			perfil: undefined,
 		},
+		{
+			email: 'delivery@gmail.com',
+			password: '1234567',
+			src: 'assets/perfil-delivery.png',
+			nombre: 'Adel Rodriguez',
+			rol: ERolUsuario.Empleado,
+			perfil: EPerfilEmpleado.Delivery,
+		},
 	];
 
 	constructor(

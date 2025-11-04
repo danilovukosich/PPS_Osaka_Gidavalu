@@ -18,7 +18,7 @@ import {
 import { ClientesService } from 'src/app/services/clientes-service';
 import { EEstadoAprobacion } from 'src/app/enums/EEstadoAprobacion';
 import { addIcons } from 'ionicons';
-import { checkmark, trash, chevronForward } from 'ionicons/icons';
+import { checkmarkCircle, trash, chevronForward } from 'ionicons/icons';
 import { EmailService } from 'src/app/services/email-service';
 
 @Component({
@@ -52,7 +52,7 @@ export class ClientesComponent implements OnInit {
 	EEstadoAprobacion = EEstadoAprobacion;
 
 	constructor(private clientesService: ClientesService, private emailService: EmailService) {
-		addIcons({ checkmark, trash, chevronForward });
+		addIcons({ checkmarkCircle, trash, chevronForward });
 	}
 
 	async ngOnInit() {
