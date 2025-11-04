@@ -34,11 +34,7 @@ import { PedidoDelivery } from 'src/app/models/pedido-delivery';
 		IonCardContent,
 		IonCardHeader,
 		IonCardTitle,
-		IonItem,
-		IonLabel,
-		IonNote,
 		IonContent,
-		CurrencyPipe,
 		IonButton,
 		GoogleMapsModule,
 		DireccionAutocompletarComponent,
@@ -59,15 +55,7 @@ export class DeliveryClienteComponent implements OnInit {
 
 	placeAutocomplete?: any;
 	marker: any;
-	constructor(
-		private pedidosService: PedidosService,
-		private spinner: SpinnerService,
-		private toast: NgToastService,
-		private route: ActivatedRoute,
-		private router: Router,
-		private mapsService: GoogleMapsService,
-		private ngZone: NgZone
-	) {}
+	constructor(private pedidosService: PedidosService, private toast: NgToastService, private router: Router) {}
 
 	async ngOnInit() {
 		try {

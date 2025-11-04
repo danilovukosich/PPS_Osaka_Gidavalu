@@ -11,9 +11,9 @@ import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 	styleUrls: ['./mapa-display.component.scss'],
 	imports: [CommonModule, GoogleMapsModule],
 })
-export class MapaDisplayComponent implements OnInit, AfterViewInit {
+export class MapaDisplayComponent implements AfterViewInit {
 	@ViewChild('mapa') mapa!: GoogleMap;
-	@Output() onMapClick = new EventEmitter<PlaceResponse>();
+	@Output() enMapClick = new EventEmitter<PlaceResponse>();
 	@Input() mostrarRuta: boolean = false;
 
 	private _origen?: PlaceResponse = {
@@ -28,8 +28,6 @@ export class MapaDisplayComponent implements OnInit, AfterViewInit {
 	ruta: google.maps.DirectionsResult | undefined;
 
 	constructor(private toast: NgToastService, private mapsService: GoogleMapsService, private ngZone: NgZone) {}
-
-	ngOnInit() {}
 
 	ngAfterViewInit(): void {
 		this.mapa.googleMap?.addListener('click', async (event: google.maps.MapMouseEvent) => {
@@ -96,7 +94,7 @@ export class MapaDisplayComponent implements OnInit, AfterViewInit {
 			const place = await this.mapsService.placeByLatLng(latLng);
 			if (esClick) {
 				this.ngZone.run(() => {
-					this.onMapClick.emit(place);
+					this.enMapClick.emit(place);
 				});
 			}
 		} catch (ex: any) {

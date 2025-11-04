@@ -1,7 +1,7 @@
 <ion-content>
 	<div class="container">
 		<div class="titulo">
-			<strong class="osaka">Mesa Nro. {{ mesa != undefined ? mesa.numeroMesa : '' }}</strong>
+			<strong class="osaka">Mesa Nro. {{ mesa !== undefined ? mesa.numeroMesa : '' }}</strong>
 		</div>
 
 		<section class="cards">
@@ -22,12 +22,11 @@
 					<div class="texto"><strong>Importe:</strong> ${{ pedidoCliente?.monto ?? 0 | number : '1.2-2' }}</div>
 					<div class="texto"><strong>Descuento obtenido:</strong> {{ pedidoCliente?.descuento ?? 0 }}%</div>
 					<div class="texto"><strong>Propina:</strong> {{ pedidoCliente?.propina ?? 0 }}%</div>
-                    @if ((pedidoCliente?.estado?? 0) < 5)
-                    {
-					    <div class="texto"><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</div>
-                    }
-					
-                    <p class="monto-final">
+					@if ((pedidoCliente?.estado?? 0) < 5) {
+					<div class="texto"><strong>Tiempo estimado:</strong> {{ pedidoCliente?.tiempoElaboracion }} min</div>
+					}
+
+					<p class="monto-final">
 						<strong>Monto final: ${{ obtenerMontoFinal() | number : '1.2-2' }}</strong>
 					</p>
 
@@ -128,7 +127,7 @@
 			<ion-content>
 				<section class="container-modal">
 					<div class="container-mensajes">
-						@if (mensajes.length > 0) { @for (mensaje of mensajes; track $index) { @if (mensaje.usuarioId==userId) {
+						@if (mensajes.length > 0) { @for (mensaje of mensajes; track $index) { @if (mensaje.usuarioId===userId) {
 						<div class="mensajeUser">
 							<span class="msj">{{ mensaje.mensaje }}</span>
 							<br />

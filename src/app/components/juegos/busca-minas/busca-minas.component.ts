@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { signal } from '@angular/core';
 import { IonContent, IonButton, IonHeader, IonToolbar, IonButtons } from '@ionic/angular/standalone';
@@ -23,7 +23,7 @@ interface Celda {
 	standalone: true,
 	imports: [CommonModule, IonContent, IonButton, IonHeader, IonToolbar, IonButtons],
 })
-export class BuscaMinasComponent implements OnDestroy {
+export class BuscaMinasComponent implements OnInit, OnDestroy {
 	filas = 9;
 	columnas = 9;
 	totalMinas = 10;
