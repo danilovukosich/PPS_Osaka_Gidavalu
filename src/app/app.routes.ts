@@ -140,6 +140,13 @@ export const routes: Routes = [
 				loadComponent: () =>
 					import('./components/pedidos-delivery/pedidos-delivery.component').then(m => m.PedidosDeliveryComponent),
 			},
+			{
+				path: 'pedidos-duenio-supervisor',
+				loadComponent: () =>
+					import('./components/pedidos-duenio-supervisor/pedidos-duenio-supervisor.component').then(
+						m => m.PedidosDuenioSupervisorComponent
+					),
+			},
 		],
 	},
 

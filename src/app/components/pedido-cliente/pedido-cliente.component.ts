@@ -37,6 +37,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { AuthService } from 'src/app/services/auth-service';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { PedidoDelivery } from 'src/app/models/pedido-delivery';
+import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -115,11 +116,27 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 		} else {
 			this.mesaId = undefined;
 			const navigation = this.router.currentNavigation();
-			this.direccion = navigation?.extras.state?.['direccionSeleccionada'];
-			this.pedidoExistente = (await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado())?.pedido;
+			this.direccion = navigation?.extras?.state?.['direccionSeleccionada'] ?? history.state['direccionSeleccionada'];
+			let pedidoDelivery = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
+			if (pedidoDelivery) this.pedidoExistente = this.mapPedidoDeliveryCompletoToPedido(pedidoDelivery);
 		}
 
 		this.completarCantidadesSiCorresponde();
+	}
+
+	private mapPedidoDeliveryCompletoToPedido(p: PedidoDeliveryCompleto): Pedido {
+		return {
+			id: p.id,
+			comandas: p.comandas,
+			tiempoElaboracion: 0, // no existe en el tipo delivery, lo inicializamos en 0
+			monto: p.monto,
+			estado: p.estado,
+			created_at: p.created_at,
+			descuento: p.descuento,
+			propina: p.propina,
+			reservaId: undefined,
+			reserva: undefined as any, // si tu tipo no acepta null, lo dejamos como any
+		};
 	}
 
 	async cargarPedidoExistente() {
@@ -239,7 +256,6 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	}
 
 	async confirmarPedido() {
-		debugger;
 		try {
 			if (Object.keys(this.cantidades).length == 0) {
 				this.toast.danger('Debes seleccionar por lo menos un producto!');
@@ -283,7 +299,6 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 					reservaId: reserva?.id,
 					estado: EEstadoPedido.Pendiente,
 				};
-				debugger;
 				const pedidoId = await this.pedidosService.crearPedido(pedido);
 				this.toast.success('¡Pedido creado con éxito!');
 				const titulo = 'Pedido pendiente';

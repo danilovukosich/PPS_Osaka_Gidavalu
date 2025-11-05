@@ -69,8 +69,6 @@ export class MapaDisplayComponent implements AfterViewInit {
 	private async mostrarUbicacionesIniciales() {
 		if (this._origen?.location && this._destino?.location) {
 			this.mapsService.obtenerRuta(this.origen, this._destino).subscribe(ruta => (this.ruta = ruta));
-		} else if (this._origen?.location) {
-			await this.placeMarkerAndPanTo(this._origen.location, this.mapa.googleMap!, false);
 		} else if (this._destino?.location) {
 			await this.placeMarkerAndPanTo(this._destino.location, this.mapa.googleMap!, false);
 		}

@@ -1,0 +1,15 @@
+app-seleccionar-direccion-pedido {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+ion-card {
+	flex-shrink: 0; /* el card usa el espacio que necesita */
+}
+
+app-mapa-display {
+	display: block;
+	width: 100%;
+	height: calc(100vh - 360px); /* 300px = alto aproximado del card */
+}
