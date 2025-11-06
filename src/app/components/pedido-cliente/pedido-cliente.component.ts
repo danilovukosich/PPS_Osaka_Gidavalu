@@ -13,7 +13,7 @@ import {
 	IonLabel,
 } from '@ionic/angular/standalone';
 import { IonicSlides } from '@ionic/angular';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { ViewWillEnter } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
@@ -34,6 +34,10 @@ import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { EEstadoComanda } from 'src/app/enums/EEstadoComanda';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { register } from 'swiper/element/bundle';
+register();
+import { Motion } from '@capacitor/motion';
+
 
 interface Categoria {
 	id: string; // usado como id en template / value del segment-button
@@ -65,6 +69,18 @@ interface Categoria {
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class PedidoClienteComponent implements OnInit, ViewWillEnter {
+
+
+    @ViewChild('swiperProductos', { static: false }) swiperProductos!: ElementRef;
+
+    private lastShakeTime = 0;
+    private motionListener: any;
+
+    private baselineY: number | null = null;
+    private lastTiltTime = 0;
+    private tiltDelay = 800; // ms de espera entre movimientos
+
+
 	mesaId!: any;
 	protected cantidades: {
 		[productoId: string]: { producto: Producto; cantidad: number };
@@ -106,7 +122,7 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 			{ id: 'bebidas', label: 'Bebidas', productos: this.bebidas },
 			{ id: 'postres', label: 'Postres', productos: this.postres },
 		];
-		debugger;
+		
 		this.pedidoExistente = await this.pedidosService.obtenerPedidoRechazadoPorMesaId(this.mesaId);
 
 		this.completarCantidadesSiCorresponde();
@@ -300,4 +316,87 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
 	determinarSector(producto: Producto): ESectorPreparacion {
 		return producto.tipoProducto === ETipoProducto.Bebida ? ESectorPreparacion.Barra : ESectorPreparacion.Cocina;
 	}
+
+
+    async ngAfterViewInit() {
+        // Pide permiso en iOS (Android no lo necesita)
+        const deviceMotionEvent = DeviceMotionEvent as any;
+        if (deviceMotionEvent?.requestPermission) {
+            const permission = await deviceMotionEvent.requestPermission();
+            if (permission !== 'granted') return;
+        }
+
+        // Suscribirse al sensor de movimiento
+        this.motionListener = await Motion.addListener('accel', (event: any) => this.detectarMovimiento(event));
+
+    }
+
+    ultimaAccion = 0;
+    zonaMuerta = 3; // inclinaciones leves no hacen nada (grados aproximados)
+    delayEntreAcciones = 700; // milisegundos
+    umbralAgitacion = 25; // detección de agitación fuerte
+
+    detectarMovimiento(event: any) {
+        const accX = event.accelerationIncludingGravity?.x || 0;
+        const accY = event.accelerationIncludingGravity?.y || 0;
+        const accZ = event.accelerationIncludingGravity?.z || 0;
+
+        const ahora = Date.now();
+        if (ahora - this.ultimaAccion < this.delayEntreAcciones) return;
+
+        // Calcular inclinación aproximada respecto al eje Y (adelante/atrás)
+        const anguloY = (Math.atan2(accY, accZ) * 180) / Math.PI;
+
+        // 🔹 Zona muerta para evitar que se active por pequeñas inclinaciones
+        if (Math.abs(anguloY) < this.zonaMuerta) return;
+
+        // 🔹 Movimiento hacia adelante → siguiente producto
+        if (anguloY > 12) {
+            this.siguienteProducto();
+            this.ultimaAccion = ahora;
+        }
+
+        // 🔹 Movimiento hacia atrás → producto anterior
+        if (anguloY < -12) {
+            this.anteriorProducto();
+            this.ultimaAccion = ahora;
+        }
+
+        // 🔹 Detectar agitación fuerte (para volver al inicio)
+        const fuerzaTotal = Math.sqrt(accX * accX + accY * accY + accZ * accZ);
+        if (fuerzaTotal > this.umbralAgitacion) {
+            this.volverAlPrimero();
+            this.ultimaAccion = ahora;
+        }
+    }
+
+
+
+
+    siguienteFoto() {
+        const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
+        innerSwiper?.swiper?.slideNext();
+    }
+
+    anteriorFoto() {
+        const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
+        innerSwiper?.swiper?.slidePrev();
+    }
+
+    siguienteProducto() {
+        this.swiperProductos?.nativeElement?.swiper?.slideNext();
+    }
+
+    anteriorProducto() {
+        this.swiperProductos?.nativeElement?.swiper?.slidePrev();
+    }
+
+    volverAlPrimero() {
+        this.swiperProductos?.nativeElement?.swiper?.slideTo(0);
+    }
+
+    ngOnDestroy() {
+        if (this.motionListener) Motion.removeAllListeners();
+    }
+
 }
