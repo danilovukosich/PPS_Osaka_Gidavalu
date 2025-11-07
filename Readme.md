@@ -73,6 +73,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
     - Nuevo registro
     - Pedido solicitado
   - Login con redes sociales
+  - Delivery
   
     
 - Valentín Thourte
@@ -105,6 +106,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
     - Lista de espera
   - Solicitud de reservas
   - Gestion de reservas
+  - Menú con giroscopio y acelerometro
 
 
 
