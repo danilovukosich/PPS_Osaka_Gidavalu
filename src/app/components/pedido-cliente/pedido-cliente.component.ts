@@ -332,11 +332,17 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
     }
 
     ultimaAccion = 0;
-    zonaMuerta = 3; // inclinaciones leves no hacen nada (grados aproximados)
+    zonaMuerta = 20; // inclinaciones leves no hacen nada (grados aproximados)
+    zonaMuertaX = 10;
     delayEntreAcciones = 700; // milisegundos
-    umbralAgitacion = 25; // detección de agitación fuerte
+    umbralAgitacion = 18; // detección de agitación fuerte
 
-    detectarMovimiento(event: any) {
+    detectarMovimiento(event: any) 
+    
+    {
+        const { x, y, z } = event.accelerationIncludingGravity;
+        if (x === null || y === null || z === null) return;
+        const tiltEnter = 3.5;
         const accX = event.accelerationIncludingGravity?.x || 0;
         const accY = event.accelerationIncludingGravity?.y || 0;
         const accZ = event.accelerationIncludingGravity?.z || 0;
@@ -345,7 +351,21 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
         if (ahora - this.ultimaAccion < this.delayEntreAcciones) return;
 
         // Calcular inclinación aproximada respecto al eje Y (adelante/atrás)
-        const anguloY = (Math.atan2(accY, accZ) * 180) / Math.PI;
+        let anguloX = (Math.atan2(accX, accZ) * 180) / Math.PI;
+        let anguloY = (Math.atan2(accY, accZ) * 180) / Math.PI;
+        anguloY = -anguloY;
+
+
+        if (x > tiltEnter) 
+        {
+            this.anteriorFoto();
+            this.lastTiltTime = ahora;
+        } 
+        else if (x < -tiltEnter) 
+        {
+            this.siguienteFoto();
+            this.lastTiltTime = ahora;
+        }
 
         // 🔹 Zona muerta para evitar que se active por pequeñas inclinaciones
         if (Math.abs(anguloY) < this.zonaMuerta) return;
@@ -357,7 +377,7 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
         }
 
         // 🔹 Movimiento hacia atrás → producto anterior
-        if (anguloY < -12) {
+        if (anguloY < -40) {
             this.anteriorProducto();
             this.ultimaAccion = ahora;
         }
@@ -368,19 +388,40 @@ export class PedidoClienteComponent implements OnInit, ViewWillEnter {
             this.volverAlPrimero();
             this.ultimaAccion = ahora;
         }
+
     }
 
 
+    // siguienteFoto() {
+    //     const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
+    //     innerSwiper?.swiper?.slideNext();
+    // }
 
+    // anteriorFoto() {
+    //     const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
+    //     innerSwiper?.swiper?.slidePrev();
+    // }
 
     siguienteFoto() {
-        const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
-        innerSwiper?.swiper?.slideNext();
+        const verticalSwiper = this.swiperProductos?.nativeElement?.swiper;
+        if (!verticalSwiper) return;
+
+        const indiceActual = verticalSwiper.activeIndex;
+        const swipersHorizontales = document.querySelectorAll('swiper-container:not(.swiper-vertical)');
+        const swiperHorizontalActual = swipersHorizontales[indiceActual] as any;
+
+        swiperHorizontalActual?.swiper?.slideNext();
     }
 
     anteriorFoto() {
-        const innerSwiper = document.querySelector('swiper-container:not(.swiper-vertical)') as any;
-        innerSwiper?.swiper?.slidePrev();
+        const verticalSwiper = this.swiperProductos?.nativeElement?.swiper;
+        if (!verticalSwiper) return;
+
+        const indiceActual = verticalSwiper.activeIndex;
+        const swipersHorizontales = document.querySelectorAll('swiper-container:not(.swiper-vertical)');
+        const swiperHorizontalActual = swipersHorizontales[indiceActual] as any;
+
+        swiperHorizontalActual?.swiper?.slidePrev();
     }
 
     siguienteProducto() {
