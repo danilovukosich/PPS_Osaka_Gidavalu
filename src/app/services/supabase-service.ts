@@ -267,23 +267,55 @@ export class SupabaseService {
 		return this.channel!;
 	}
 
-	async obtenerMesasDisponibles(): Promise<Mesa[]> {
-		const { data, error } = await this.supabase.from('mesas').select(`
+	// async obtenerMesasDisponibles(): Promise<Mesa[]> {
+	// 	const { data, error } = await this.supabase.from('mesas').select(`
+    //         *,
+    //         reservas(*)
+    //         `);
+
+	// 	if (error) {
+	// 		console.error(error);
+	// 		throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+	// 	}
+
+	// 	const mesas = data as Mesa[];
+
+	// 	const disponibles = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
+
+	// 	return disponibles;
+	// }
+
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase.from('mesas').select(`
             *,
             reservas(*)
             `);
 
-		if (error) {
-			console.error(error);
-			throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
-		}
+        if (error) {
+            console.error(error);
+            throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+        }
 
-		const mesas = data as Mesa[];
+        const mesas = data as Mesa[];
 
-		const disponibles = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
+       
+        const mesasSinReservasOcupadas = mesas.filter(
+            mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2)
+        );
 
-		return disponibles;
-	}
+       
+        const disponibles: Mesa[] = [];
+        const fechaActual = new Date();
+        
+        for (const mesa of mesasSinReservasOcupadas) {
+            const solicitudActiva = await this.existeSolicitudReservaActivaMesa(mesa.id!, fechaActual);
+            if (!solicitudActiva) {
+                disponibles.push(mesa);
+            }
+        }
+
+        return disponibles;
+    }
 
 	async obtenerColeccion<T>(query: string, tabla: string) {
 		const { data, error } = await this.supabase.from(tabla).select(query);
@@ -304,7 +336,7 @@ export class SupabaseService {
 	}
 
 
-    async existeSolicitudReservaActivaMesa(mesaId: number, fechaSeleccionada: Date)
+    async existeSolicitudReservaActivaMesa(mesaId: number | string, fechaSeleccionada: Date)
     {
         
         const inicio = new Date(fechaSeleccionada);
