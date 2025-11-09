@@ -13,6 +13,7 @@ export const TABLA_PEDIDOS_DELIVERY = 'pedidoDelivery';
 export const TABLA_COMANDAS = 'comandas';
 export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
 export const TABLA_MENSAJES = 'mensajes';
+export const TABLA_MENSAJES_DELIVERY = 'mensajesDelivery';
 export const TABLA_ENCUESTAS = 'encuestas';
 
 export const CLAVE_CREATED_AT = 'created_at';
@@ -235,5 +236,31 @@ export const SELECT_MESA = `
   *,
   reservas (
     *
+  )
+`;
+
+// Query para mensajes de delivery con información del usuario
+export const QUERY_MENSAJES_DELIVERY = `
+  id,
+  pedidoDeliveryId,
+  usuarioId,
+  mensaje,
+  rol,
+  created_at
+`;
+
+// Query para mensajes de delivery con datos del usuario que envió
+export const QUERY_MENSAJES_DELIVERY_CON_USUARIO = `
+  id,
+  pedidoDeliveryId,
+  usuarioId,
+  mensaje,
+  rol,
+  created_at,
+  usuario:usuarios (
+    id,
+    nombres,
+    apellidos,
+    foto
   )
 `;
