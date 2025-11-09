@@ -66,3 +66,14 @@ app-mapa-display {
 	height: 45vh; // ✅ mapa más visible sin pasarse del alto
 	min-height: 280px;
 }
+
+/* Botón de chat */
+ion-button {
+	--border-radius: 12px;
+	font-weight: 600;
+	text-transform: none;
+
+	.material-icons {
+		font-size: 22px;
+	}
+}

@@ -6,7 +6,6 @@ import {
 	IonCard,
 	IonCardHeader,
 	IonCardTitle,
-	IonCardSubtitle,
 	IonCardContent,
 	IonList,
 	IonItem,
@@ -14,13 +13,17 @@ import {
 	IonNote,
 	IonAccordionGroup,
 	IonAccordion,
+	IonButton,
+	ModalController,
 } from '@ionic/angular/standalone';
-import { CurrencyPipe, DatePipe, TitleCasePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { MapaDisplayComponent } from '../mapa-display/mapa-display.component';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 import { GoogleMapsService } from 'src/app/services/google-maps-service';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
+import { ChatDeliveryComponent } from '../chat-delivery/chat-delivery.component';
+import { SupabaseService } from 'src/app/services/supabase-service';
 
 @Component({
 	selector: 'app-vista-delivery-cliente',
@@ -33,13 +36,12 @@ import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
 		IonCard,
 		IonCardHeader,
 		IonCardTitle,
-		IonCardSubtitle,
 		IonCardContent,
 		IonList,
 		IonItem,
 		IonLabel,
 		IonNote,
-		TitleCasePipe,
+		IonButton,
 		CurrencyPipe,
 		DatePipe,
 		MapaDisplayComponent,
@@ -50,10 +52,48 @@ export class VistaDeliveryClienteComponent implements OnInit {
 	ubicacion: PlaceResponse | undefined;
 	EEstadoPedido = EEstadoPedido;
 	ESectorPreparacion = ESectorPreparacion;
-	constructor(private pedidosService: PedidosService, private googleMapsService: GoogleMapsService) {}
+
+	constructor(
+		private pedidosService: PedidosService,
+		private googleMapsService: GoogleMapsService,
+		private modalController: ModalController,
+		private supabaseService: SupabaseService
+	) {}
 
 	async ngOnInit() {
 		this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
 		this.ubicacion = await this.googleMapsService.placeByAddress(this.pedido?.direccionEntrega!);
+	}
+
+	/**
+	 * Abre el modal de chat con el delivery
+	 */
+	async abrirChat() {
+		if (!this.pedido) {
+			console.error('No hay pedido activo');
+			return;
+		}
+
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		if (!userId) {
+			console.error('Usuario no logueado');
+			return;
+		}
+
+		const modal = await this.modalController.create({
+			component: ChatDeliveryComponent,
+			componentProps: {
+				pedidoDeliveryId: this.pedido.id,
+				clienteId: userId,
+				repartidorId: this.pedido.repartidorId,
+				direccionEntrega: this.pedido.direccionEntrega,
+				nombreCliente: this.pedido.nombres,
+				apellidoCliente: this.pedido.apellidos,
+				fotoCliente: this.pedido.foto,
+			},
+			cssClass: 'modal-fullscreen',
+		});
+
+		await modal.present();
 	}
 }

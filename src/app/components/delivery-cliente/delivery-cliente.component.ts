@@ -1,10 +1,9 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, NgZone, OnInit, viewChild, ViewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { GoogleMapsModule, MapMarker } from '@angular/google-maps';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { GoogleMap } from '@capacitor/google-maps';
 import { NgToastService } from 'ng-angular-popup';
 import { PedidosService } from 'src/app/services/pedidos-service';
-import { IonCard, IonCardContent, IonCardHeader, IonCardTitle } from '@ionic/angular/standalone';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 import { SeleccionarDireccionPedidoDeliveryComponent } from '../seleccionar-direccion-pedido-delivery/seleccionar-direccion-pedido-delivery.component';
 import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
@@ -14,15 +13,7 @@ import { VistaDeliveryClienteComponent } from '../vista-delivery-cliente/vista-d
 	templateUrl: './delivery-cliente.component.html',
 	styleUrls: ['./delivery-cliente.component.scss'],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
-	imports: [
-		IonCard,
-		IonCardContent,
-		IonCardHeader,
-		IonCardTitle,
-		GoogleMapsModule,
-		SeleccionarDireccionPedidoDeliveryComponent,
-		VistaDeliveryClienteComponent,
-	],
+	imports: [GoogleMapsModule, SeleccionarDireccionPedidoDeliveryComponent, VistaDeliveryClienteComponent],
 })
 export class DeliveryClienteComponent implements OnInit {
 	@ViewChild('map')

@@ -155,6 +155,7 @@ export const QUERY_PEDIDO_DELIVERY_LISTA = `
   id,
   direccionEntrega,
   clienteId,
+  repartidorId,
   clientes:clienteId (
     id,
     usuarios!clientes_id_fkey (

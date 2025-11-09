@@ -394,6 +394,7 @@ export class SupabaseService {
 			descuento: pedidoData.descuento,
 			propina: pedidoData.propina,
 			direccionEntrega: pedido.direccionEntrega,
+			repartidorId: pedido.repartidorId,
 			clienteId: cliente.id,
 			nombres: usuario?.nombres || '',
 			apellidos: usuario?.apellidos || '',
