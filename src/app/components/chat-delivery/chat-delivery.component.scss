@@ -1,0 +1,215 @@
+.container {
+	height: 100%;
+	background-image: url('../../../assets/images/fondo-app.png');
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	display: flex;
+	flex-direction: column;
+}
+
+.container-mensajes {
+	padding-top: 1rem;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+	flex: 1;
+	overflow-y: auto;
+	background: transparent;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.sin-mensajes {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	color: var(--ion-color-medium);
+
+	.material-symbols-outlined {
+		font-size: 80px;
+		margin-bottom: 1rem;
+		opacity: 0.5;
+	}
+
+	p {
+		margin: 0.5rem 0;
+		font-size: 16px;
+	}
+
+	.texto-secundario {
+		font-size: 14px;
+		opacity: 0.7;
+	}
+}
+
+// Contenedor de cada mensaje con su información
+.mensaje-contenedor {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 0.8rem;
+	max-width: 80%;
+}
+
+// Reducir margen cuando no se muestra el nombre (mensajes consecutivos)
+.mensaje-contenedor:has(.mensaje-info-superior) {
+	margin-bottom: 0.8rem;
+}
+
+.mensaje-contenedor:not(:has(.mensaje-info-superior)) {
+	margin-bottom: 0.3rem;
+}
+
+.mensaje-izquierda {
+	align-self: flex-start;
+}
+
+.mensaje-derecha {
+	align-self: flex-end;
+}
+
+// Nombre del usuario encima del mensaje
+.mensaje-info-superior {
+	margin-bottom: 4px;
+	padding: 0 8px;
+
+	.nombre-usuario {
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--ion-color-medium-shade);
+	}
+}
+
+// Alinear el nombre a la derecha para mensajes propios
+.mensaje-derecha .mensaje-info-superior {
+	text-align: right;
+}
+
+// Contenedor del contenido del mensaje con avatar dentro de la burbuja
+.mensaje-contenido-con-avatar {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+// Para mensajes propios (derecha), invertir el orden: texto - avatar
+.mensajeUser .mensaje-contenido-con-avatar {
+	flex-direction: row-reverse;
+}
+
+// Avatar dentro de la burbuja
+.avatar-dentro-burbuja {
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	flex-shrink: 0;
+
+	img {
+		object-fit: cover;
+	}
+}
+
+.avatar-icono {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+
+	.material-icons {
+		font-size: 40px;
+		color: white;
+	}
+}
+
+// Contenedor del texto del mensaje
+.texto-mensaje {
+	flex: 1;
+	min-width: 0;
+}
+
+.mensaje,
+.mensajeUser {
+	display: inline-block;
+	padding: 12px;
+	border-radius: 16px;
+	max-width: 100%;
+	word-wrap: break-word;
+	font-size: 15px;
+}
+
+/* Mensajes de otros (izquierda) */
+.mensaje {
+	background: var(--ion-color-secondary);
+	color: #fff;
+	text-align: left;
+	border-bottom-left-radius: 4px;
+}
+
+/* Mensajes del usuario (derecha) */
+.mensajeUser {
+	background: var(--ion-color-primary);
+	color: #fff;
+	text-align: right;
+	border-bottom-right-radius: 4px;
+}
+
+.container-envio-mensaje {
+	position: sticky;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	padding: 14px 12px;
+	background-color: #505983;
+	z-index: 10;
+}
+
+.input-box {
+	display: flex;
+	align-items: center;
+	background-color: #ffffffcb;
+	border-radius: 40px;
+	border: 2px solid var(--ion-color-primary);
+	padding: 4px 10px;
+}
+
+.input-box input {
+	flex: 1;
+	border: none;
+	outline: none;
+	background: transparent;
+	padding: 8px;
+	color: #000;
+}
+
+.icono-enviar {
+	color: var(--ion-color-primary);
+	padding-right: 0.5rem;
+	text-align: center;
+}
+
+.msj {
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.info-msj {
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.7);
+	margin-top: 4px;
+	display: inline-block;
+}
+
+.subtitulo {
+	padding-left: 21px;
+	font-size: medium;
+	color: #7a7c86;
+}
+
+ion-button {
+	.material-symbols-outlined {
+		font-size: 24px;
+	}
+}

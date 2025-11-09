@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
 	IonContent,
@@ -16,18 +16,21 @@ import {
 	IonCardTitle,
 	IonCardContent,
 	IonButton,
-	IonFab,
-	IonFabButton,
+	ModalController,
 } from '@ionic/angular/standalone';
 import { PedidosService } from 'src/app/services/pedidos-service';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
 import { addIcons } from 'ionicons';
-import { checkmarkCircle, chevronForward, refresh } from 'ionicons/icons';
+import { checkmarkCircle, chevronForward, chatbubbleEllipses } from 'ionicons/icons';
 import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
 import { MapaDisplayComponent } from '../mapa-display/mapa-display.component';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 import { GoogleMapsService } from 'src/app/services/google-maps-service';
 import { SupabaseService } from 'src/app/services/supabase-service';
+import { RealtimeChannel } from '@supabase/supabase-js';
+import { TABLA_PEDIDOS } from 'src/app/constantes';
+import { ChatDeliveryComponent } from '../chat-delivery/chat-delivery.component';
+import { SpinnerService } from 'src/app/services/spinner-service';
 
 @Component({
 	selector: 'app-pedidos-delivery',
@@ -35,8 +38,6 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 	styleUrls: ['./pedidos-delivery.component.scss'],
 	standalone: true,
 	imports: [
-		IonFabButton,
-		IonFab,
 		IonButton,
 		IonCardContent,
 		IonCardTitle,
@@ -56,34 +57,60 @@ import { SupabaseService } from 'src/app/services/supabase-service';
 		MapaDisplayComponent,
 	],
 })
-export class PedidosDeliveryComponent implements OnInit {
+export class PedidosDeliveryComponent implements OnInit, OnDestroy {
 	pedidosDelivery: PedidoDeliveryCompleto[] = [];
 	pedidoEnCamino: PedidoDeliveryCompleto | null = null;
 	destinoEntrega: PlaceResponse | undefined;
 	EEstadoPedido = EEstadoPedido;
+	private realtimeChannel: RealtimeChannel | null = null;
 
 	constructor(
 		private pedidosService: PedidosService,
 		private googleMapsService: GoogleMapsService,
-		private supabaseService: SupabaseService
+		private supabaseService: SupabaseService,
+		private modalController: ModalController,
+		private spinnerService: SpinnerService
 	) {
-		addIcons({ checkmarkCircle, chevronForward, refresh });
+		addIcons({ checkmarkCircle, chevronForward, chatbubbleEllipses });
 	}
 
 	async ngOnInit() {
 		await this.cargarDatos();
+
+		// Suscribirse a cambios en tiempo real de la tabla pedidos
+		this.realtimeChannel = this.supabaseService.subscribeToChanges(async (change: any) => {
+			console.log('Cambio detectado en pedidos:', change);
+			// Recargar datos cuando hay cambios en la tabla
+			await this.cargarDatos();
+		}, TABLA_PEDIDOS);
+	}
+
+	ngOnDestroy() {
+		// Desuscribirse del canal de realtime al destruir el componente
+		if (this.realtimeChannel) {
+			this.realtimeChannel.unsubscribe();
+			this.realtimeChannel = null;
+		}
 	}
 
 	async cargarDatos() {
-		// Primero verificar si hay un pedido en camino
-		this.pedidoEnCamino = await this.pedidosService.obtenerPedidoDeliveryEnCaminoDelEmpleadoLogueado();
+		try {
+			this.spinnerService.show();
 
-		if (this.pedidoEnCamino) {
-			// Si hay pedido en camino, cargar la dirección para el mapa
-			await this.cargarDireccionDestino();
-		} else {
-			// Si no hay pedido en camino, cargar la lista de pedidos pendientes
-			await this.cargarPedidosDelivery();
+			// Primero verificar si hay un pedido en camino
+			this.pedidoEnCamino = await this.pedidosService.obtenerPedidoDeliveryEnCaminoDelEmpleadoLogueado();
+
+			if (this.pedidoEnCamino) {
+				// Si hay pedido en camino, cargar la dirección para el mapa
+				await this.cargarDireccionDestino();
+			} else {
+				// Si no hay pedido en camino, cargar la lista de pedidos pendientes
+				await this.cargarPedidosDelivery();
+			}
+		} catch (error) {
+			console.error('Error al cargar datos:', error);
+		} finally {
+			this.spinnerService.hide();
 		}
 	}
 
@@ -162,5 +189,37 @@ export class PedidosDeliveryComponent implements OnInit {
 	formatearMonto(monto: number | undefined): string {
 		if (!monto) return '$0.00';
 		return `$${monto.toFixed(2)}`;
+	}
+
+	/**
+	 * Abre el modal de chat en pantalla completa
+	 */
+	async abrirChat() {
+		if (!this.pedidoEnCamino) {
+			console.error('No hay pedido en camino');
+			return;
+		}
+
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		if (!userId) {
+			console.error('Usuario no logueado');
+			return;
+		}
+
+		const modal = await this.modalController.create({
+			component: ChatDeliveryComponent,
+			componentProps: {
+				pedidoDeliveryId: this.pedidoEnCamino.id,
+				clienteId: this.pedidoEnCamino.clienteId,
+				repartidorId: userId,
+				direccionEntrega: this.pedidoEnCamino.direccionEntrega,
+				nombreCliente: this.pedidoEnCamino.nombres,
+				apellidoCliente: this.pedidoEnCamino.apellidos,
+				fotoCliente: this.pedidoEnCamino.foto,
+			},
+			cssClass: 'modal-fullscreen',
+		});
+
+		await modal.present();
 	}
 }

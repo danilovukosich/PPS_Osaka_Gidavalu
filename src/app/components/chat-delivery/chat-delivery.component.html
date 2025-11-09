@@ -1,0 +1,90 @@
+<!-- Vista del chat en pantalla completa (siempre modal) -->
+<ion-header>
+	<ion-toolbar>
+		<ion-buttons slot="start">
+			<ion-button (click)="cerrarModalChat()" color="secondary">
+				<span class="material-icons">arrow_back</span>
+			</ion-button>
+		</ion-buttons>
+		<ion-title>Chat Delivery</ion-title>
+		<div class="subtitulo"><strong>Dirección: </strong>{{ direccionEntrega || 'No especificada' }}</div>
+	</ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<section class="container">
+		<div class="container-mensajes" #scrollContainer>
+			@if (mensajes.length > 0) { @for (mensaje of mensajes; track $index) { @if (esMiMensaje(mensaje)) {
+			<div class="mensaje-contenedor mensaje-derecha">
+				@if (mostrarNombreUsuario($index)) {
+				<div class="mensaje-info-superior">
+					<span class="nombre-usuario">Tú</span>
+				</div>
+				}
+				<div class="mensajeUser">
+					<div class="mensaje-contenido-con-avatar">
+						@if (tieneFoto(mensaje)) {
+						<ion-avatar class="avatar-dentro-burbuja">
+							<img [src]="obtenerFotoUsuario(mensaje)" alt="Avatar" />
+						</ion-avatar>
+						} @else {
+						<div class="avatar-dentro-burbuja avatar-icono">
+							<span class="material-icons">account_circle</span>
+						</div>
+						}
+						<div class="texto-mensaje">
+							<span class="msj">{{ mensaje.mensaje }}</span>
+							<br />
+							<span class="info-msj">{{ mensaje.created_at | horarioReserva }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			} @else {
+			<div class="mensaje-contenedor mensaje-izquierda">
+				@if (mostrarNombreUsuario($index)) {
+				<div class="mensaje-info-superior">
+					<span class="nombre-usuario">{{ obtenerNombreUsuario(mensaje) }}</span>
+				</div>
+				}
+				<div class="mensaje">
+					<div class="mensaje-contenido-con-avatar">
+						@if (tieneFoto(mensaje)) {
+						<ion-avatar class="avatar-dentro-burbuja">
+							<img [src]="obtenerFotoUsuario(mensaje)" alt="Avatar" />
+						</ion-avatar>
+						} @else {
+						<div class="avatar-dentro-burbuja avatar-icono">
+							<span class="material-icons">account_circle</span>
+						</div>
+						}
+						<div class="texto-mensaje">
+							<span class="msj">{{ mensaje.mensaje }}</span>
+							<br />
+							<span class="info-msj">{{ mensaje.created_at | horarioReserva }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			} } } @else {
+			<div class="ion-text-center sin-mensajes">
+				<span class="material-symbols-outlined">chat_bubble_outline</span>
+				<p>Sin mensajes...</p>
+				<p class="texto-secundario">Inicia la conversación</p>
+			</div>
+			}
+		</div>
+
+		<section class="container-envio-mensaje">
+			<div class="input-box">
+				<input [(ngModel)]="mensaje" id="mensaje-chat" type="text" placeholder="Escriba aquí..." (keyup.enter)="enviarMensaje()" />
+
+				<ion-button class="icono-enviar" fill="clear" (click)="enviarMensaje()">
+					<span class="material-symbols-outlined">send</span>
+				</ion-button>
+			</div>
+		</section>
+	</section>
+</ion-content>
+
+<ng-toast></ng-toast>
