@@ -1,0 +1,19 @@
+<ion-card>
+	<ion-card-header>
+		<ion-card-title class="ion-text-center"> ¡Aún no hiciste un pedido! 🍔 </ion-card-title>
+	</ion-card-header>
+
+	<ion-card-content>
+		<p class="ion-text-center ion-margin-bottom">Ingresá tu dirección o marcá tu ubicación en el mapa para comenzar tu pedido.</p>
+
+		<app-direccion-autocompletar (enCambioLugar)="ubicacion = $event" [ubicacion]="ubicacion"> </app-direccion-autocompletar>
+
+		<div class="ion-text-center ion-margin-top">
+			<ion-button color="primary" expand="block" (click)="irAlMenu()"> Confirmar dirección </ion-button>
+		</div>
+	</ion-card-content>
+</ion-card>
+
+<div class="contenedor-mapa">
+	<app-mapa-display (enMapClick)="onMapaClickeado($event)" [destino]="ubicacion" [mostrarRuta]="false"> </app-mapa-display>
+</div>

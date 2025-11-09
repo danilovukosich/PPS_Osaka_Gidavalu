@@ -42,7 +42,7 @@ export class DireccionAutocompletarComponent implements AfterViewInit {
 			const place = this.autocomplete?.getPlace();
 			const result: PlaceResponse = {
 				location: place?.geometry?.location,
-				address: this.cajaBusqueda.value as string,
+				address: place?.formatted_address,
 				name: place?.name,
 			};
 			this.ubicacion = result;

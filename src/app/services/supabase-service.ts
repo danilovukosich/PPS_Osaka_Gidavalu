@@ -307,20 +307,102 @@ export class SupabaseService {
 		return data as T[];
 	}
 
-	async obtenerPedidoDeliveryActivoDeCliente(userId: string): Promise<PedidoDelivery | undefined> {
-		const { data, error } = await this.supabase
+	async obtenerPedidoDeliveryActivoDeCliente(userId: string): Promise<PedidoDeliveryCompleto | undefined> {
+		const { data: deliveryData, error: errorDelivery } = await this.supabase
 			.from('pedidoDelivery')
-			.select(QUERY_PEDIDO_DELIVERY_COMPLETO)
+			.select(QUERY_PEDIDO_DELIVERY_LISTA) // misma query que usás en el otro método
 			.eq('clienteId', userId)
+			.not('direccionEntrega', 'is', null);
+
+		if (errorDelivery) throw errorDelivery;
+		if (!deliveryData) return undefined;
+
+		// Luego obtenemos el pedido base (pedidos) con sus comandas
+		const { data: pedidoData, error: errorPedido } = await this.supabase
+			.from('pedidos')
+			.select(
+				`
+			id,
+			monto,
+			estado,
+			created_at,
+			descuento,
+			propina,
+			tiempoElaboracion,
+			comandas:comandas (
+				id,
+				sectorPreparacion,
+				estado,
+				productos:comandaProducto (
+					id,
+					cantidad,
+					producto:productoId (
+						id,
+						nombre,
+						descripcion,
+						precio,
+						tiempoElaboracion,
+						tipoProducto
+					)
+				)
+			)
+			`
+			)
+			.in(
+				'id',
+				deliveryData.map(d => d.id)
+			)
+			.in('estado', [
+				EEstadoPedido.Pendiente,
+				EEstadoPedido.Rechazado,
+				EEstadoPedido.Confirmado,
+				EEstadoPedido.EnPreparacion,
+				EEstadoPedido.PendienteEntrega,
+				EEstadoPedido.CuentaSolicitada,
+				EEstadoPedido.PendientePago,
+				EEstadoPedido.PagoPendienteAprobacion,
+				EEstadoPedido.EnCamino,
+				EEstadoPedido.EntregadoEnDomicilio,
+			])
+			.limit(1)
 			.maybeSingle();
 
-		if (error) throw error;
-		if (!data) return undefined;
+		if (errorPedido) throw errorPedido;
+		if (!pedidoData) return undefined;
 
-		return this.normalizarPedidoDelivery(data);
+		// Normalizar comandas
+		const comandas = pedidoData.comandas?.map((c: any) => ({
+			...c,
+			productos: c.productos?.map((p: any) => ({
+				...p,
+				producto: p.producto,
+			})),
+		}));
+
+		const pedido = deliveryData.filter(p => p.id == pedidoData.id)[0];
+
+		// Normalizar cliente y usuario
+		const cliente = pedido.clientes[0] || pedido.clientes;
+		const usuario = cliente?.usuarios?.[0] || cliente?.usuarios;
+		// Combinar todo en un solo objeto
+		return {
+			id: pedidoData.id,
+			comandas,
+			monto: pedidoData.monto,
+			estado: pedidoData.estado,
+			created_at: pedidoData.created_at,
+			descuento: pedidoData.descuento,
+			propina: pedidoData.propina,
+			direccionEntrega: pedido.direccionEntrega,
+			clienteId: cliente.id,
+			nombres: usuario?.nombres || '',
+			apellidos: usuario?.apellidos || '',
+			foto: usuario?.foto || '',
+		} as PedidoDeliveryCompleto;
 	}
 
 	normalizarPedidoDelivery(data: any): PedidoDelivery {
+		debugger;
 		const pedido = data.pedido?.[0];
 		if (pedido) {
 			// Normalizar reserva

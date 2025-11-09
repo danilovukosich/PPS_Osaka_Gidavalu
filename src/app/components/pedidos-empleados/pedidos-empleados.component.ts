@@ -15,6 +15,7 @@ import { TABLA_COMANDAS, TABLA_PEDIDOS } from 'src/app/constantes';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { NgToastService } from 'ng-angular-popup';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { EFiltroPedidos } from 'src/app/enums/EFiltroPedidos';
 
 @Component({
 	selector: 'app-pedidos-empleados',
@@ -39,12 +40,21 @@ export class PedidosEmpleadosComponent implements OnInit {
 	async ngOnInit() {
 		try {
 			this.spinner.show();
-			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+				[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+				EFiltroPedidos.Ambos
+			);
 			this.supabaseService.subscribeToChanges(async (change: any) => {
-				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+					[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+					EFiltroPedidos.Ambos
+				);
 			}, TABLA_PEDIDOS);
 			this.supabaseService.subscribeToChanges(async (change: any) => {
-				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+					[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+					EFiltroPedidos.Ambos
+				);
 			}, TABLA_COMANDAS);
 
 			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
@@ -62,7 +72,10 @@ export class PedidosEmpleadosComponent implements OnInit {
 	async marcarPreparada(comanda: Comanda, pedidoDeComanda: Pedido) {
 		comanda.estado = EEstadoComanda.ParaRetirar;
 		await this.cambiarEstadoComanda(comanda, EEstadoComanda.ParaRetirar);
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+			[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+			EFiltroPedidos.Ambos
+		);
 		const todasParaRetirar = pedidoDeComanda.comandas
 			.filter(c => c.id != comanda.id)
 			.every(c => c.estado === EEstadoComanda.ParaRetirar);
@@ -89,7 +102,10 @@ export class PedidosEmpleadosComponent implements OnInit {
 		await this.cambiarEstadoComanda(comanda, EEstadoComanda.EnPreparacion);
 	}
 	async reobtenerPedidos() {
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+			[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+			EFiltroPedidos.Ambos
+		);
 	}
 
 	async cambiarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {

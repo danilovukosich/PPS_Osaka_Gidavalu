@@ -1,29 +1,14 @@
-import { CurrencyPipe } from '@angular/common';
 import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, NgZone, OnInit, viewChild, ViewChild } from '@angular/core';
 import { GoogleMapsModule, MapMarker } from '@angular/google-maps';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GoogleMap } from '@capacitor/google-maps';
 import { NgToastService } from 'ng-angular-popup';
-import { Pedido } from 'src/app/models/pedido';
 import { PedidosService } from 'src/app/services/pedidos-service';
-import { SpinnerService } from 'src/app/services/spinner-service';
-import { environment } from 'src/environments/environment';
-import {
-	IonContent,
-	IonCard,
-	IonCardContent,
-	IonCardHeader,
-	IonCardTitle,
-	IonItem,
-	IonLabel,
-	IonNote,
-	IonButton,
-} from '@ionic/angular/standalone';
-import { DireccionAutocompletarComponent } from '../direccion-autocompletar/direccion-autocompletar.component';
-import { MapaDisplayComponent } from '../mapa-display/mapa-display.component';
+import { IonCard, IonCardContent, IonCardHeader, IonCardTitle } from '@ionic/angular/standalone';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
-import { GoogleMapsService } from 'src/app/services/google-maps-service';
-import { PedidoDelivery } from 'src/app/models/pedido-delivery';
+import { SeleccionarDireccionPedidoDeliveryComponent } from '../seleccionar-direccion-pedido-delivery/seleccionar-direccion-pedido-delivery.component';
+import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
+import { VistaDeliveryClienteComponent } from '../vista-delivery-cliente/vista-delivery-cliente.component';
 @Component({
 	selector: 'app-delivery-cliente',
 	templateUrl: './delivery-cliente.component.html',
@@ -34,11 +19,9 @@ import { PedidoDelivery } from 'src/app/models/pedido-delivery';
 		IonCardContent,
 		IonCardHeader,
 		IonCardTitle,
-		IonContent,
-		IonButton,
 		GoogleMapsModule,
-		DireccionAutocompletarComponent,
-		MapaDisplayComponent,
+		SeleccionarDireccionPedidoDeliveryComponent,
+		VistaDeliveryClienteComponent,
 	],
 })
 export class DeliveryClienteComponent implements OnInit {
@@ -48,7 +31,7 @@ export class DeliveryClienteComponent implements OnInit {
 
 	ubicacion: PlaceResponse | undefined;
 
-	protected pedido?: PedidoDelivery;
+	protected pedido?: PedidoDeliveryCompleto;
 
 	protected direccionIngresada: any;
 	protected coordsIngresadas: any;

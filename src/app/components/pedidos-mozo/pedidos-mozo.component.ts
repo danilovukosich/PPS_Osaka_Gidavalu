@@ -7,6 +7,7 @@ import { TABLA_PEDIDOS } from 'src/app/constantes';
 import { ColorPedidoPorEstado } from 'src/app/directives/color-pedido-por-estado';
 import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
 import { EEstadoReserva } from 'src/app/enums/EEstadoReserva';
+import { EFiltroPedidos } from 'src/app/enums/EFiltroPedidos';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { ESectorPreparacion } from 'src/app/enums/ESectorPreparacion';
@@ -52,12 +53,15 @@ export class PedidosMozoComponent implements OnInit, ViewWillEnter {
 	}
 
 	async cargarPedidos() {
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([
-			EEstadoPedido.Pendiente,
-			EEstadoPedido.CuentaSolicitada,
-			EEstadoPedido.PendienteEntrega,
-			EEstadoPedido.PagoPendienteAprobacion,
-		]);
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+			[
+				EEstadoPedido.Pendiente,
+				EEstadoPedido.CuentaSolicitada,
+				EEstadoPedido.PendienteEntrega,
+				EEstadoPedido.PagoPendienteAprobacion,
+			],
+			EFiltroPedidos.Local
+		);
 	}
 
 	async ionViewWillEnter() {
