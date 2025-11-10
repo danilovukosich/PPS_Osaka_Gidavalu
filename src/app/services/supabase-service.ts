@@ -388,6 +388,7 @@ export class SupabaseService {
 			nombres: usuario?.nombres || '',
 			apellidos: usuario?.apellidos || '',
 			foto: usuario?.foto || '',
+			tiempoElaboracion: pedidoData.tiempoElaboracion,
 		} as PedidoDeliveryCompleto;
 	}
 

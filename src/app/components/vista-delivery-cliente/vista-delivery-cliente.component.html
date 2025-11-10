@@ -18,8 +18,8 @@
 				</ion-item>
 
 				<ion-item>
-					<ion-label><strong>Cliente:</strong></ion-label>
-					<ion-note slot="end">{{ pedido?.nombres }} {{ pedido?.apellidos }}</ion-note>
+					<ion-label><strong>Tiempo estimado:</strong></ion-label>
+					<ion-note slot="end">{{ pedido?.tiempoElaboracion }} min</ion-note>
 				</ion-item>
 
 				@if (pedido?.propina) {

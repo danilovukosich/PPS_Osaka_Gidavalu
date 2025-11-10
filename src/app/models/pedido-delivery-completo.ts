@@ -15,4 +15,5 @@ export interface PedidoDeliveryCompleto {
 	apellidos: string;
 	nombres: string;
 	foto: string;
+	tiempoElaboracion?: number;
 }
