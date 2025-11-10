@@ -6,7 +6,11 @@
 		{
 		<ion-card>
 			<ion-card-header>
-				<ion-card-title> Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa' }} </ion-card-title>
+				<ion-card-title>
+					@if (pedido.reserva && pedido.reserva.mesa && pedido.reserva.mesa.numeroMesa) { Mesa
+					{{ pedido.reserva.mesa.numeroMesa }}
+					} @else { Pedido Delivery }
+				</ion-card-title>
 				<ion-card-subtitle> {{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }} </ion-card-subtitle>
 			</ion-card-header>
 

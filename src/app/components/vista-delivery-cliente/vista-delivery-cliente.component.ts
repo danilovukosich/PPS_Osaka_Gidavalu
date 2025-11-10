@@ -61,8 +61,12 @@ export class VistaDeliveryClienteComponent implements OnInit {
 	) {}
 
 	async ngOnInit() {
-		this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
-		this.ubicacion = await this.googleMapsService.placeByAddress(this.pedido?.direccionEntrega!);
+		try {
+			this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
+			this.ubicacion = await this.googleMapsService.placeByAddress(this.pedido?.direccionEntrega!);
+		} catch (error) {
+			console.error('Error al cargar datos del pedido:', error);
+		}
 	}
 
 	/**

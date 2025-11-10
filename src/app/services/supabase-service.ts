@@ -352,18 +352,7 @@ export class SupabaseService {
 				'id',
 				deliveryData.map(d => d.id)
 			)
-			.in('estado', [
-				EEstadoPedido.Pendiente,
-				EEstadoPedido.Rechazado,
-				EEstadoPedido.Confirmado,
-				EEstadoPedido.EnPreparacion,
-				EEstadoPedido.PendienteEntrega,
-				EEstadoPedido.CuentaSolicitada,
-				EEstadoPedido.PendientePago,
-				EEstadoPedido.PagoPendienteAprobacion,
-				EEstadoPedido.EnCamino,
-				EEstadoPedido.EntregadoEnDomicilio,
-			])
+			.not('estado', 'in', `(${EEstadoPedido.Rechazado},${EEstadoPedido.Finalizado})`)
 			.limit(1)
 			.maybeSingle();
 

@@ -44,6 +44,7 @@ export class PedidosEmpleadosComponent implements OnInit {
 				[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
 				EFiltroPedidos.Ambos
 			);
+
 			this.supabaseService.subscribeToChanges(async (change: any) => {
 				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
 					[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
@@ -64,7 +65,6 @@ export class PedidosEmpleadosComponent implements OnInit {
 			this.spinner.hide();
 		}
 	}
-
 	comandaEsDeEmpleado(comanda: Comanda) {
 		if (this.perfilEmpleado == EPerfilEmpleado.Bartender) return comanda.sectorPreparacion == ESectorPreparacion.Barra;
 		else return comanda.sectorPreparacion == ESectorPreparacion.Cocina;
@@ -84,15 +84,26 @@ export class PedidosEmpleadosComponent implements OnInit {
 			pedidoDeComanda.estado = EEstadoPedido.PendienteEntrega;
 			await this.pedidoService.actualizarEstadoPedido(pedidoDeComanda.id!, EEstadoPedido.PendienteEntrega);
 
-			const tituloNotificacion = 'Hay un nuevo pedido para entregar';
+			// Verificar si es pedido delivery o local para enviar notificación al perfil correcto
+			const esDelivery = !pedidoDeComanda.reserva || !pedidoDeComanda.reservaId;
 
-			const cuerpoNotificacion =
-				pedidoDeComanda.reserva != undefined && pedidoDeComanda.reserva.mesa != undefined
-					? `Mesa de pedido: ${pedidoDeComanda.reserva.mesa.numeroMesa}`
-					: '';
-
-			const noti = this.notificacionesService.construirNotificacion(tituloNotificacion, cuerpoNotificacion);
-			await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+			if (esDelivery) {
+				// Pedido delivery - notificar a delivery
+				const noti = this.notificacionesService.construirNotificacion(
+					'Hay un nuevo pedido delivery para entregar',
+					'Un pedido está listo para ser entregado'
+				);
+				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Delivery);
+			} else {
+				// Pedido local - notificar a mozo
+				const tituloNotificacion = 'Hay un nuevo pedido para entregar';
+				const cuerpoNotificacion =
+					pedidoDeComanda.reserva != undefined && pedidoDeComanda.reserva.mesa != undefined
+						? `Mesa de pedido: ${pedidoDeComanda.reserva.mesa.numeroMesa}`
+						: '';
+				const noti = this.notificacionesService.construirNotificacion(tituloNotificacion, cuerpoNotificacion);
+				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+			}
 		}
 	}
 

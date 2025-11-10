@@ -48,13 +48,15 @@
 		<app-mapa-display [destino]="ubicacion" [mostrarRuta]="true"></app-mapa-display>
 	</div>
 
-	<!-- Botón para abrir el chat con el delivery -->
+	<!-- Botón para abrir el chat con el delivery - Solo cuando está en camino -->
+	@if (pedido?.estado === EEstadoPedido.EnCamino) {
 	<div class="ion-text-center ion-margin-top">
 		<ion-button expand="block" color="primary" (click)="abrirChat()">
 			<span class="material-icons" slot="start">chat</span>
 			Chatear con el delivery
 		</ion-button>
 	</div>
+	}
 
 	<ion-accordion-group expand="inset" class="ion-margin-top">
 		<ion-accordion value="detalles">

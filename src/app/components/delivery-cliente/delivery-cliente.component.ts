@@ -8,6 +8,9 @@ import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 import { SeleccionarDireccionPedidoDeliveryComponent } from '../seleccionar-direccion-pedido-delivery/seleccionar-direccion-pedido-delivery.component';
 import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
 import { VistaDeliveryClienteComponent } from '../vista-delivery-cliente/vista-delivery-cliente.component';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+
 @Component({
 	selector: 'app-delivery-cliente',
 	templateUrl: './delivery-cliente.component.html',
@@ -23,20 +26,37 @@ export class DeliveryClienteComponent implements OnInit {
 	ubicacion: PlaceResponse | undefined;
 
 	protected pedido?: PedidoDeliveryCompleto;
+	protected isLoading = true;
 
 	protected direccionIngresada: any;
 	protected coordsIngresadas: any;
 
 	placeAutocomplete?: any;
 	marker: any;
-	constructor(private pedidosService: PedidosService, private toast: NgToastService, private router: Router) {}
+	constructor(
+		private pedidosService: PedidosService,
+		private toast: NgToastService,
+		private router: Router,
+		private spinner: SpinnerService
+	) {}
 
 	async ngOnInit() {
 		try {
+			this.spinner.show();
+			this.isLoading = true;
+
 			this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
 			console.log(this.pedido);
+
+			// Si el pedido está finalizado (estado 9), lo consideramos como "sin pedido activo"
+			if (this.pedido && this.pedido.estado === EEstadoPedido.Finalizado) {
+				this.pedido = undefined;
+			}
 		} catch (error: any) {
 			this.toast.danger(`Error: ${error.message}`);
+		} finally {
+			this.isLoading = false;
+			this.spinner.hide();
 		}
 	}
 

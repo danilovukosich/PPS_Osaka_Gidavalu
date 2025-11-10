@@ -159,7 +159,7 @@ export class PedidosService {
 	}
 
 	async completarEntregaPedido(pedidoId: string): Promise<void> {
-		// Actualizar estado del pedido a EntregadoEnDomicilio
-		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.EntregadoEnDomicilio);
+		// Actualizar estado del pedido a Finalizado
+		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.Finalizado);
 	}
 }

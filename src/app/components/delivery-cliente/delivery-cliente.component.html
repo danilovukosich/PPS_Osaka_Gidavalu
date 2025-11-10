@@ -1,4 +1,6 @@
-@if (pedido) {
+@if (isLoading) {
+<!-- Mientras carga, el spinner global se encarga -->
+} @else if (pedido) {
 <app-vista-delivery-cliente></app-vista-delivery-cliente>
 } @else {
 <app-seleccionar-direccion-pedido-delivery></app-seleccionar-direccion-pedido-delivery>
