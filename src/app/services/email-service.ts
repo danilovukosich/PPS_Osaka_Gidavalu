@@ -2,6 +2,12 @@ import { Injectable } from '@angular/core';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { environmentMail } from 'src/environments/environment';
 import { FormatoEmail } from '../models/formato-email';
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+import { Pedido } from '../models/pedido';
+import { AuthService } from './auth-service';
+
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs || pdfFonts.vfs;
 
 @Injectable({
 	providedIn: 'root',
@@ -12,7 +18,7 @@ export class EmailService {
 	private readonly TEMPLATE_ID = environmentMail.defaultTemplateId;
 	private isInitialized = false;
 
-	constructor() {
+	constructor(private authService:AuthService) {
 		this.initEmailJS();
 	}
 
@@ -121,6 +127,94 @@ export class EmailService {
 		console.log(`Completados ${resultados.length} envíos de ${emailsDestino.length} emails`);
 		return resultados;
 	}
+
+
+    async enviarEmailPersonalizadoConPdf(
+        pedido: Pedido,
+        nombreSender: string,
+        emailDestino: string[],
+        subject: string,
+        titulo: string,
+        mensaje1: string,
+        mensaje2: string
+    ): Promise<EmailJSResponseStatus> {
+        try {
+            // 🔹 Obtener el cliente desde Supabase usando AuthService
+            const cliente = await this.authService.obtenerClienteCompletoPorId(pedido.reserva.clienteId);
+
+            // Si no se encontró, usar valores por defecto
+            const clienteFinal = cliente ?? {
+                nombres: 'Cliente desconocido',
+                apellidos: '',
+                email: 'N/A',
+            };
+
+            // 🔹 Crear documento PDF
+            const docDefinition = {
+                content: [
+                    { text: 'Osaka', style: 'header' },
+                    { text: 'Dirección: Av. Siempre Viva 123', style: 'subheader' },
+                    { text: `Fecha: ${new Date().toLocaleDateString()}`, style: 'small' },
+                    { text: `Factura N°: ${pedido.id ?? '0001'}`, margin: [0, 10, 0, 10] },
+                    { text: `Cliente: ${clienteFinal.nombres} ${clienteFinal.apellidos}` },
+                    { text: `Email: ${clienteFinal.email}` },
+                    { text: `Número de pedido: ${pedido.id}`, margin: [0, 10, 0, 10] },
+                    { text: 'Detalle de productos:', style: 'subheader' },
+                    {
+                        table: {
+                            widths: ['*', 'auto', 'auto'],
+                            body: [
+                                ['Producto', 'Cantidad', 'Precio'],
+                                ...pedido.comandas.flatMap(c =>
+                                    c.productos.map(p => [
+                                        p.producto?.nombre ?? 'N/A',
+                                        p.cantidad,
+                                        `$${p.producto?.precio?.toFixed(2) ?? '0.00'}`
+                                    ])
+                                ),
+                            ],
+                        },
+                    },
+                    { text: `\nMonto total: $${pedido.monto.toFixed(2)}`, style: 'total' },
+                ],
+                styles: {
+                    header: { fontSize: 18, bold: true, alignment: 'center', margin: [0, 0, 0, 10] },
+                    subheader: { fontSize: 14, bold: true, margin: [0, 10, 0, 5] },
+                    small: { fontSize: 10, alignment: 'right' },
+                    total: { fontSize: 14, bold: true, alignment: 'right', margin: [0, 10, 0, 0] },
+                },
+            };
+
+            // 🔹 Generar el PDF en base64
+            const pdfBase64: string = await new Promise((resolve) => {
+                const pdfDocGenerator = pdfMake.createPdf(docDefinition);
+                pdfDocGenerator.getBase64((data: string) => {
+                    resolve(data);
+                });
+            });
+
+            // 🔹 Enviar el mail con el PDF embebido
+            const templateParams: any = {
+                from_name: nombreSender,
+                to_email: emailDestino.join(', '),
+                subject,
+                titulo,
+                mensaje1,
+                mensaje2,
+                pdf_attachment: pdfBase64, // 🔸 EmailJS soporta enviar contenido base64 como attachment
+            };
+
+            return this.sendEmail(templateParams);
+        } catch (error) {
+            console.error('Error al enviar email con PDF:', error);
+            throw error;
+        }
+    }
+
+
+
+
+
 
 	isEmailJSReady(): boolean {
 		return this.isInitialized;
