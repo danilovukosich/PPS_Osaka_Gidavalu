@@ -313,20 +313,20 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		return estados.includes(this.pedidoCliente!.estado);
 	}
 
-    enviarMailPdfTEST(pedido:Pedido)
-    {
-        this.toast.success('hola pdf');
-        console.log(this.pedidoCliente);
+    // enviarMailPdfTEST(pedido:Pedido)
+    // {
+    //     this.toast.success('hola pdf');
+    //     console.log(this.pedidoCliente);
 
-        this.emailService.enviarEmailPersonalizadoConPdf(
-            this.pedidoCliente!, 
-            'Osaka',
-            ['vukosichdanilo@gmail.com'],
-            '!Llego la factura de tu pedido!',
-            'Te mandamos tu factura desde Osaka Restaurant.',
-            `Estimado cliente`,
-            `Tu factura esta adjunta dentro de este correo para que puedas acceder a esta y corroborar su contenido.`
-        );
+    //     this.emailService.enviarEmailPersonalizadoConPdf(
+    //         this.pedidoCliente!, 
+    //         'Osaka',
+    //         ['vukosichdanilo@gmail.com'],
+    //         '!Llego la factura de tu pedido!',
+    //         'Te mandamos tu factura desde Osaka Restaurant.',
+    //         `Estimado cliente`,
+    //         `Tu factura esta adjunta dentro de este correo para que puedas acceder a esta y corroborar su contenido.`
+    //     );
         
-    }
+    // }
 }
