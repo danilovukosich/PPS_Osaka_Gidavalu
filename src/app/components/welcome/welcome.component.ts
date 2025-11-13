@@ -211,7 +211,9 @@ export class WelcomeComponent implements OnInit {
 		}
 	}
 
-	irDelivery() {
-		this.router.navigate([`/home/delivery-cliente/${this.userId}`]);
+	async irDelivery() {
+		if ((await this.rolPerfilService.obtenerRolUsuarioLogueado()) == ERolUsuario.ClienteRegistrado)
+			this.router.navigate([`/home/delivery-cliente`]);
+		else this.toast.danger('No podes navegar a la pestaña de delivery.');
 	}
 }

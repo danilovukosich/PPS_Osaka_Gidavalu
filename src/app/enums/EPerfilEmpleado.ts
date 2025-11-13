@@ -3,4 +3,5 @@ export enum EPerfilEmpleado {
 	Mozo = 1,
 	Cocinero = 2,
 	Bartender = 3,
+	Delivery = 4,
 }

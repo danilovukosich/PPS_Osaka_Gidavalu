@@ -5,7 +5,7 @@ import { Reserva } from './reserva';
 export interface Pedido {
 	id?: string;
 	comandas: Comanda[];
-	reservaId: string;
+	reservaId?: string;
 	reserva: Reserva;
 	tiempoElaboracion: number;
 	monto: number;
@@ -13,5 +13,4 @@ export interface Pedido {
 	created_at?: Date;
 	descuento?: number;
 	propina?: number;
-	direccionEntrega?: string;
 }

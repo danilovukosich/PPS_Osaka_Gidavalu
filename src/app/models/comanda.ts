@@ -4,7 +4,7 @@ import { ComandaProducto } from './comanda-producto';
 
 export interface Comanda {
 	id?: string;
-	pedidoId: string;
+	pedidoId?: string;
 	sectorPreparacion: ESectorPreparacion;
 	productos: ComandaProducto[];
 	estado: EEstadoComanda;

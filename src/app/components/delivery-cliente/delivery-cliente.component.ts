@@ -1,92 +1,72 @@
-import { CurrencyPipe } from '@angular/common';
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, NgZone, OnInit, viewChild, ViewChild } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { GoogleMapsModule, MapMarker } from '@angular/google-maps';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { GoogleMap } from '@capacitor/google-maps';
 import { NgToastService } from 'ng-angular-popup';
-import { Pedido } from 'src/app/models/pedido';
 import { PedidosService } from 'src/app/services/pedidos-service';
-import { SpinnerService } from 'src/app/services/spinner-service';
-import { environment } from 'src/environments/environment';
-import {
-	IonContent,
-	IonCard,
-	IonCardContent,
-	IonCardHeader,
-	IonCardTitle,
-	IonItem,
-	IonLabel,
-	IonNote,
-	IonButton,
-} from '@ionic/angular/standalone';
-import { DireccionAutocompletarComponent } from '../direccion-autocompletar/direccion-autocompletar.component';
-import { MapaDisplayComponent } from '../mapa-display/mapa-display.component';
 import { PlaceResponse } from 'src/app/shared/PlaceResponse';
-import { GoogleMapsService } from 'src/app/services/google-maps-service';
+import { SeleccionarDireccionPedidoDeliveryComponent } from '../seleccionar-direccion-pedido-delivery/seleccionar-direccion-pedido-delivery.component';
+import { PedidoDeliveryCompleto } from 'src/app/models/pedido-delivery-completo';
+import { VistaDeliveryClienteComponent } from '../vista-delivery-cliente/vista-delivery-cliente.component';
+import { SpinnerService } from 'src/app/services/spinner-service';
+import { EEstadoPedido } from 'src/app/enums/EEstadoPedido';
+
 @Component({
 	selector: 'app-delivery-cliente',
 	templateUrl: './delivery-cliente.component.html',
 	styleUrls: ['./delivery-cliente.component.scss'],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
-	imports: [
-		IonCard,
-		IonCardContent,
-		IonCardHeader,
-		IonCardTitle,
-		IonItem,
-		IonLabel,
-		IonNote,
-		IonContent,
-		CurrencyPipe,
-		IonButton,
-		GoogleMapsModule,
-		DireccionAutocompletarComponent,
-		MapaDisplayComponent,
-	],
+	imports: [GoogleMapsModule, SeleccionarDireccionPedidoDeliveryComponent, VistaDeliveryClienteComponent],
 })
 export class DeliveryClienteComponent implements OnInit {
-	irAlMenu() {
-		throw new Error('Method not implemented.');
-	}
 	@ViewChild('map')
 	mapRef?: ElementRef<HTMLElement>;
 	newMap?: GoogleMap;
 
 	ubicacion: PlaceResponse | undefined;
 
-	private clienteId: string = '';
-	protected pedido?: Pedido;
+	protected pedido?: PedidoDeliveryCompleto;
+	protected isLoading = true;
 
 	protected direccionIngresada: any;
 	protected coordsIngresadas: any;
-	private markerId: any;
 
 	placeAutocomplete?: any;
 	marker: any;
 	constructor(
 		private pedidosService: PedidosService,
-		private spinner: SpinnerService,
 		private toast: NgToastService,
-		private route: ActivatedRoute,
 		private router: Router,
-		private mapsService: GoogleMapsService,
-		private ngZone: NgZone
+		private spinner: SpinnerService
 	) {}
 
-	ngOnInit() {
+	async ngOnInit() {
 		try {
-			this.route.paramMap.subscribe(async params => {
-				this.clienteId = params.get('clienteId') ?? '';
-				console.log('ID Cliente:', this.clienteId);
-				if (this.clienteId == '') throw new Error('No se pudo leer clienteId o el mismo no fue proporcionado');
-				this.pedido = this.pedidosService.obtenerPedidoDeliveryActivoDeCliente(this.clienteId);
-			});
+			this.spinner.show();
+			this.isLoading = true;
+
+			this.pedido = await this.pedidosService.obtenerPedidoDeliveryActivoDeClienteLogueado();
+			console.log(this.pedido);
+
+			// Si el pedido está finalizado (estado 9), lo consideramos como "sin pedido activo"
+			if (this.pedido && this.pedido.estado === EEstadoPedido.Finalizado) {
+				this.pedido = undefined;
+			}
 		} catch (error: any) {
 			this.toast.danger(`Error: ${error.message}`);
+		} finally {
+			this.isLoading = false;
+			this.spinner.hide();
 		}
 	}
 
 	onMapaClickeado($event: PlaceResponse) {
 		this.ubicacion = $event;
+	}
+
+	irAlMenu() {
+		this.router.navigate(['/home/pedido-cliente/-'], {
+			state: { direccionSeleccionada: this.ubicacion?.address },
+		});
 	}
 }

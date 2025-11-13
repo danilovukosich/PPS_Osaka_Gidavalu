@@ -6,7 +6,11 @@
 		{
 		<ion-card>
 			<ion-card-header>
-				<ion-card-title> Mesa {{ pedido.reserva.mesa?.numeroMesa ?? 'Sin mesa' }} </ion-card-title>
+				<ion-card-title>
+					@if (pedido.reserva && pedido.reserva.mesa && pedido.reserva.mesa.numeroMesa) { Mesa
+					{{ pedido.reserva.mesa.numeroMesa }}
+					} @else { Pedido Delivery }
+				</ion-card-title>
 				<ion-card-subtitle> {{ pedido.created_at | date : 'dd/MM/yyyy HH:mm:ss' }} </ion-card-subtitle>
 			</ion-card-header>
 
@@ -36,11 +40,10 @@
 				</div>
 			</ion-card-content>
 		</ion-card>
-		} } } @if (pedidos.length==0) {
+		} } } @if (pedidos.length===0) {
 		<section class="sin-pedidos">
 			<div>
 				<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
-
 				<div>
 					<div class="texto-sin-pedidos">No hay comandas por el momento...</div>
 				</div>

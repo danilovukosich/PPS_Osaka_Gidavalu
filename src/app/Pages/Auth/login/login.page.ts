@@ -60,7 +60,7 @@ import { logoGoogle } from 'ionicons/icons';
 		NombrePerfilPipe,
 	],
 })
-export class LoginPage implements OnInit {
+export class LoginPage {
 	loginForm: FormGroup;
 	ERolUsuario = ERolUsuario;
 	rolUsuario: ERolUsuario = ERolUsuario.ClienteRegistrado;
@@ -138,6 +138,14 @@ export class LoginPage implements OnInit {
 			rol: ERolUsuario.ClienteRegistrado,
 			perfil: undefined,
 		},
+		{
+			email: 'delivery@gmail.com',
+			password: '1234567',
+			src: 'assets/perfil-delivery.png',
+			nombre: 'Adel Rodriguez',
+			rol: ERolUsuario.Empleado,
+			perfil: EPerfilEmpleado.Delivery,
+		},
 	];
 
 	constructor(
@@ -156,8 +164,6 @@ export class LoginPage implements OnInit {
 		// Registrar el ícono de Google
 		addIcons({ 'logo-google': logoGoogle });
 	}
-
-	ngOnInit() {}
 
 	// Método para vibración más fuerte e intensa
 	private async vibracionFuerte() {

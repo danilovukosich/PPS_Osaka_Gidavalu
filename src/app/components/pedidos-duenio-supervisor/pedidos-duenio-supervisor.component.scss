@@ -1,0 +1,147 @@
+.container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100%;
+	padding: 20px;
+}
+
+.content {
+	width: 100%;
+	max-width: 800px;
+}
+
+.titulo {
+	text-align: center;
+	font-size: 28px;
+	font-weight: bold;
+	margin-bottom: 20px;
+	color: var(--ion-color-primary);
+}
+
+.pedido-card {
+	margin-bottom: 20px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	border-radius: 12px;
+}
+
+.header-info {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	.cliente-container {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+
+		.avatar-cliente {
+			width: 60px;
+			height: 60px;
+			flex-shrink: 0;
+		}
+
+		.cliente-datos {
+			flex: 1;
+
+			h2 {
+				margin: 0 0 5px 0;
+				font-size: 18px;
+				font-weight: 600;
+				color: var(--ion-color-dark);
+			}
+
+			.direccion {
+				margin: 0;
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				font-size: 14px;
+				color: var(--ion-color-medium);
+
+				ion-icon {
+					font-size: 16px;
+				}
+			}
+		}
+	}
+
+	.estado {
+		display: flex;
+		justify-content: flex-start;
+	}
+
+	.fecha {
+		font-size: 12px;
+		color: var(--ion-color-medium);
+	}
+}
+
+.texto {
+	margin: 8px 0;
+	font-size: 15px;
+
+	strong {
+		color: var(--ion-color-dark);
+	}
+}
+
+.comandas {
+	margin-top: 15px;
+	padding-top: 15px;
+	border-top: 1px solid var(--ion-color-light);
+
+	.comanda {
+		margin-bottom: 15px;
+		padding: 10px;
+		background-color: var(--ion-color-light);
+		border-radius: 8px;
+
+		h3 {
+			margin: 0 0 10px 0;
+			font-size: 16px;
+			font-weight: 600;
+			color: var(--ion-color-primary);
+		}
+
+		ul {
+			margin: 0;
+			padding-left: 20px;
+
+			li {
+				margin: 5px 0;
+				font-size: 14px;
+			}
+		}
+	}
+}
+
+.acciones {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 20px;
+
+	ion-button {
+		margin: 0;
+	}
+}
+
+.sin-pedidos {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 40px 20px;
+
+	.imagen {
+		margin-bottom: 20px;
+		opacity: 0.6;
+	}
+
+	.texto-sin-pedidos {
+		font-size: 18px;
+		color: var(--ion-color-medium);
+		font-weight: 500;
+	}
+}

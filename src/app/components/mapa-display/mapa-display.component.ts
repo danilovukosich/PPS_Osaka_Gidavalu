@@ -11,9 +11,9 @@ import { PlaceResponse } from 'src/app/shared/PlaceResponse';
 	styleUrls: ['./mapa-display.component.scss'],
 	imports: [CommonModule, GoogleMapsModule],
 })
-export class MapaDisplayComponent implements OnInit, AfterViewInit {
+export class MapaDisplayComponent implements AfterViewInit {
 	@ViewChild('mapa') mapa!: GoogleMap;
-	@Output() onMapClick = new EventEmitter<PlaceResponse>();
+	@Output() enMapClick = new EventEmitter<PlaceResponse>();
 	@Input() mostrarRuta: boolean = false;
 
 	private _origen?: PlaceResponse = {
@@ -28,8 +28,6 @@ export class MapaDisplayComponent implements OnInit, AfterViewInit {
 	ruta: google.maps.DirectionsResult | undefined;
 
 	constructor(private toast: NgToastService, private mapsService: GoogleMapsService, private ngZone: NgZone) {}
-
-	ngOnInit() {}
 
 	ngAfterViewInit(): void {
 		this.mapa.googleMap?.addListener('click', async (event: google.maps.MapMouseEvent) => {
@@ -71,8 +69,6 @@ export class MapaDisplayComponent implements OnInit, AfterViewInit {
 	private async mostrarUbicacionesIniciales() {
 		if (this._origen?.location && this._destino?.location) {
 			this.mapsService.obtenerRuta(this.origen, this._destino).subscribe(ruta => (this.ruta = ruta));
-		} else if (this._origen?.location) {
-			await this.placeMarkerAndPanTo(this._origen.location, this.mapa.googleMap!, false);
 		} else if (this._destino?.location) {
 			await this.placeMarkerAndPanTo(this._destino.location, this.mapa.googleMap!, false);
 		}
@@ -96,7 +92,7 @@ export class MapaDisplayComponent implements OnInit, AfterViewInit {
 			const place = await this.mapsService.placeByLatLng(latLng);
 			if (esClick) {
 				this.ngZone.run(() => {
-					this.onMapClick.emit(place);
+					this.enMapClick.emit(place);
 				});
 			}
 		} catch (ex: any) {

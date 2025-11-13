@@ -1,0 +1,79 @@
+ion-card {
+	border-radius: 16px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+ion-card-title {
+	font-size: 1.4rem;
+	font-weight: 600;
+}
+
+ion-card-subtitle {
+	font-size: 1rem;
+	font-weight: 500;
+	color: var(--ion-color-medium);
+}
+
+/* 🔹 Aumentar tamaño de texto en los ítems del pedido */
+ion-item {
+	--padding-start: 0;
+	--inner-padding-end: 0;
+	font-size: 1.05rem; /* un poco más grande */
+}
+
+/* 🔹 Etiquetas del lado izquierdo (ej: "Estado", "Total", etc.) */
+ion-label strong {
+	font-size: 1.05rem;
+	color: var(--ion-color-dark);
+}
+
+/* 🔹 Valores del lado derecho (ion-note) */
+ion-note {
+	font-size: 1.05rem;
+	color: var(--ion-color-medium);
+}
+
+/* 🔹 Resaltar los valores principales (ej: total) */
+ion-note[color='primary'] {
+	font-weight: 700;
+	font-size: 1.1rem;
+	color: var(--ion-color-primary);
+}
+
+ion-note[slot='end'] {
+	white-space: normal; /* permite que el texto se divida en varias líneas */
+	text-align: right; /* mantiene el alineado visual */
+	max-width: 60%; /* evita que ocupe todo el item */
+	word-break: break-word; /* divide palabras largas si es necesario */
+}
+
+.producto-item {
+	margin-left: 1rem;
+	font-size: 0.95rem;
+	color: var(--ion-color-dark);
+}
+
+.contenedor-mapa {
+	margin-top: 1rem;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+app-mapa-display {
+	display: block;
+	width: 100%;
+	height: 45vh; // ✅ mapa más visible sin pasarse del alto
+	min-height: 280px;
+}
+
+/* Botón de chat */
+ion-button {
+	--border-radius: 12px;
+	font-weight: 600;
+	text-transform: none;
+
+	.material-icons {
+		font-size: 22px;
+	}
+}

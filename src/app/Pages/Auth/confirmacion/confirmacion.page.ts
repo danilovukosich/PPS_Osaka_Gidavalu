@@ -11,8 +11,6 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonIcon, IonButton } from 
 	standalone: true,
 	imports: [IonButton, IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink],
 })
-export class ConfirmacionPage implements OnInit {
+export class ConfirmacionPage {
 	constructor() {}
-
-	ngOnInit() {}
 }

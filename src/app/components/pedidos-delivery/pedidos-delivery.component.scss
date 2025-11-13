@@ -1,0 +1,202 @@
+ion-content {
+	height: 100%;
+	text-align: center;
+	justify-content: center;
+	align-items: center;
+}
+
+h1 {
+	font-weight: 700;
+	color: var(--ion-color-secondary);
+	margin-bottom: 20px;
+}
+
+.contenido-principal {
+	height: 100%;
+	background-image: url('../../../assets/images/fondo-app.png');
+	background-size: cover;
+	background-position: center;
+}
+
+ion-list {
+	background: transparent;
+}
+
+ion-item {
+	--background: var(--ion-background-color);
+	margin-bottom: 10px;
+	border-radius: 10px;
+}
+
+ion-avatar {
+	width: 60px;
+	height: 60px;
+	border: 2px solid var(--ion-color-primary);
+}
+
+ion-label {
+	h2 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--ion-color-secondary);
+		margin-bottom: 5px;
+	}
+
+	p {
+		font-size: 0.9rem;
+		margin: 3px 0;
+		color: var(--ion-color-medium);
+
+		strong {
+			color: var(--ion-color-dark);
+		}
+	}
+}
+
+ion-badge {
+	font-size: 0.85rem;
+	padding: 5px 10px;
+	border-radius: 12px;
+}
+
+.icon-option {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 15%;
+	width: 50px;
+	margin: auto 0;
+	margin-left: 8px;
+
+	ion-icon {
+		font-size: 28px;
+	}
+}
+
+.sin-pedidos {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 60vh;
+	color: var(--ion-color-medium);
+
+	img {
+		opacity: 0.5;
+		margin-bottom: 20px;
+	}
+
+	p {
+		font-size: 1.1rem;
+		font-weight: 500;
+		color: var(--ion-color-secondary);
+	}
+}
+
+ion-item-sliding {
+	margin-bottom: 10px;
+}
+
+// Estilos para la vista del pedido en camino
+.pedido-card {
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border-radius: 15px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+	ion-card-header {
+		background: var(--ion-color-primary);
+		color: white;
+		padding: 15px;
+
+		ion-card-title {
+			font-size: 1.3rem;
+			font-weight: 700;
+		}
+	}
+
+	ion-card-content {
+		padding: 20px;
+	}
+}
+
+.cliente-info {
+	display: flex;
+	gap: 15px;
+	align-items: flex-start;
+
+	.avatar-grande {
+		width: 80px;
+		height: 80px;
+		border: 3px solid var(--ion-color-primary);
+		flex-shrink: 0;
+	}
+
+	.cliente-datos {
+		flex: 1;
+		text-align: left;
+
+		h2 {
+			font-size: 1.2rem;
+			font-weight: 700;
+			color: var(--ion-color-secondary);
+			margin: 0 0 10px 0;
+		}
+
+		p {
+			font-size: 0.95rem;
+			margin: 8px 0;
+			color: var(--ion-color-dark);
+
+			strong {
+				font-weight: 600;
+				color: var(--ion-color-primary);
+			}
+		}
+
+		ion-badge {
+			margin-top: 10px;
+		}
+	}
+}
+
+.mapa-container {
+	height: calc(100vh - 520px);
+	min-height: 300px;
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	margin-bottom: 15px;
+}
+
+.boton-container {
+	margin-top: 15px;
+	margin-bottom: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	ion-button {
+		--border-radius: 12px;
+		--padding-top: 15px;
+		--padding-bottom: 15px;
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin: 0; // Remover margin automático
+
+		ion-icon {
+			font-size: 1.5rem;
+		}
+	}
+}
+
+// Botón flotante de refresh
+ion-fab {
+	ion-fab-button {
+		--box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+		ion-icon {
+			font-size: 1.8rem;
+		}
+	}
+}

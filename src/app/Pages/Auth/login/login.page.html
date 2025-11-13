@@ -24,12 +24,12 @@
 			<h2 class="grupo-titulo">Empleado</h2>
 			@for (user of usuariosPorRol([ERolUsuario.Empleado]); track $index) {
 			<ion-menu-toggle>
-				<ion-item button (click)="onAutocompletar($index, [ERolUsuario.Empleado])">
+				<ion-item button (click)="autocomplete(user)">
 					<ion-avatar slot="start">
 						<img [src]="user.src" alt="{{ user.nombre }}" />
 					</ion-avatar>
 					<ion-label
-						>{{ user.nombre }} ({{ user.perfil != undefined ? (user.perfil! | nombrePerfil) :( user.rol | nombreRol)
+						>{{ user.nombre }} ({{ user.perfil !== undefined ? (user.perfil! | nombrePerfil) :( user.rol | nombreRol)
 						}})</ion-label
 					>
 				</ion-item>

@@ -9,9 +9,11 @@ export const TABLA_IMAGENES_PRODUCTOS = 'imagenesProductos';
 export const TABLA_CLIENTES = 'clientes';
 export const TABLA_USUARIO_DISPOSITIVO = 'usuariosDispositivos';
 export const TABLA_PEDIDOS = 'pedidos';
+export const TABLA_PEDIDOS_DELIVERY = 'pedidoDelivery';
 export const TABLA_COMANDAS = 'comandas';
 export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
 export const TABLA_MENSAJES = 'mensajes';
+export const TABLA_MENSAJES_DELIVERY = 'mensajesDelivery';
 export const TABLA_ENCUESTAS = 'encuestas';
 export const TABLA_SOLICITUD_RESERVAS = 'solicitucesReservas';
 
@@ -93,6 +95,78 @@ export const QUERY_PEDIDOS = `
     )
   )
 `;
+export const QUERY_PEDIDO_DELIVERY_COMPLETO = `
+  id,
+  created_at,
+  direccionEntrega,
+  cliente:clienteId (
+    id,
+    email,
+    numeroDocumento,
+    usuario:usuarios (
+      nombres,
+      apellidos,
+      foto
+    )
+  ),
+  pedido:id (
+    id,
+  tiempoElaboracion,
+  monto,
+  estado,
+  descuento,
+  created_at,
+  propina,
+  reserva:reservaId (
+    id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )
+  ),
+  comandas:comandas (
+    id,
+    sectorPreparacion,
+    estado,
+    productos:comandaProducto (
+      id,
+      cantidad,
+      producto:productoId (
+        id,
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto,
+        imagenes:imagenesProductos (
+          id,
+          urlImagen
+        )
+      )
+    )
+  )
+  )
+`;
+
+export const QUERY_PEDIDO_DELIVERY_LISTA = `
+  id,
+  direccionEntrega,
+  clienteId,
+  repartidorId,
+  clientes:clienteId (
+    id,
+    usuarios!clientes_id_fkey (
+      id,
+      nombres,
+      apellidos,
+      foto
+    )
+  )
+`;
 
 export const QUERY_PEDIDOS_2 = `
   id,
@@ -167,6 +241,31 @@ export const SELECT_MESA = `
   )
 `;
 
+// Query para mensajes de delivery con información del usuario
+export const QUERY_MENSAJES_DELIVERY = `
+  id,
+  pedidoDeliveryId,
+  usuarioId,
+  mensaje,
+  rol,
+  created_at
+`;
+
+// Query para mensajes de delivery con datos del usuario que envió
+export const QUERY_MENSAJES_DELIVERY_CON_USUARIO = `
+  id,
+  pedidoDeliveryId,
+  usuarioId,
+  mensaje,
+  rol,
+  created_at,
+  usuario:usuarios (
+    id,
+    nombres,
+    apellidos,
+    foto
+  )
+`;
 
 export const QUERY_SOLICITUDES_RESERVAS = `
     *,

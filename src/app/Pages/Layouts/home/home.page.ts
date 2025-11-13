@@ -121,6 +121,10 @@ export class HomePage implements OnInit {
 		}
 	}
 
+	async navegarAPedidosDelivery() {
+		this.router.navigate([`/home/pedidos-delivery`]);
+	}
+
 	// Métodos auxiliares para verificar roles y perfiles de manera sincrónica
 	tieneRol(roles: ERolUsuario[]): boolean {
 		return this.rolUsuario !== undefined && roles.includes(this.rolUsuario);

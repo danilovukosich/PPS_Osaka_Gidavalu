@@ -1,138 +1,97 @@
 <ion-content>
-    <div  class="container">
-        <div class="titulo">Lista de espera</div>
+	<div class="container">
+		<div class="titulo">Lista de espera</div>
 
-        <section class="lista-reservas">
+		<section class="lista-reservas">
+			@if(reservas.length>0) {
+			<ion-list>
+				@for (reserva of reservas; track $index) {
+				<ion-item>
+					<ion-avatar aria-hidden="true" slot="start">
+						<span class="material-icons icono">timer</span>
+					</ion-avatar>
 
-            @if(reservas.length>0)
-            {
-                <ion-list>
-                    @for (reserva of reservas; track $index) 
-                    {
-                        <ion-item>
-                        <ion-avatar aria-hidden="true" slot="start">
-                            <span class="material-icons icono">timer</span>
-                        </ion-avatar>
-    
-                        <ion-label>
-                            <h2><strong>Cliente: </strong> {{reserva.usuarios.nombres ?? ""}} {{reserva.usuarios.apellidos ?? ""}}</h2>
-                            <p>
-                                <strong>Estado:</strong>  {{reserva.estado | estadoReserva }}
-                            </p>
-                            <p>
-                                <strong>Horario de solicitud:</strong>  {{reserva.created_at | horarioReserva }}
-                            </p>
-                        </ion-label>
-                        <div>
-                            <ion-button color="primary" class="boton-asignar"  (click)="abrirModal(reserva)">
-                                <span class="material-symbols-outlined">
-                                check
-                                </span>
-                            </ion-button>
-                            <ion-button color="secondary" class="boton-asignar"  (click)="rechazarReserva(reserva)">
-                                <span class="material-symbols-outlined">
-                                close
-                                </span>
-                            </ion-button>
+					<ion-label>
+						<h2><strong>Cliente: </strong> {{ reserva.usuarios.nombres ?? '' }} {{ reserva.usuarios.apellidos ?? '' }}</h2>
+						<p><strong>Estado:</strong> {{ reserva.estado | estadoReserva }}</p>
+						<p><strong>Horario de solicitud:</strong> {{ reserva.created_at | horarioReserva }}</p>
+					</ion-label>
+					<div>
+						<ion-button color="primary" class="boton-asignar" (click)="abrirModal(reserva)">
+							<span class="material-symbols-outlined"> check </span>
+						</ion-button>
+						<ion-button color="secondary" class="boton-asignar" (click)="rechazarReserva(reserva)">
+							<span class="material-symbols-outlined"> close </span>
+						</ion-button>
+					</div>
+				</ion-item>
+				}
+			</ion-list>
+			} @else {
+			<section class="sin-pedidos">
+				<div>
+					<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
 
-                        </div>
-                        </ion-item>
-                    }
-                </ion-list>
-            }
-            @else 
-            {
-                <section class="sin-pedidos">
-                    <div>
+					<div>
+						<div class="texto-sin-pedidos">No hay reservas por el momento...</div>
+					</div>
+				</div>
+			</section>
+			}
+		</section>
+	</div>
 
-                        <img class="imagen"
-                            src="assets/images/question.png"
-                            alt="descripcion"
-                            width="280"
-                        />
+	<ion-modal [isOpen]="modalAbierto">
+		<ng-template>
+			<ion-header>
+				<ion-toolbar>
+					<ion-buttons slot="start">
+						<ion-button (click)="cerrarModal()" color="secondary">
+							<span class="material-icons">arrow_back</span>
+						</ion-button>
+					</ion-buttons>
+					<ion-title>Asignar mesa</ion-title>
+				</ion-toolbar>
+			</ion-header>
+			<ion-content>
+				<section class="contenido-modal ion-padding">
+					<h1>Mesas disponibles</h1>
+					<div>
+						@if (mesasDisponibles.length>0) {
 
-                        <div>
-                            
-                            <div class="texto-sin-pedidos">
-                                No hay reservas por el momento...
-                            </div>
-                        </div>
+						<ion-list>
+							@for (mesa of mesasDisponibles; track $index) {
 
-                    </div>
-                </section>
-            }
-            
-        </section>
-    </div>
-    
-    <ion-modal [isOpen]="modalAbierto" >
-            <ng-template>
-                <ion-header>
-                    <ion-toolbar>
-                        <ion-buttons slot="start">
-                            <ion-button (click)="cerrarModal()" color="secondary">
-                                <span class="material-icons">arrow_back</span>
-                            </ion-button>
-                            
-                        </ion-buttons>
-                        <ion-title >Asignar mesa</ion-title>
-
-                        
-                    </ion-toolbar>
-                </ion-header>
-                <ion-content>
-                    <section class="contenido-modal ion-padding">
-                        <h1>Mesas disponibles</h1>
-                        <div>
-                            @if (mesasDisponibles.length>0) 
-                            {
-
-                                <ion-list>
-                                    @for (mesa of mesasDisponibles; track $index) 
-                                    {
-    
-                                        <ion-item>
-                                            <ion-avatar aria-hidden="true" slot="start">
-                                            <img alt="" [src]="mesa.foto ?? 'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'" />
-                                            </ion-avatar>
-                                            <ion-label>
-                                                <h2>Nro. {{mesa.numeroMesa ?? "---"}}</h2>
-                                                <p>
-                                                    <strong>Cant. de comensales: </strong> {{mesa.cantidadComensales ?? "---"}}
-                                                </p>
-                                                <p>
-                                                    <strong>Tipo: </strong> {{ETipoMesa[mesa.tipoMesa ?? "0"]}}
-                                                </p>
-                                                <p>
-                                                    <strong>Estado: </strong> {{mesa.estado == 0 ? "Libre" : "Ocupada"}}
-                                                </p>
-                                            </ion-label>
-                                            <div>
-                                                <div class="ion-text-center">
-                                                    <ion-button color="primary" class="boton-asignar" (click)="asignarMesaAReserva(mesa)">
-                                                        Asignar mesa
-                                                    </ion-button>
-                                                </div>
-                                                                            
-                                            </div>
-                                            
-                                        </ion-item>
-                                    }
-                                    
-                                </ion-list>
-                            }
-                            @else 
-                            {
-                                No hay mesas disponibles
-                            }
-                        </div>
-                    </section>
-
-                </ion-content>
-                
-            </ng-template>
-    </ion-modal>
-
-    
+							<ion-item>
+								<ion-avatar aria-hidden="true" slot="start">
+									<img
+										alt=""
+										[src]="
+											mesa.foto ??
+											'https://www.loungelovers.com.au/media/catalog/product/c/o/conrad_extension_dining_table_6_-website_ready_image_size-2400x1600_1_.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=697&width=996&canvas=996:697'
+										"
+									/>
+								</ion-avatar>
+								<ion-label>
+									<h2>Nro. {{ mesa.numeroMesa ?? '---' }}</h2>
+									<p><strong>Cant. de comensales: </strong> {{ mesa.cantidadComensales ?? '---' }}</p>
+									<p><strong>Tipo: </strong> {{ ETipoMesa[mesa.tipoMesa ?? '0'] }}</p>
+									<p><strong>Estado: </strong> {{ mesa.estado === 0 ? 'Libre' : 'Ocupada' }}</p>
+								</ion-label>
+								<div>
+									<div class="ion-text-center">
+										<ion-button color="primary" class="boton-asignar" (click)="asignarMesaAReserva(mesa)">
+											Asignar mesa
+										</ion-button>
+									</div>
+								</div>
+							</ion-item>
+							}
+						</ion-list>
+						} @else { No hay mesas disponibles }
+					</div>
+				</section>
+			</ion-content>
+		</ng-template>
+	</ion-modal>
 </ion-content>
-

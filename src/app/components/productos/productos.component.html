@@ -125,7 +125,7 @@
 								} @if(productoForm.get('tiempoElaboracion')?.errors?.['min'] &&
 								productoForm.get('tiempoElaboracion')?.touched) {
 								<div class="text-danger">El tiempo de elaboración debe ser mayor o igual a 1</div>
-								} @if (perfilEmpleado != EPerfilEmpleado.Bartender) {
+								} @if (perfilEmpleado !== EPerfilEmpleado.Bartender) {
 
 								<ion-item class="custom-item">
 									<ion-select

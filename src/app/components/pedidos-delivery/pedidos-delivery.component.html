@@ -1,0 +1,109 @@
+<ion-content>
+	<section class="contenido-principal ion-padding">
+		<!-- Vista cuando hay un pedido en camino -->
+		@if (pedidoEnCamino) {
+		<h1>Entrega en Camino</h1>
+
+		<ion-card class="pedido-card">
+			<ion-card-header>
+				<ion-card-title>Detalles del Pedido</ion-card-title>
+			</ion-card-header>
+
+			<ion-card-content>
+				<div class="cliente-info">
+					<ion-avatar class="avatar-grande">
+						<img [src]="pedidoEnCamino.foto || 'https://cdn-icons-png.flaticon.com/512/2830/2830284.png'" alt="Cliente" />
+					</ion-avatar>
+					<div class="cliente-datos">
+						<h2>{{ pedidoEnCamino.nombres }} {{ pedidoEnCamino.apellidos }}</h2>
+						<p>
+							<strong>Dirección:</strong>
+							{{ pedidoEnCamino.direccionEntrega }}
+						</p>
+						<p>
+							<strong>Monto:</strong>
+							{{ formatearMonto(pedidoEnCamino.monto) }}
+						</p>
+						<p>
+							<strong>Fecha:</strong>
+							{{ formatearFecha(pedidoEnCamino.created_at) }}
+						</p>
+						<ion-badge color="warning">En Camino</ion-badge>
+					</div>
+				</div>
+			</ion-card-content>
+		</ion-card>
+
+		<div class="mapa-container">
+			<app-mapa-display [destino]="destinoEntrega" [mostrarRuta]="true"></app-mapa-display>
+		</div>
+
+		<div class="boton-container">
+			<!-- Botón para abrir chat -->
+			<ion-button expand="block" color="primary" size="large" (click)="abrirChat()">
+				<ion-icon slot="start" name="chatbubble-ellipses"></ion-icon>
+				Chat con Cliente
+			</ion-button>
+
+			<!-- Botón para completar entrega -->
+			<ion-button expand="block" color="success" size="large" (click)="completarEntrega()">
+				<ion-icon slot="start" name="checkmark-circle"></ion-icon>
+				Completar Entrega
+			</ion-button>
+		</div>
+
+		} @else {
+		<!-- Vista de lista de pedidos pendientes -->
+		<h1>Pedidos Delivery</h1>
+		<div>
+			@if (pedidosDelivery.length === 0) {
+			<div class="sin-pedidos">
+				<img src="assets/images/question.png" alt="Sin pedidos" width="200" />
+				<p>No hay pedidos pendientes de entrega</p>
+			</div>
+			} @else {
+			<ion-list>
+				@for (pedidoDelivery of pedidosDelivery; track $index) {
+
+				<ion-item-sliding #slidingItem>
+					<ion-item>
+						<ion-avatar aria-hidden="true" slot="start">
+							<img alt="delivery" [src]="pedidoDelivery.foto || 'https://cdn-icons-png.flaticon.com/512/2830/2830284.png'" />
+						</ion-avatar>
+						<ion-label>
+							<h2>{{ pedidoDelivery.nombres || 'Cliente' }} {{ pedidoDelivery.apellidos || '' }}</h2>
+							<p>
+								<strong>Dirección: </strong>
+								{{ pedidoDelivery.direccionEntrega || 'Sin dirección' }}
+							</p>
+							<p>
+								<strong>Fecha: </strong>
+								{{ formatearFecha(pedidoDelivery.created_at) }}
+							</p>
+							<p>
+								<strong>Monto: </strong>
+								{{ formatearMonto(pedidoDelivery.monto) }}
+							</p>
+							<p>
+								<ion-badge color="success">Para entregar</ion-badge>
+							</p>
+						</ion-label>
+						<div style="padding: 0px">
+							<ion-icon slot="icon-only" name="chevron-forward" color="primary" size="large"></ion-icon>
+						</div>
+					</ion-item>
+
+					<ion-item-options side="end">
+						<ion-item-option color="success" class="icon-option" (click)="confirmarEntrega(pedidoDelivery, slidingItem)">
+							<ion-icon slot="icon-only" name="checkmark-circle" style="padding: 2px; color: #ffffff"></ion-icon>
+						</ion-item-option>
+					</ion-item-options>
+				</ion-item-sliding>
+				}
+			</ion-list>
+			}
+		</div>
+
+		}
+	</section>
+</ion-content>

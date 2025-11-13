@@ -66,7 +66,7 @@
                                             <ion-button fill="outline" size="small" (click)="quitar(producto!)"> - </ion-button>
                                         </ion-col>
                                         <ion-col size="6" class="ion-text-center">
-                                            <strong>{{ cantidades[producto.id!] != undefined ? cantidades[producto.id!].cantidad : 0 }}</strong>
+                                            <strong>{{ cantidades[producto.id!] !== undefined ? cantidades[producto.id!].cantidad : 0 }}</strong>
                                         </ion-col>
                                         <ion-col size="3" class="ion-text-center">
                                             <ion-button fill="outline" size="small" (click)="agregar(producto!)"> + </ion-button>

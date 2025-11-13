@@ -2,12 +2,22 @@ import { Injectable } from '@angular/core';
 import { Pedido } from '../models/pedido';
 import { SupabaseService } from './supabase-service';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
-import { QUERY_PEDIDOS, QUERY_PEDIDOS_2, TABLA_COMANDA_PRODUCTO, TABLA_COMANDAS, TABLA_PEDIDOS } from '../constantes';
+import {
+	QUERY_PEDIDOS,
+	QUERY_PEDIDOS_2,
+	TABLA_COMANDA_PRODUCTO,
+	TABLA_COMANDAS,
+	TABLA_PEDIDOS,
+	TABLA_PEDIDOS_DELIVERY,
+} from '../constantes';
 import { EEstadoComanda } from '../enums/EEstadoComanda';
 import { Comanda } from '../models/comanda';
 import { Notificacion } from '../models/notificacion';
 import { EPerfilEmpleado } from '../enums/EPerfilEmpleado';
 import { NotificacionesService } from './notificaciones-service';
+import { PedidoDelivery } from '../models/pedido-delivery';
+import { PedidoDeliveryCompleto } from '../models/pedido-delivery-completo';
+import { EFiltroPedidos } from '../enums/EFiltroPedidos';
 
 @Injectable({
 	providedIn: 'root',
@@ -55,8 +65,15 @@ export class PedidosService {
 		return pedidoBd.id;
 	}
 
-	async obtenerPedidosPorEstados(estados: EEstadoPedido[]): Promise<Pedido[]> {
-		return await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+	async obtenerPedidosPorEstados(estados: EEstadoPedido[], filtro: EFiltroPedidos): Promise<Pedido[]> {
+		let pedidos = await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
+		if (filtro == EFiltroPedidos.Delivery) {
+			pedidos = pedidos.filter(p => !p.reservaId);
+		} else if (filtro == EFiltroPedidos.Local) {
+			pedidos = pedidos.filter(p => p.reservaId);
+		}
+
+		return pedidos;
 	}
 
 	async actualizarEstadoPedido(id: string, estado: EEstadoPedido) {
@@ -113,7 +130,36 @@ export class PedidosService {
 		return await this.supabaseService.actualizarPorId(TABLA_PEDIDOS, id!, { descuento: descuento });
 	}
 
-	obtenerPedidoDeliveryActivoDeCliente(clienteId: string): Pedido | undefined {
-		return undefined;
+	async obtenerPedidoDeliveryActivoDeClienteLogueado(): Promise<PedidoDeliveryCompleto | undefined> {
+		// debugger;
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		return await this.supabaseService.obtenerPedidoDeliveryActivoDeCliente(userId!);
+	}
+
+	async crearPedidoDelivery(pedidoDelivery: PedidoDelivery) {
+		await this.supabaseService.insertar(pedidoDelivery, TABLA_PEDIDOS_DELIVERY);
+	}
+
+	async obtenerPedidosDeliveryCompletosPendientes(): Promise<PedidoDeliveryCompleto[]> {
+		return await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstado(EEstadoPedido.PendienteEntrega);
+	}
+
+	async obtenerPedidoDeliveryEnCaminoDelEmpleadoLogueado(): Promise<PedidoDeliveryCompleto | null> {
+		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
+		if (!userId) return null;
+		return await this.supabaseService.obtenerPedidoDeliveryEnCaminoPorRepartidor(userId);
+	}
+
+	async iniciarEntregaPedido(pedidoId: string, repartidorId: string): Promise<void> {
+		// Actualizar estado del pedido a EnCamino
+		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.EnCamino);
+
+		// Asignar repartidor al pedido delivery
+		await this.supabaseService.actualizarPedidoDelivery(pedidoId, { repartidorId });
+	}
+
+	async completarEntregaPedido(pedidoId: string): Promise<void> {
+		// Actualizar estado del pedido a Finalizado
+		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.Finalizado);
 	}
 }

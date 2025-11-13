@@ -15,6 +15,7 @@ import { TABLA_COMANDAS, TABLA_PEDIDOS } from 'src/app/constantes';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { NgToastService } from 'ng-angular-popup';
 import { NotificacionesService } from 'src/app/services/notificaciones-service';
+import { EFiltroPedidos } from 'src/app/enums/EFiltroPedidos';
 
 @Component({
 	selector: 'app-pedidos-empleados',
@@ -39,12 +40,22 @@ export class PedidosEmpleadosComponent implements OnInit {
 	async ngOnInit() {
 		try {
 			this.spinner.show();
-			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+			this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+				[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+				EFiltroPedidos.Ambos
+			);
+
 			this.supabaseService.subscribeToChanges(async (change: any) => {
-				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+					[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+					EFiltroPedidos.Ambos
+				);
 			}, TABLA_PEDIDOS);
 			this.supabaseService.subscribeToChanges(async (change: any) => {
-				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+				this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+					[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+					EFiltroPedidos.Ambos
+				);
 			}, TABLA_COMANDAS);
 
 			this.perfilEmpleado = await this.rolPerfilService.obtenerPerfilEmpleadoLogueado();
@@ -54,7 +65,6 @@ export class PedidosEmpleadosComponent implements OnInit {
 			this.spinner.hide();
 		}
 	}
-
 	comandaEsDeEmpleado(comanda: Comanda) {
 		if (this.perfilEmpleado == EPerfilEmpleado.Bartender) return comanda.sectorPreparacion == ESectorPreparacion.Barra;
 		else return comanda.sectorPreparacion == ESectorPreparacion.Cocina;
@@ -62,7 +72,10 @@ export class PedidosEmpleadosComponent implements OnInit {
 	async marcarPreparada(comanda: Comanda, pedidoDeComanda: Pedido) {
 		comanda.estado = EEstadoComanda.ParaRetirar;
 		await this.cambiarEstadoComanda(comanda, EEstadoComanda.ParaRetirar);
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+			[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+			EFiltroPedidos.Ambos
+		);
 		const todasParaRetirar = pedidoDeComanda.comandas
 			.filter(c => c.id != comanda.id)
 			.every(c => c.estado === EEstadoComanda.ParaRetirar);
@@ -71,15 +84,26 @@ export class PedidosEmpleadosComponent implements OnInit {
 			pedidoDeComanda.estado = EEstadoPedido.PendienteEntrega;
 			await this.pedidoService.actualizarEstadoPedido(pedidoDeComanda.id!, EEstadoPedido.PendienteEntrega);
 
-			const tituloNotificacion = 'Hay un nuevo pedido para entregar';
+			// Verificar si es pedido delivery o local para enviar notificación al perfil correcto
+			const esDelivery = !pedidoDeComanda.reserva || !pedidoDeComanda.reservaId;
 
-			const cuerpoNotificacion =
-				pedidoDeComanda.reserva != undefined && pedidoDeComanda.reserva.mesa != undefined
-					? `Mesa de pedido: ${pedidoDeComanda.reserva.mesa.numeroMesa}`
-					: '';
-
-			const noti = this.notificacionesService.construirNotificacion(tituloNotificacion, cuerpoNotificacion);
-			await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+			if (esDelivery) {
+				// Pedido delivery - notificar a delivery
+				const noti = this.notificacionesService.construirNotificacion(
+					'Hay un nuevo pedido delivery para entregar',
+					'Un pedido está listo para ser entregado'
+				);
+				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Delivery);
+			} else {
+				// Pedido local - notificar a mozo
+				const tituloNotificacion = 'Hay un nuevo pedido para entregar';
+				const cuerpoNotificacion =
+					pedidoDeComanda.reserva != undefined && pedidoDeComanda.reserva.mesa != undefined
+						? `Mesa de pedido: ${pedidoDeComanda.reserva.mesa.numeroMesa}`
+						: '';
+				const noti = this.notificacionesService.construirNotificacion(tituloNotificacion, cuerpoNotificacion);
+				await this.notificacionesService.sendPushNotificationPorPerfilEmpleado(noti, EPerfilEmpleado.Mozo);
+			}
 		}
 	}
 
@@ -89,7 +113,10 @@ export class PedidosEmpleadosComponent implements OnInit {
 		await this.cambiarEstadoComanda(comanda, EEstadoComanda.EnPreparacion);
 	}
 	async reobtenerPedidos() {
-		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados([EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion]);
+		this.pedidos = await this.pedidoService.obtenerPedidosPorEstados(
+			[EEstadoPedido.Confirmado, EEstadoPedido.EnPreparacion],
+			EFiltroPedidos.Ambos
+		);
 	}
 
 	async cambiarEstadoComanda(comanda: Comanda, estado: EEstadoComanda) {

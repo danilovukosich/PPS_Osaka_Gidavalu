@@ -1,0 +1,70 @@
+<ion-content>
+	<div class="container">
+		<div class="content">
+			<h1 class="titulo">Pedidos Delivery Pendientes</h1>
+
+			@for (pedido of pedidos; track pedido.id) {
+			<ion-card class="pedido-card">
+				<ion-card-header>
+					<div class="header-info">
+						<div class="cliente-container">
+							<ion-avatar class="avatar-cliente">
+								<img [src]="pedido.foto || 'https://cdn-icons-png.flaticon.com/512/2830/2830284.png'" alt="Cliente" />
+							</ion-avatar>
+							<div class="cliente-datos">
+								<h2>{{ pedido.nombres }} {{ pedido.apellidos }}</h2>
+								<p class="direccion">
+									<ion-icon name="location-outline"></ion-icon>
+									{{ pedido.direccionEntrega }}
+								</p>
+							</div>
+						</div>
+						<div class="estado">
+							<ion-badge color="warning">{{ EEstadoPedido[pedido.estado] }}</ion-badge>
+						</div>
+						<div class="fecha">{{ formatearFecha(pedido.created_at) }}</div>
+					</div>
+				</ion-card-header>
+
+				<ion-card-content>
+					<div class="texto"><strong>Monto:</strong> {{ formatearMonto(pedido.monto) }}</div>
+					<div class="texto"><strong>Descuento obtenido:</strong> %{{ pedido?.descuento ?? 0 }}</div>
+					<div class="texto"><strong>Propina:</strong> {{ pedido?.propina ?? 0 }}%</div>
+
+					<div class="comandas">
+						@for (comanda of pedido.comandas; track comanda.id) {
+						<div class="comanda">
+							<h3>Sector: {{ ESectorPreparacion[comanda.sectorPreparacion] }}</h3>
+							<ul>
+								@for (prod of comanda.productos; track prod.id) {
+								<li>{{ prod.cantidad }}x {{ prod.producto?.nombre }} - ${{ prod.producto?.precio }}</li>
+								}
+							</ul>
+						</div>
+						}
+					</div>
+					<div class="acciones">
+						<ion-button expand="block" color="success" (click)="aprobarPedido(pedido)">
+							<ion-icon slot="start" name="checkmark-circle"></ion-icon>
+							Aprobar
+						</ion-button>
+						<ion-button expand="block" color="danger" (click)="rechazarPedido(pedido)">
+							<ion-icon slot="start" name="close-circle"></ion-icon>
+							Rechazar
+						</ion-button>
+					</div>
+				</ion-card-content>
+			</ion-card>
+			} @if (pedidos.length===0) {
+			<section class="sin-pedidos">
+				<div>
+					<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
+					<div>
+						<div class="texto-sin-pedidos">No hay pedidos pendientes de aprobación...</div>
+					</div>
+				</div>
+			</section>
+			}
+		</div>
+	</div>
+</ion-content>

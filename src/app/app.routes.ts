@@ -150,9 +150,21 @@ export const routes: Routes = [
               import('./components/gestion-solicitudes-reservas/gestion-solicitudes-reservas.component').then(m => m.GestionSolicitudesReservasComponent),
       },
 			{
-				path: 'delivery-cliente/:clienteId',
+				path: 'delivery-cliente',
 				loadComponent: () =>
 					import('./components/delivery-cliente/delivery-cliente.component').then(m => m.DeliveryClienteComponent),
+			},
+			{
+				path: 'pedidos-delivery',
+				loadComponent: () =>
+					import('./components/pedidos-delivery/pedidos-delivery.component').then(m => m.PedidosDeliveryComponent),
+			},
+			{
+				path: 'pedidos-duenio-supervisor',
+				loadComponent: () =>
+					import('./components/pedidos-duenio-supervisor/pedidos-duenio-supervisor.component').then(
+						m => m.PedidosDuenioSupervisorComponent
+					),
 			},
 		],
 	},
