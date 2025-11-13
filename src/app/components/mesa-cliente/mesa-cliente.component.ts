@@ -28,6 +28,7 @@ import { PedidosService } from 'src/app/services/pedidos-service';
 import { RolPerfilService } from 'src/app/services/rol-perfil-service';
 import { QrService } from 'src/app/services/qr-service';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
+import { EmailService } from 'src/app/services/email-service';
 
 @Component({
 	selector: 'app-mesa-cliente',
@@ -71,6 +72,7 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 	mensajes: Mensaje[] = [];
 	mensaje!: string;
 	userId!: string;
+    userEmail!:string;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -85,7 +87,8 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		private pedidoService: PedidosService,
 		private router: Router,
 		private rolPerfilService: RolPerfilService,
-		private qrService: QrService
+		private qrService: QrService,
+        private emailService: EmailService
 	) {
 		this.route.paramMap.subscribe(params => {
 			this.mesaId = params.get('mesaId');
@@ -107,7 +110,8 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 				if (user) {
 					this.userId = user.id;
 					this.userRol = user.user_metadata['displayName'];
-					console.log(this.userId);
+                    this.userEmail = user.email ?? 'nomail@yopmail.com';
+					console.log(this.userId, user.email);
 				}
 			})
 			.catch(error => console.error(error));
@@ -308,4 +312,21 @@ export class MesaClienteComponent implements OnInit, ViewWillEnter {
 		console.log(estados.includes(this.pedidoCliente!.estado));
 		return estados.includes(this.pedidoCliente!.estado);
 	}
+
+    enviarMailPdfTEST(pedido:Pedido)
+    {
+        this.toast.success('hola pdf');
+        console.log(this.pedidoCliente);
+
+        this.emailService.enviarEmailPersonalizadoConPdf(
+            this.pedidoCliente!, 
+            'Osaka',
+            ['vukosichdanilo@gmail.com'],
+            '!Llego la factura de tu pedido!',
+            'Te mandamos tu factura desde Osaka Restaurant.',
+            `Estimado cliente`,
+            `Tu factura esta adjunta dentro de este correo para que puedas acceder a esta y corroborar su contenido.`
+        );
+        
+    }
 }

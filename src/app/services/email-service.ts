@@ -57,6 +57,33 @@ export class EmailService {
 		}
 	}
 
+
+    async sendEmailWithPdf(templateParams: FormatoEmail, pdfBase64: string, templateId: string = this.TEMPLATE_ID) {
+        try {
+            this.initEmailJS();
+
+            console.log('Enviando email con PDF adjunto...');
+
+            const response = await emailjs.send(
+                this.SERVICE_ID,
+                templateId,
+                {
+                    ...templateParams,
+                    content: `data:application/pdf;base64,${pdfBase64}`, // 🔥 adjunta el PDF
+                }
+            );
+
+            console.log('✅ Email enviado exitosamente con PDF:', response);
+            return response;
+        } catch (error) {
+            console.error('❌ Error enviando email con PDF:', error);
+            throw error;
+        }
+    }
+
+
+
+
 	async enviarEmailPersonalizado(
 		nombreSender: string,
 		emailDestino: string[],
@@ -129,6 +156,9 @@ export class EmailService {
 	}
 
 
+    /**
+     * Método principal para generar un PDF de Pedido y enviarlo.
+     */
     async enviarEmailPersonalizadoConPdf(
         pedido: Pedido,
         nombreSender: string,
@@ -137,19 +167,17 @@ export class EmailService {
         titulo: string,
         mensaje1: string,
         mensaje2: string
-    ): Promise<EmailJSResponseStatus> {
+    ): Promise<EmailJSResponseStatus> { // 👈 Ajustado el tipo de retorno
         try {
-            // 🔹 Obtener el cliente desde Supabase usando AuthService
+            // 🧩 Obtener el cliente
             const cliente = await this.authService.obtenerClienteCompletoPorId(pedido.reserva.clienteId);
-
-            // Si no se encontró, usar valores por defecto
             const clienteFinal = cliente ?? {
                 nombres: 'Cliente desconocido',
                 apellidos: '',
                 email: 'N/A',
             };
 
-            // 🔹 Crear documento PDF
+            // 📄 Crear documento PDF
             const docDefinition = {
                 content: [
                     { text: 'Osaka', style: 'header' },
@@ -169,7 +197,7 @@ export class EmailService {
                                     c.productos.map(p => [
                                         p.producto?.nombre ?? 'N/A',
                                         p.cantidad,
-                                        `$${p.producto?.precio?.toFixed(2) ?? '0.00'}`
+                                        `$${p.producto?.precio?.toFixed(2) ?? '0.00'}`,
                                     ])
                                 ),
                             ],
@@ -188,30 +216,38 @@ export class EmailService {
             // 🔹 Generar el PDF en base64
             const pdfBase64: string = await new Promise((resolve) => {
                 const pdfDocGenerator = pdfMake.createPdf(docDefinition);
-                pdfDocGenerator.getBase64((data: string) => {
-                    resolve(data);
-                });
+                pdfDocGenerator.getBase64((data: string) => resolve(data));
             });
 
-            // 🔹 Enviar el mail con el PDF embebido
-            const templateParams: any = {
+            // 🔹 Crear parámetros para el template
+            const templateParams = {
                 from_name: nombreSender,
                 to_email: emailDestino.join(', '),
                 subject,
                 titulo,
                 mensaje1,
                 mensaje2,
-                pdf_attachment: pdfBase64, // 🔸 EmailJS soporta enviar contenido base64 como attachment
+                content: `data:application/pdf;base64,${pdfBase64}`, 
+                filename: `Factura-Pedido-${pedido.id}.pdf`, 
             };
 
-            return this.sendEmail(templateParams);
+            console.log('📧 Enviando email con PDF adjunto...');
+
+            
+            const response = await emailjs.send(
+                this.SERVICE_ID,
+                this.TEMPLATE_ID,
+                templateParams
+            );
+
+            console.log('✅ Email enviado correctamente con PDF:', response);
+            return response;
+
         } catch (error) {
-            console.error('Error al enviar email con PDF:', error);
+            console.error('❌ Error al enviar email con PDF:', error);
             throw error;
         }
     }
-
-
 
 
 
