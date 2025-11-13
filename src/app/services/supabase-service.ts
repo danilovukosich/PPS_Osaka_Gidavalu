@@ -1,3 +1,4 @@
+import { SolicitudReserva } from './../models/solicitud-reserva';
 import { MesasComponent } from './../components/mesas/mesas.component';
 import { createClient, RealtimeChannel, UserResponse } from '@supabase/supabase-js';
 import { NgToastService } from 'ng-angular-popup';
@@ -12,6 +13,7 @@ import {
 	QUERY_RESERVA,
 	TABLA_PEDIDOS,
 	TABLA_USUARIO_DISPOSITIVO,
+  TABLA_SOLICITUD_RESERVAS,
 } from '../constantes';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { Mesa } from '../models/mesa';
@@ -22,6 +24,7 @@ import { Pedido } from '../models/pedido';
 import { PedidoDelivery } from '../models/pedido-delivery';
 import { EEstadoPedido } from '../enums/EEstadoPedido';
 import { PedidoDeliveryCompleto } from '../models/pedido-delivery-completo';
+import { EEstadoSolicitudReserva } from '../enums/EEstadoSolicitudReserva';
 
 @Injectable({
 	providedIn: 'root',
@@ -271,23 +274,55 @@ export class SupabaseService {
 		return this.channel!;
 	}
 
-	async obtenerMesasDisponibles(): Promise<Mesa[]> {
-		const { data, error } = await this.supabase.from('mesas').select(`
+	// async obtenerMesasDisponibles(): Promise<Mesa[]> {
+	// 	const { data, error } = await this.supabase.from('mesas').select(`
+    //         *,
+    //         reservas(*)
+    //         `);
+
+	// 	if (error) {
+	// 		console.error(error);
+	// 		throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+	// 	}
+
+	// 	const mesas = data as Mesa[];
+
+	// 	const disponibles = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
+
+	// 	return disponibles;
+	// }
+
+    async obtenerMesasDisponibles(): Promise<Mesa[]> {
+        const { data, error } = await this.supabase.from('mesas').select(`
             *,
             reservas(*)
             `);
 
-		if (error) {
-			console.error(error);
-			throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
-		}
+        if (error) {
+            console.error(error);
+            throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+        }
 
-		const mesas = data as Mesa[];
+        const mesas = data as Mesa[];
 
-		const disponibles = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
+       
+        const mesasSinReservasOcupadas = mesas.filter(
+            mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2)
+        );
 
-		return disponibles;
-	}
+       
+        const disponibles: Mesa[] = [];
+        const fechaActual = new Date();
+        
+        for (const mesa of mesasSinReservasOcupadas) {
+            const solicitudActiva = await this.existeSolicitudReservaActivaMesa(mesa.id!, fechaActual);
+            if (!solicitudActiva) {
+                disponibles.push(mesa);
+            }
+        }
+
+        return disponibles;
+    }
 
 	async obtenerColeccion<T>(query: string, tabla: string) {
 		const { data, error } = await this.supabase.from(tabla).select(query);
@@ -591,5 +626,75 @@ export class SupabaseService {
 		if (error) {
 			throw new Error(`Error al actualizar pedido delivery: ${error.message}`);
 		}
+  }
+    async existeSolicitudReservaActivaMesa(mesaId: number | string, fechaSeleccionada: Date)
+    {
+        
+        const inicio = new Date(fechaSeleccionada);
+        inicio.setMinutes(inicio.getMinutes() - 45);
+
+        const fin = new Date(fechaSeleccionada);
+        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+
+        const { data, error } = await this.supabase
+            .from(TABLA_SOLICITUD_RESERVAS)
+            .select('*')
+            .eq('mesaId', mesaId)
+            .eq('estado', EEstadoSolicitudReserva.Aceptada)
+            .gte('fechaHora', inicio.toISOString())
+            .lte('fechaHora', fin.toISOString());
+
+        if (error) {
+            console.error(error);
+            throw new Error('Error al verificar reservas activas');
+        }
+
+        return data.length > 0 ? data[0] : false;
+    }
+
+    async existeSolicitudReservaActivaMesaCliente(mesaId: number, fechaSeleccionada: Date, clienteId:string) {
+
+        const inicio = new Date(fechaSeleccionada);
+        inicio.setMinutes(inicio.getMinutes() - 45);
+
+        const fin = new Date(fechaSeleccionada);
+        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+
+        const { data, error } = await this.supabase
+            .from(TABLA_SOLICITUD_RESERVAS)
+            .select('*')
+            .eq('mesaId', mesaId)
+            .eq('estado', EEstadoSolicitudReserva.Aceptada)
+            .eq('clienteId', clienteId)
+            .gte('fechaHora', inicio.toISOString())
+            .lte('fechaHora', fin.toISOString());
+
+        if (error) {
+            console.error(error);
+            throw new Error('Error al verificar reservas activas');
+        }
+
+        return data.length > 0 ? data[0] : false;
+    }
+
+	async signInWithGoogle(redirectTo: string) {
+		return this.supabase.auth.signInWithOAuth({
+			provider: 'google',
+			options: {
+				redirectTo,
+				skipBrowserRedirect: false, // Permite que Capacitor Browser maneje el redirect
+				queryParams: {
+					access_type: 'offline',
+					prompt: 'consent',
+				},
+			},
+		});
+	}
+
+	async setSession(accessToken: string, refreshToken: string) {
+		return this.supabase.auth.setSession({
+			access_token: accessToken,
+			refresh_token: refreshToken,
+		});
 	}
 }

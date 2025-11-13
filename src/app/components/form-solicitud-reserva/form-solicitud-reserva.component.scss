@@ -1,0 +1,42 @@
+.container {
+    padding: 1.5rem;
+    padding-top: 4rem;
+    height: auto;
+    width: 100%;
+    background-image: url("../../../assets/images/fondo-app.png");
+    background-size: cover; // ajusta la imagen al contenedor
+    background-position: center; // centra la imagen
+    background-repeat: repeat-y;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+}
+
+.titulo {
+    font-family: var(--ion-font-family-heading);
+    font-size: 20px;
+    font-weight: 300;
+}
+
+
+
+.formulario{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+ion-datetime {
+    --background: var(--ion-background-color-step-100);
+
+    border-radius: 16px;
+    box-shadow: rgba(var(--ion-color-rose-rgb), 0.3) 0px 10px 15px -3px;
+}
+
+ion-header{
+    position:fixed;
+}
+
+

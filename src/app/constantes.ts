@@ -15,6 +15,7 @@ export const TABLA_COMANDA_PRODUCTO = 'comandaProducto';
 export const TABLA_MENSAJES = 'mensajes';
 export const TABLA_MENSAJES_DELIVERY = 'mensajesDelivery';
 export const TABLA_ENCUESTAS = 'encuestas';
+export const TABLA_SOLICITUD_RESERVAS = 'solicitucesReservas';
 
 export const CLAVE_CREATED_AT = 'created_at';
 export const CLAVE_ID = 'id';
@@ -265,3 +266,15 @@ export const QUERY_MENSAJES_DELIVERY_CON_USUARIO = `
     foto
   )
 `;
+
+export const QUERY_SOLICITUDES_RESERVAS = `
+    *,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa,
+      foto
+    ),
+    cliente:clienteId(*),
+    usuario:usuarioId(*)`;

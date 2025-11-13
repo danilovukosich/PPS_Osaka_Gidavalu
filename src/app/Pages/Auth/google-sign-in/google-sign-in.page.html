@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+	<div class="confirmation-container" *ngIf="mostrarError">
+		<div class="icon-container">
+			<ion-icon name="hourglass-outline" size="large" color="warning"></ion-icon>
+		</div>
+
+		<h1 class="confirmation-title">Cuenta no registrada</h1>
+
+		<p class="confirmation-message">Para iniciar por medio de google necesitas una cuenta ya registrada.</p>
+
+		<p class="confirmation-submessage">Por favor, vuelve al menu y registra tu nueva cuenta.</p>
+
+		<div class="info-card">
+			<ion-icon name="information-circle-outline" color="primary"></ion-icon>
+			<p>Cuando tengas una cuenta existente podras iniciar por medio de google.</p>
+		</div>
+
+		<ion-button expand="block" color="primary" routerLink="/landing" class="back-button">
+			<ion-icon name="arrow-back-outline" slot="start"></ion-icon>Volver al Home</ion-button
+		>
+	</div>
+</ion-content>

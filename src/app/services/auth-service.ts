@@ -6,6 +6,7 @@ import { ClienteCompleto } from '../models/cliente-completo';
 import { TABLA_USUARIOS } from '../constantes';
 import { SELECT_CLIENTE_COMPLETO } from '../constantes';
 import { Usuario } from '../models/usuario';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
 	providedIn: 'root',
@@ -67,5 +68,11 @@ export class AuthService {
 		const data = await this.supabaseService.obtenerPorId(TABLA_USUARIOS, '*', clienteId);
 
 		return data.length > 0 ? (data[0] as Usuario) : undefined;
+	}
+
+	async loginWithGoogle() {
+		const redirectUrl = `${environment.baseUrl}google-sign-in`;
+		const result = await this.supabaseService.signInWithGoogle(redirectUrl);
+		return result;
 	}
 }

@@ -1,4 +1,4 @@
-<ion-content class="ion-padding paddings-content">
+<ion-content class="ion-padding paddings-content ">
 	<ion-segment [(ngModel)]="segmentoActivo" (ionChange)="onSegmentChange($event)">
 		<ion-segment-button value="comidas">
 			<ion-label>Comidas</ion-label>
@@ -11,54 +11,79 @@
 		</ion-segment-button>
 	</ion-segment>
 
+    <swiper-container
+		#swiperProductos
+		direction="vertical"
+		[loop]="false"
+		[speed]="600"
+		class="swiper-vertical"
+	>
+        @for (producto of productosActivos; track $index) 
+        {
+            <swiper-slide class="ion-padding">
+                <ion-card class="card-producto">
+                    <section>
+                        
+                    </section>
+                    <ion-card-header>
+                        <ion-card-title>{{ producto.nombre }}</ion-card-title>
+                    </ion-card-header>
+
+                    <ion-card-content>
+                        <div class="contenido-card">
+                            <div class="info-producto">
+                                <swiper-container
+        
+                                    [modules]="swiperModules"
+                                    [loop]="true"
+                                    [speed]="400"
+                                    [autoplay]="{ delay: 3000, disableOnInteraction: false }"
+                                >
+                                    @for (imagen of producto.imagenes; track $index) 
+                                    {
+                                        <swiper-slide>
+                                            <img
+                                                [src]="imagen.urlImagen"
+                                                alt="Imagen del producto"
+                                                style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px"
+                                            />
+                                        </swiper-slide>
+                                    }
+                                </swiper-container>
+        
+                                <p class="descripcion">{{ producto.descripcion }}</p>
+                            </div>
+
+                            <div class="botones-producto">
+                                <ion-grid>
+                                    <ion-row class="info-row">
+                                        <ion-col size="6" class="info-tiempo"> ⏱ {{ producto.tiempoElaboracion }} min </ion-col>
+                                        <ion-col size="6" class="info-precio ion-text-right"> ${{ producto.precio | number : '1.2-2' }} </ion-col>
+                                    </ion-row>
+        
+                                    <ion-row class="cantidad-row ion-align-items-center">
+                                        <ion-col size="3" class="ion-text-center">
+                                            <ion-button fill="outline" size="small" (click)="quitar(producto!)"> - </ion-button>
+                                        </ion-col>
+                                        <ion-col size="6" class="ion-text-center">
+                                            <strong>{{ cantidades[producto.id!] !== undefined ? cantidades[producto.id!].cantidad : 0 }}</strong>
+                                        </ion-col>
+                                        <ion-col size="3" class="ion-text-center">
+                                            <ion-button fill="outline" size="small" (click)="agregar(producto!)"> + </ion-button>
+                                        </ion-col>
+                                    </ion-row>
+                                </ion-grid>
+                            </div>
+                        </div>
+                        
+                    </ion-card-content>
+                </ion-card>
+            </swiper-slide>
+            
+        }
+    </swiper-container>
 	<!-- Contenido de los productos según el segmento activo -->
-	@for (producto of productosActivos; track $index) {
-	<ion-card>
-		<ion-card-header>
-			<ion-card-title>{{ producto.nombre }}</ion-card-title>
-		</ion-card-header>
-
-		<ion-card-content>
-			<swiper-container
-				[modules]="swiperModules"
-				[loop]="true"
-				[speed]="400"
-				[autoplay]="{ delay: 3000, disableOnInteraction: false }"
-			>
-				@for (imagen of producto.imagenes; track $index) {
-				<swiper-slide>
-					<img
-						[src]="imagen.urlImagen"
-						alt="Imagen del producto"
-						style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px"
-					/>
-				</swiper-slide>
-				}
-			</swiper-container>
-
-			<p class="descripcion">{{ producto.descripcion }}</p>
-
-			<ion-grid>
-				<ion-row class="info-row">
-					<ion-col size="6" class="info-tiempo"> ⏱ {{ producto.tiempoElaboracion }} min </ion-col>
-					<ion-col size="6" class="info-precio ion-text-right"> ${{ producto.precio | number : '1.2-2' }} </ion-col>
-				</ion-row>
-
-				<ion-row class="cantidad-row ion-align-items-center">
-					<ion-col size="3" class="ion-text-center">
-						<ion-button fill="outline" size="small" (click)="quitar(producto!)"> - </ion-button>
-					</ion-col>
-					<ion-col size="6" class="ion-text-center">
-						<strong>{{ cantidades[producto.id!] !== undefined ? cantidades[producto.id!].cantidad : 0 }}</strong>
-					</ion-col>
-					<ion-col size="3" class="ion-text-center">
-						<ion-button fill="outline" size="small" (click)="agregar(producto!)"> + </ion-button>
-					</ion-col>
-				</ion-row>
-			</ion-grid>
-		</ion-card-content>
-	</ion-card>
-	}
+	
 </ion-content>
 <ion-fab slot="fixed" vertical="bottom" horizontal="center">
 	<ion-button color="primary" shape="round" (click)="confirmarPedido()">

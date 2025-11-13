@@ -14,6 +14,7 @@
 // Aumentar tamaño de textos generales
 ion-card-content {
 	font-size: 1.1rem;
+
 }
 
 ion-card-title {
@@ -50,3 +51,61 @@ ion-card-title {
 		font-weight: 400;
 	}
 }
+
+
+swiper-container.swiper-vertical {
+    height: 100%;
+    padding-top: 3.5rem;
+        width: 100%;
+        background-image: url("../../../assets/images/fondo-app.png");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+}
+
+ion-content {
+    --overflow: hidden; 
+    display: flex;
+        flex-direction: column;
+}
+
+.swiper-slide {
+    width: 90%;
+        max-width: 600px;
+        margin: auto;
+        max-height: 90vh;
+        /* 🔥 evita que se corte en pantallas chicas */
+        overflow-y: auto;
+        /* permite scrollear dentro del card */
+        display: flex;
+        flex-direction: column;
+}
+
+ion-card {
+   
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    min-height: 500px;
+}
+
+.card-producto {
+    display: flex;
+    flex-direction: column;
+}
+
+ion-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
