@@ -2,6 +2,12 @@ import { Injectable } from '@angular/core';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { environmentMail } from 'src/environments/environment';
 import { FormatoEmail } from '../models/formato-email';
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+import { Pedido } from '../models/pedido';
+import { AuthService } from './auth-service';
+
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs || pdfFonts.vfs;
 
 @Injectable({
 	providedIn: 'root',
@@ -12,7 +18,7 @@ export class EmailService {
 	private readonly TEMPLATE_ID = environmentMail.defaultTemplateId;
 	private isInitialized = false;
 
-	constructor() {
+	constructor(private authService:AuthService) {
 		this.initEmailJS();
 	}
 
@@ -50,6 +56,9 @@ export class EmailService {
 			throw error;
 		}
 	}
+
+
+
 
 	async enviarEmailPersonalizado(
 		nombreSender: string,
@@ -121,6 +130,131 @@ export class EmailService {
 		console.log(`Completados ${resultados.length} envíos de ${emailsDestino.length} emails`);
 		return resultados;
 	}
+
+
+    /**
+     * Método principal para generar un PDF de Pedido y enviarlo.
+     */
+    async enviarEmailPersonalizadoConPdf(
+        pedido: Pedido,
+        nombreSender: string,
+        emailDestino: string[],
+        subject: string,
+        titulo: string,
+        mensaje1: string,
+        mensaje2: string
+    ): Promise<EmailJSResponseStatus> { 
+        try {
+            
+            const cliente = await this.authService.obtenerClienteCompletoPorId(pedido.reserva.clienteId);
+
+            const clienteFinal = cliente ?? {
+                nombres: 'Cliente desconocido',
+                apellidos: '',
+                email: 'N/A',
+                numeroDocumento: "12345678"
+            };
+            
+            const logoBase64 = await this.loadImageAsBase64('../../assets/images/logo.png');
+            
+            const docDefinition = {
+                content: [
+                    {
+                        image: logoBase64,
+                        width: 120,     
+                        alignment: 'start',
+                        margin: [0, 0, 0, 10]
+                    },
+                    { text: 'Osaka', style: 'header' },
+                    
+                            
+                    { text: '----------------------------------------------- FACTURA B -----------------------------------------------', alignment: 'center', width: 'auto', bold: true },
+                            
+                       
+                  
+                    { text: 'Dirección: Av. Siempre Viva 123', style: 'subheader' },
+                    { text: `Fecha: ${new Date().toLocaleDateString()}`, style: 'small' },
+                    { text: `Factura N°: ${pedido.id ?? '0001'}`, margin: [0, 10, 0, 10] },
+                    { text: `Cliente: ${clienteFinal.nombres} ${clienteFinal.apellidos}` },
+                    { text: `Nro. Documento: ${clienteFinal.numeroDocumento}` },
+                    { text: `Email: ${clienteFinal.email}` },
+                    { text: `Número de pedido: ${pedido.id}`, margin: [0, 10, 0, 10] },
+                    { text: 'Detalle de productos:', style: 'subheader' },
+                    {
+                        table: {
+                            widths: ['*', 'auto', 'auto'],
+                            body: [
+                                ['Producto', 'Cantidad', 'Precio'],
+                                ...pedido.comandas.flatMap(c =>
+                                    c.productos.map(p => [
+                                        p.producto?.nombre ?? 'N/A',
+                                        p.cantidad,
+                                        `$${(Number(p.producto?.precio ?? 0) * p.cantidad).toFixed(2)}`
+                                    ])
+                                ),
+                            ],
+                        },
+                    },
+                    { text: `\nMonto total: $${pedido.monto.toFixed(2)}`, style: 'total' },
+                ],
+                styles: {
+                    header: { fontSize: 20, bold: true, alignment: 'center', margin: [0, 0, 0, 10] },
+                    subheader: { fontSize: 14, bold: true, margin: [0, 10, 0, 5] },
+                    small: { fontSize: 10, alignment: 'right' },
+                    total: { fontSize: 14, bold: true, alignment: 'right', margin: [0, 10, 0, 0] },
+                },
+            };
+
+           
+            const pdfBase64: string = await new Promise((resolve) => {
+                const pdfDocGenerator = pdfMake.createPdf(docDefinition);
+                pdfDocGenerator.getBase64((data: string) => resolve(data));
+            });
+
+            
+            const templateParams = {
+                from_name: nombreSender,
+                to_email: emailDestino.join(', '),
+                subject,
+                titulo,
+                mensaje1,
+                mensaje2,
+                content: `data:application/pdf;base64,${pdfBase64}`, 
+                filename: `Factura-Pedido-${pedido.id}.pdf`, 
+            };
+
+            console.log('📧 Enviando email con PDF adjunto...');
+
+            
+            const response = await emailjs.send(
+                this.SERVICE_ID,
+                this.TEMPLATE_ID,
+                templateParams
+            );
+
+            console.log('✅ Email enviado correctamente con PDF:', response);
+            return response;
+           
+
+        } 
+        catch (error) 
+        {
+            console.error('❌ Error al enviar email con PDF:', error);
+            throw error;
+        }
+    }
+
+    private async loadImageAsBase64(url: string): Promise<string> {
+        const response = await fetch(url);
+        const blob = await response.blob();
+
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    }
 
 	isEmailJSReady(): boolean {
 		return this.isInitialized;
