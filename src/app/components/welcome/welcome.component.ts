@@ -19,6 +19,7 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { SolicitudReserva } from 'src/app/models/solicitud-reserva';
 import { SolicitudReservaService } from 'src/app/services/solicitud-reserva-service';
 import { EEstadoSolicitudReserva } from 'src/app/enums/EEstadoSolicitudReserva';
+import { Reserva } from 'src/app/models/reserva';
 
 @Component({
 	selector: 'app-welcome',
@@ -97,6 +98,8 @@ export class WelcomeComponent implements OnInit {
 		}
 	}
 
+    reservaMesa!:Reserva;
+
 	async escanearQr() {
 		const rawValue = await this.qrService.scanQrRawValue();
 		if (rawValue == null) {
@@ -149,10 +152,21 @@ export class WelcomeComponent implements OnInit {
                             //Verifico si el id de la mesa de la reserva es igual al id del qr de la mesa 
                             if (solicitudReserva.mesaId == qrData.data)
                             {
-                                //creo una reserva con el id del cliente y de la mesa
-                                await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
-                                await this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id, { estado: EEstadoSolicitudReserva.Presente });
-                                this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
+                                //verifico que no haya una reserva activa
+                                this.reservaMesa = await this.reservaService.obtenerReservaPorMesaId(qrData.data);
+                                if(this.reservaMesa)
+                                {
+                                    this.toast.danger('¡Espera a que se desocupe la mesa!');
+                                }
+                                else
+                                {
+
+                                    //creo una reserva con el id del cliente y de la mesa
+                                    await this.reservaService.crearReservaConMesa(solicitudReserva.clienteId, solicitudReserva.mesaId);
+                                    await this.solicitudReservaService.modificarSolicitudReserva(solicitudReserva.id, { estado: EEstadoSolicitudReserva.Presente });
+                                    this.router.navigate([`/home/mesa-cliente/${qrData.data}`]);
+                                }
+
                             }
                             else
                             {
