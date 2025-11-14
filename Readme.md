@@ -107,6 +107,7 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
   - Solicitud de reservas
   - Gestion de reservas
   - Menú con giroscopio y acelerometro
+  - Envio de boleta
 
 
 
