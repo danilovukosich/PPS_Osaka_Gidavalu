@@ -15,6 +15,7 @@ import {
 	IonAccordionGroup,
 	IonAccordion,
 	IonButton,
+	IonBadge,
 	ModalController,
 } from '@ionic/angular/standalone';
 import { CurrencyPipe, DatePipe } from '@angular/common';
@@ -37,8 +38,6 @@ import { TABLA_PEDIDOS } from 'src/app/constantes';
 	templateUrl: './vista-delivery-cliente.component.html',
 	styleUrls: ['./vista-delivery-cliente.component.scss'],
 	imports: [
-		IonAccordion,
-		IonAccordionGroup,
 		IonContent,
 		IonCard,
 		IonCardHeader,
@@ -49,6 +48,7 @@ import { TABLA_PEDIDOS } from 'src/app/constantes';
 		IonLabel,
 		IonNote,
 		IonButton,
+		IonBadge,
 		CurrencyPipe,
 		DatePipe,
 		MapaDisplayComponent,
@@ -165,6 +165,10 @@ export class VistaDeliveryClienteComponent implements OnInit, OnDestroy {
 	}
 
 	irAEncuestas() {
+		this.router.navigate(['home/form-encuestas']);
+	}
+
+	agregarPropina() {
 		this.router.navigate(['home/form-encuestas']);
 	}
 }
