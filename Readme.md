@@ -121,7 +121,17 @@ la asignación y control de mesas disponibles, la generacion y lectura de codigo
 
 <div align="center">
   <img width="250" height="250" alt="qr-entrada" src="https://github.com/user-attachments/assets/7c2a5314-91d8-488d-8133-361317ca72d5" />
-<img width="250" height="250" alt="qr-code" src="https://github.com/user-attachments/assets/29b055c9-b3a3-4452-ba03-872e9884023f" />
+  <img width="250" height="250" alt="qr-code" src="https://github.com/user-attachments/assets/29b055c9-b3a3-4452-ba03-872e9884023f" />
+</div>
+
+#### 5%, 10%, 15%, 20%
+<div align="center">
+  
+  <img width="250" height="250" alt="propina 5%" src="https://github.com/user-attachments/assets/f0c78a98-71e4-4a96-ba3f-02dc7c17f66a" />
+  <img width="250" height="250" alt="propina 10%" src="https://github.com/user-attachments/assets/1dc5e1cb-cbe1-4f04-8845-c11cc023c9f3" />
+  <img width="250" height="250" alt="propina 15%" src="https://github.com/user-attachments/assets/844997a8-4d15-480a-b7be-12131895d012" />
+  <img width="250" height="250" alt="propina 20%" src="https://github.com/user-attachments/assets/71ab6492-12d2-4e41-890a-8e3e74a450a8" />
+
 </div>
 
 
