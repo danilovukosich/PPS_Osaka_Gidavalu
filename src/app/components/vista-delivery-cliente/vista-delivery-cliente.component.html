@@ -58,29 +58,70 @@
 	</div>
 	}
 
-	<ion-accordion-group expand="inset" class="ion-margin-top">
-		<ion-accordion value="detalles">
-			<ion-item slot="header" color="light">
-				<ion-label><strong>Ver detalles del pedido</strong></ion-label>
-			</ion-item>
+	<!-- Botón para pagar - Solo cuando está en Pendiente de Pago  -->
+	@if (pedido?.estado === EEstadoPedido.PendientePago) {
+	<ion-card class="ion-margin-top">
+		<ion-card-content>
+			<ion-button expand="block" color="success" size="large" (click)="onPagarPedido()" class="ion-margin-bottom">
+				<span class="material-icons" slot="start">payment</span>
+				Realizar Pago
+			</ion-button>
+			<ion-button expand="block" color="tertiary" fill="outline" (click)="agregarPropina()">
+				<span class="material-icons" slot="start">volunteer_activism</span>
+				Propina
+			</ion-button>
+		</ion-card-content>
+	</ion-card>
+	}
 
-			<div slot="content" class="ion-padding">
-				<ion-list>
-					@for (comanda of pedido?.comandas; track $index) {
-					<ion-item lines="none">
-						<ion-label class="ion-text-wrap">
-							<p>Sector: {{ ESectorPreparacion[comanda.sectorPreparacion] }}</p>
+	<!-- Botones de encuestas - Solo cuando está en Pendiente de Pago o pago pendiente de aprobacion -->
+	@if (pedido?.estado === EEstadoPedido.PendientePago || pedido?.estado === EEstadoPedido.PagoPendienteAprobacion) {
+	<ion-card class="ion-margin-top">
+		<ion-card-content>
+			<ion-button expand="block" color="primary" (click)="irAEncuestas()" class="ion-margin-bottom">
+				<span class="material-icons" slot="start">edit_note</span>
+				Responder encuesta
+			</ion-button>
+			<ion-button expand="block" color="tertiary" fill="outline" (click)="verEncuestas()">
+				<span class="material-icons" slot="start">bar_chart</span>
+				Ver resultados
+			</ion-button>
+		</ion-card-content>
+	</ion-card>
+	}
 
-							<ul>
-								@for (p of comanda.productos; track $index) {
-								<li class="producto-item">{{ p.cantidad }} × {{ p.producto?.nombre }}</li>
-								}
-							</ul>
+	<!-- Detalles del pedido -->
+	<ion-card class="ion-margin-top">
+		<ion-card-header>
+			<ion-card-title>
+				<span class="material-icons" style="vertical-align: middle; margin-right: 8px">receipt_long</span>
+				Detalles del pedido
+			</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			@for (comanda of pedido?.comandas; track $index) {
+			<div class="comanda-section" [class.ion-margin-bottom]="$index < pedido!.comandas!.length - 1">
+				<div class="sector-header ion-margin-bottom">
+					<ion-badge color="medium">
+						<span class="material-icons" style="font-size: 14px; vertical-align: middle">restaurant</span>
+						{{ ESectorPreparacion[comanda.sectorPreparacion] }}
+					</ion-badge>
+				</div>
+				<ion-list lines="none">
+					@for (p of comanda.productos; track $index) {
+					<ion-item>
+						<ion-label>
+							<div style="display: flex; justify-content: space-between; align-items: center">
+								<span>
+									<strong>{{ p.cantidad }}×</strong> {{ p.producto?.nombre }}
+								</span>
+							</div>
 						</ion-label>
 					</ion-item>
 					}
 				</ion-list>
 			</div>
-		</ion-accordion>
-	</ion-accordion-group>
+			}
+		</ion-card-content>
+	</ion-card>
 </ion-content>
