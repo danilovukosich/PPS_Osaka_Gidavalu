@@ -58,6 +58,40 @@
 	</div>
 	}
 
+	<!-- Botón para pagar - Solo cuando está en Pendiente de Pago  -->
+	@if (pedido?.estado === EEstadoPedido.PendientePago) {
+	<ion-card class="ion-margin-top">
+		<ion-card-content>
+			<ion-button expand="block" color="primary" size="large" (click)="onPagarPedido()">
+				<span class="material-icons" slot="start">payment</span>
+				Realizar Pago
+			</ion-button>
+		</ion-card-content>
+	</ion-card>
+	}
+
+	<!-- Botones de encuestas - Solo cuando está en Pendiente de Pago o pago pendiente de aprobacion -->
+	@if (pedido?.estado === EEstadoPedido.PendientePago || pedido?.estado === EEstadoPedido.PagoPendienteAprobacion) {
+	<ion-card class="ion-margin-top" color="light">
+		<ion-card-header>
+			<ion-card-title class="ion-text-center">
+				<span class="material-icons" style="font-size: 1.5em; vertical-align: middle">poll</span>
+				Encuestas de satisfacción
+			</ion-card-title>
+		</ion-card-header>
+		<ion-card-content>
+			<ion-button expand="block" color="success" (click)="irAEncuestas()" class="ion-margin-bottom">
+				<span class="material-icons" slot="start">edit_note</span>
+				Responder encuesta
+			</ion-button>
+			<ion-button expand="block" color="tertiary" fill="outline" (click)="verEncuestas()">
+				<span class="material-icons" slot="start">bar_chart</span>
+				Ver resultados
+			</ion-button>
+		</ion-card-content>
+	</ion-card>
+	}
+
 	<ion-accordion-group expand="inset" class="ion-margin-top">
 		<ion-accordion value="detalles">
 			<ion-item slot="header" color="light">
