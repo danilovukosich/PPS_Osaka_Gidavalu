@@ -20,9 +20,9 @@ export class EncuestaService {
 				usuarioId: encuesta.usuarioId,
 				puntaje: encuesta.puntaje,
 				comentario: encuesta.comentario,
-				reservaId: encuesta.reservaId,
-                calificacionMozo: encuesta.calificacionMozo,
-                recomendaria: encuesta.recomendaria
+				pedidoId: encuesta.pedidoId,
+				calificacionMozo: encuesta.calificacionMozo,
+				recomendaria: encuesta.recomendaria,
 			};
 
 			const data = await this.supabaseService.insertar(nuevaEncuesta, TABLA_ENCUESTAS);
@@ -94,13 +94,13 @@ export class EncuestaService {
 	}
 
 	/**
-	 * Verifica si ya existe una encuesta para una reserva específica
-	 * @param reservaId - ID de la reserva
+	 * Verifica si ya existe una encuesta para un pedido específico
+	 * @param pedidoId - ID del pedido
 	 * @returns Promise con boolean - true si existe, false si no existe
 	 */
-	async existeEncuestaPorReserva(reservaId: string): Promise<boolean> {
+	async existeEncuestaPorPedido(pedidoId: string): Promise<boolean> {
 		try {
-			const data = await this.supabaseService.obtenerConFiltro(TABLA_ENCUESTAS, '*', 'reservaId', reservaId);
+			const data = await this.supabaseService.obtenerConFiltro(TABLA_ENCUESTAS, '*', 'pedidoId', pedidoId);
 
 			return data && data.length > 0;
 		} catch (error) {

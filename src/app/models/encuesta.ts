@@ -4,7 +4,7 @@ export interface Encuesta {
 	usuarioId: string;
 	puntaje: number;
 	comentario: string;
-	reservaId: string;
-    calificacionMozo:number,
-    recomendaria:string
+	pedidoId: string;
+	calificacionMozo: number;
+	recomendaria: string;
 }

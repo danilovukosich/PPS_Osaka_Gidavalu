@@ -5,6 +5,7 @@ import { EEstadoPedido } from '../enums/EEstadoPedido';
 import {
 	QUERY_PEDIDOS,
 	QUERY_PEDIDOS_2,
+	QUERY_PEDIDOS_CON_DELIVERY,
 	TABLA_COMANDA_PRODUCTO,
 	TABLA_COMANDAS,
 	TABLA_PEDIDOS,
@@ -165,5 +166,28 @@ export class PedidosService {
 
 	async obtenerUltimoPedidoActivoDeCliente(usuarioId: string) {
 		// return await this.supabaseService.obtener;
+	}
+
+	async obtenerUltimoPedidoPorUsuario(usuarioId: string): Promise<Pedido | null> {
+		try {
+			const data = await this.supabaseService.obtenerTodosConOrden(
+				TABLA_PEDIDOS,
+				QUERY_PEDIDOS_CON_DELIVERY,
+				'created_at',
+				{ ascending: false } // orden descendente (más recientes primero)
+			);
+
+			// Filtrar por usuario - puede venir del campo reserva.clienteId o pedidoDelivery.clienteId
+			const pedidosUsuario = data.filter((pedido: any) => {
+				const clienteIdReserva = pedido.reserva?.clienteId;
+				const clienteIdDelivery = pedido.pedidoDelivery?.clienteId || null;
+				return clienteIdReserva === usuarioId || clienteIdDelivery === usuarioId;
+			});
+
+			return pedidosUsuario.length > 0 ? (pedidosUsuario[0] as Pedido) : null;
+		} catch (error) {
+			console.error('Error obteniendo último pedido del usuario:', error);
+			throw error;
+		}
 	}
 }

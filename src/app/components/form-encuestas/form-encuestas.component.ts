@@ -10,8 +10,13 @@ import {
 	IonTextarea,
 	IonButton,
 	IonIcon,
-    IonText, IonRange, IonRadioGroup,
-    IonRadio, IonButtons, NavController } from '@ionic/angular/standalone';
+	IonText,
+	IonRange,
+	IonRadioGroup,
+	IonRadio,
+	IonButtons,
+	NavController,
+} from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { star, starOutline, informationCircle, restaurant, heart } from 'ionicons/icons';
 import { NgToastService } from 'ng-angular-popup';
@@ -19,13 +24,14 @@ import { EncuestaService } from 'src/app/services/encuesta-service';
 import { AuthService } from 'src/app/services/auth-service';
 import { SpinnerService } from 'src/app/services/spinner-service';
 import { SpinnerComponent } from '../spinner/spinner.component';
-import { ReservaService } from 'src/app/services/reserva-service';
+import { PedidosService } from 'src/app/services/pedidos-service';
 
 @Component({
 	selector: 'app-form-encuestas',
 	templateUrl: './form-encuestas.component.html',
 	styleUrls: ['./form-encuestas.component.scss'],
-	imports: [IonButtons,  
+	imports: [
+		IonButtons,
 		CommonModule,
 		FormsModule,
 		ReactiveFormsModule,
@@ -39,9 +45,9 @@ import { ReservaService } from 'src/app/services/reserva-service';
 		IonIcon,
 		IonText,
 		SpinnerComponent,
-        IonRange,
-        IonRadioGroup,
-        IonRadio,
+		IonRange,
+		IonRadioGroup,
+		IonRadio,
 	],
 })
 export class FormEncuestasComponent implements OnInit {
@@ -53,7 +59,7 @@ export class FormEncuestasComponent implements OnInit {
 	mostrarFormulario: boolean = false;
 	mensajeError: string = '';
 	cargandoValidacion: boolean = true;
-	reservaIdValida: string = '';
+	pedidoIdValido: string = '';
 	usuarioActual: any = null; // Almacenar el usuario para reutilizar
 
 	constructor(
@@ -62,15 +68,15 @@ export class FormEncuestasComponent implements OnInit {
 		private authService: AuthService,
 		private toast: NgToastService,
 		private spinner: SpinnerService,
-		private reservaService: ReservaService,
-        private navCtrl: NavController
+		private pedidosService: PedidosService,
+		private navCtrl: NavController
 	) {
 		addIcons({ star, starOutline, informationCircle, restaurant, heart });
 
 		this.encuestaForm = this.fb.group({
 			comentario: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(500)]],
-            calificacionMozo: [5, [Validators.required]], // valor por defecto 5/10
-            recomendaria: ['si', [Validators.required]],
+			calificacionMozo: [5, [Validators.required]], // valor por defecto 5/10
+			recomendaria: ['si', [Validators.required]],
 		});
 	}
 
@@ -99,7 +105,7 @@ export class FormEncuestasComponent implements OnInit {
 			if (validacion.puedeEnviar) {
 				// Todo OK - mostrar formulario
 				this.mostrarFormulario = true;
-				this.reservaIdValida = validacion.reservaId!;
+				this.pedidoIdValido = validacion.pedidoId!;
 				this.mensajeError = '';
 			} else {
 				// No puede enviar - mostrar mensaje
@@ -147,26 +153,26 @@ export class FormEncuestasComponent implements OnInit {
 
 	/**
 	 * Valida si el usuario puede enviar una encuesta
-	 * Verifica que tenga una reserva y que no haya enviado ya una encuesta para esa reserva
+	 * Verifica que tenga un pedido y que no haya enviado ya una encuesta para ese pedido
 	 * @param usuarioId - ID del usuario
-	 * @returns Promise con objeto que indica si puede enviar y el ID de la reserva
+	 * @returns Promise con objeto que indica si puede enviar y el ID del pedido
 	 */
-	async validarPrevioEnvioEncuesta(usuarioId: string): Promise<{ puedeEnviar: boolean; reservaId?: string; mensaje: string }> {
+	async validarPrevioEnvioEncuesta(usuarioId: string): Promise<{ puedeEnviar: boolean; pedidoId?: string; mensaje: string }> {
 		try {
-			// 1. Verificar que el usuario tenga al menos una reserva
-			const ultimaReserva = await this.reservaService.obtenerUltimaReservaPorUsuario(usuarioId);
+			// 1. Verificar que el usuario tenga al menos un pedido
+			const ultimoPedido = await this.pedidosService.obtenerUltimoPedidoPorUsuario(usuarioId);
 
-			if (!ultimaReserva) {
+			if (!ultimoPedido) {
 				return {
 					puedeEnviar: false,
 					mensaje:
-						'¡Te damos la bienvenida a Osaka Restaurant! 🌸\n\nPara compartir tu experiencia con nosotros, primero necesitas haber disfrutado de una visita. Te invitamos a hacer tu primera reserva y descubrir todos los sabores únicos que tenemos preparados para ti.\n\n¡Esperamos verte pronto en nuestro restaurante!',
+						'¡Te damos la bienvenida a Osaka Restaurant! 🌸\n\nPara compartir tu experiencia con nosotros, primero necesitas haber disfrutado de una visita. Te invitamos a hacer tu primer pedido y descubrir todos los sabores únicos que tenemos preparados para ti.\n\n¡Esperamos verte pronto en nuestro restaurante!',
 				};
 			}
 
-			// 2. Verificar que no haya enviado ya una encuesta para esta reserva
-			const reservaId = ultimaReserva.id?.toString() || '';
-			const yaExisteEncuesta = await this.encuestaService.existeEncuestaPorReserva(reservaId);
+			// 2. Verificar que no haya enviado ya una encuesta para ese pedido
+			const pedidoId = ultimoPedido.id?.toString() || '';
+			const yaExisteEncuesta = await this.encuestaService.existeEncuestaPorPedido(pedidoId);
 
 			if (yaExisteEncuesta) {
 				return {
@@ -179,7 +185,7 @@ export class FormEncuestasComponent implements OnInit {
 			// 3. Todo OK, puede enviar la encuesta
 			return {
 				puedeEnviar: true,
-				reservaId: reservaId,
+				pedidoId: pedidoId,
 				mensaje: 'Validación exitosa',
 			};
 		} catch (error) {
@@ -210,13 +216,13 @@ export class FormEncuestasComponent implements OnInit {
 				return;
 			}
 
-			// Crear la encuesta usando el usuario y reservaId ya validados
+			// Crear la encuesta usando el usuario y pedidoId ya validados
 			const nuevaEncuesta = {
 				usuarioId: this.usuarioActual.data.user.id,
-				reservaId: this.reservaIdValida,
+				pedidoId: this.pedidoIdValido,
 				puntaje: this.puntaje,
-                calificacionMozo: this.encuestaForm.value.calificacionMozo,
-                recomendaria: this.encuestaForm.value.recomendaria,
+				calificacionMozo: this.encuestaForm.value.calificacionMozo,
+				recomendaria: this.encuestaForm.value.recomendaria,
 				comentario: this.encuestaForm.value.comentario.trim(),
 			};
 
@@ -266,18 +272,15 @@ export class FormEncuestasComponent implements OnInit {
 		}
 	}
 
+	onCambiarCalificacionMozo(event: any) {
+		this.encuestaForm.patchValue({ calificacionMozo: event.detail.value });
+	}
 
-    onCambiarCalificacionMozo(event: any) {
-        this.encuestaForm.patchValue({ calificacionMozo: event.detail.value });
-    }
+	onCambiarRecomendacion(event: any) {
+		this.encuestaForm.patchValue({ recomendaria: event.detail.value });
+	}
 
-    onCambiarRecomendacion(event: any) {
-        this.encuestaForm.patchValue({ recomendaria: event.detail.value });
-    }
-
-
-    volverAtras()
-    {
-        this.navCtrl.back();
-    }
+	volverAtras() {
+		this.navCtrl.back();
+	}
 }

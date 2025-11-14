@@ -95,6 +95,54 @@ export const QUERY_PEDIDOS = `
     )
   )
 `;
+
+export const QUERY_PEDIDOS_CON_DELIVERY = `
+  id,
+  tiempoElaboracion,
+  monto,
+  estado,
+  descuento,
+  created_at,
+  propina,
+  reserva:reservaId (
+    id,
+    clienteId,
+    estado,
+    mesa:mesaId (
+      id,
+      numeroMesa,
+      cantidadComensales,
+      tipoMesa
+    )
+  ),
+  pedidoDelivery!id (
+    id,
+    clienteId,
+    direccionEntrega,
+    repartidorId
+  ),
+  comandas:comandas (
+    id,
+    sectorPreparacion,
+    estado,
+    productos:comandaProducto (
+      id,
+      cantidad,
+      producto:productoId (
+        id,
+        nombre,
+        descripcion,
+        precio,
+        tiempoElaboracion,
+        tipoProducto,
+        imagenes:imagenesProductos (
+          id,
+          urlImagen
+        )
+      )
+    )
+  )
+`;
 export const QUERY_PEDIDO_DELIVERY_COMPLETO = `
   id,
   created_at,
