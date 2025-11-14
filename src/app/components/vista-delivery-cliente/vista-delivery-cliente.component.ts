@@ -32,6 +32,8 @@ import { NotificacionesService } from 'src/app/services/notificaciones-service';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { TABLA_PEDIDOS } from 'src/app/constantes';
+import { PropinaService } from 'src/app/services/propina-service';
+import { NgToastService } from 'ng-angular-popup';
 
 @Component({
 	selector: 'app-vista-delivery-cliente',
@@ -55,6 +57,9 @@ import { TABLA_PEDIDOS } from 'src/app/constantes';
 	],
 })
 export class VistaDeliveryClienteComponent implements OnInit, OnDestroy {
+	montoPropina() {
+		return (this.pedido?.monto! * this.pedido?.propina!) / 100;
+	}
 	pedido: PedidoDeliveryCompleto | undefined;
 	ubicacion: PlaceResponse | undefined;
 	EEstadoPedido = EEstadoPedido;
@@ -70,7 +75,9 @@ export class VistaDeliveryClienteComponent implements OnInit, OnDestroy {
 		private spinnerService: SpinnerService,
 		private authService: AuthService,
 		private notificacionesService: NotificacionesService,
-		private router: Router
+		private router: Router,
+		private propinaService: PropinaService,
+		private toast: NgToastService
 	) {}
 
 	async ngOnInit() {
@@ -168,7 +175,13 @@ export class VistaDeliveryClienteComponent implements OnInit, OnDestroy {
 		this.router.navigate(['home/form-encuestas']);
 	}
 
-	agregarPropina() {
-		this.router.navigate(['home/form-encuestas']);
+	async agregarPropina() {
+		try {
+			var result = await this.propinaService.asignarPropinaQr(this.pedido?.id!);
+			if (!result) throw new Error('Error al asignar propina');
+			this.toast.success('Propina asignada correctamente!');
+		} catch (err: any) {
+			this.toast.danger(err.message);
+		}
 	}
 }
