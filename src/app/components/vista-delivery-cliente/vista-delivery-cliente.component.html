@@ -37,6 +37,14 @@
 				</ion-item>
 			</ion-list>
 		</ion-card-content>
+		@if (pedido?.estado == EEstadoPedido.Rechazado) {
+		<div class="ion-text-center ion-margin-top">
+			<ion-button expand="block" color="primary" (click)="abrirMenu()">
+				<span class="material-symbols-outlined"> order_approve </span>
+				Corregir pedido
+			</ion-button>
+		</div>
+		}
 	</ion-card>
 
 	<div class="contenedor-mapa">

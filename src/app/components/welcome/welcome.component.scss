@@ -3,46 +3,44 @@
 	text-align: center;
 	justify-content: center;
 	align-items: center;
-	background-image: url("../../../assets/images/fondo-app.png");
+	background-image: url('../../../assets/images/fondo-app.png');
 	background-size: cover; // ajusta la imagen al contenedor
 	background-position: center; // centra la imagen
 }
 
 .titulo-app {
-    margin-top: 10px;
-    font-family: var(--ion-font-family-heading);
-    font-size: x-large;
+	margin-top: 10px;
+	font-family: var(--ion-font-family-heading);
+	font-size: x-large;
 }
 
-.texto-boton{
-    margin-top: 5px;
-    padding: 2rem;
+.texto-boton {
+	margin-top: 5px;
+	padding: 2rem;
 }
 
-
-.card-escaneo{
-    margin-top: 30px;
+.card-escaneo {
+	margin-top: 30px;
 }
 
-.imagen{
-    padding: 20px;
+.imagen {
+	padding: 20px;
 }
 
-.boton-escaneo{
-    margin-top: 15px;
+.boton-escaneo {
+	margin-top: 15px;
 }
 
-.qr-container{
-    height: 70%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.qr-container {
+	height: 70%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
+.texto-bienvenida {
+	padding-top: 5rem;
+	padding-bottom: 2rem;
 
-.texto-bienvenida{
-
-    padding-top: 6rem;
-    font-size: x-large;
-
+	font-size: x-large;
 }

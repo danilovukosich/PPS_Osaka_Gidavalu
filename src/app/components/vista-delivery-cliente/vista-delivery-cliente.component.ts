@@ -184,4 +184,10 @@ export class VistaDeliveryClienteComponent implements OnInit, OnDestroy {
 			this.toast.danger(err.message);
 		}
 	}
+
+	abrirMenu() {
+		this.router.navigate(['/home/pedido-cliente/-'], {
+			state: { direccionSeleccionada: this.pedido?.direccionEntrega },
+		});
+	}
 }

@@ -68,9 +68,9 @@ export class PedidosService {
 	async obtenerPedidosPorEstados(estados: EEstadoPedido[], filtro: EFiltroPedidos): Promise<Pedido[]> {
 		let pedidos = await this.supabaseService.obtenerColeccionContains<Pedido>(QUERY_PEDIDOS, TABLA_PEDIDOS, 'estado', estados);
 		if (filtro == EFiltroPedidos.Delivery) {
-			pedidos = pedidos.filter(p => !p.reservaId);
+			pedidos = pedidos.filter(p => !p.reserva);
 		} else if (filtro == EFiltroPedidos.Local) {
-			pedidos = pedidos.filter(p => p.reservaId);
+			pedidos = pedidos.filter(p => p.reserva);
 		}
 
 		return pedidos;
@@ -161,5 +161,9 @@ export class PedidosService {
 	async completarEntregaPedido(pedidoId: string): Promise<void> {
 		// Actualizar estado del pedido a Finalizado
 		await this.actualizarEstadoPedido(pedidoId, EEstadoPedido.PendientePago);
+	}
+
+	async obtenerUltimoPedidoActivoDeCliente(usuarioId: string) {
+		// return await this.supabaseService.obtener;
 	}
 }

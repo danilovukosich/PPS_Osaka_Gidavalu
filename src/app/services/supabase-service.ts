@@ -383,7 +383,7 @@ export class SupabaseService {
 				'id',
 				deliveryData.map(d => d.id)
 			)
-			.not('estado', 'in', `(${EEstadoPedido.Rechazado},${EEstadoPedido.Finalizado})`)
+			.not('estado', 'in', `(${EEstadoPedido.Finalizado})`)
 			.limit(1)
 			.maybeSingle();
 
