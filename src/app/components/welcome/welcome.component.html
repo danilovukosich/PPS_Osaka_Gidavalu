@@ -54,37 +54,34 @@
 				</div>
 			</div>
 
-			<div *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]" >
-                
-                <div class="texto-boton">
-                    Bienvenido al sistema de gestión de Osaka.  
-                    Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
-                    
-                </div>
-            </div>
+			<div *appMostrarSiEsPerfil="[EPerfilEmpleado.Mozo, EPerfilEmpleado.Cocinero, EPerfilEmpleado.Bartender]">
+				<div class="texto-boton">
+					Bienvenido al sistema de gestión de Osaka. Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+				</div>
+			</div>
 
-            <div *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]" >
-                
-                <div class="texto-boton">
-                    Bienvenido al sistema de gestión de Osaka.  
-                    Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
-                    
-                </div>
+			<div *appMostrarSiEsRol="[ERolUsuario.Duenio, ERolUsuario.Supervisor]">
+				<div class="texto-boton">
+					Bienvenido al sistema de gestión de Osaka. Accede a tus herramientas de trabajo y gestiona tus funciones fácilmente.
+				</div>
 
-                <div>
-                    <h2>Reservas</h2>
-                    <div>Gestioná las solicitudes de reserva pendientes</div>
-                    <div class="ion-padding">
-
-                        <ion-button routerLink="/home/gestion-solicitud-reservas">Gestioná reservas</ion-button>
-                    </div>
-                </div>
-            </div>
+				<div>
+					<h2>Reservas</h2>
+					<div>Gestioná las solicitudes de reserva pendientes</div>
+					<div class="ion-padding">
+						<ion-button routerLink="/home/gestion-solicitud-reservas">Gestioná reservas</ion-button>
+					</div>
+					<h2>Delivery</h2>
+					<div>Gestioná los pedidos de Delivery activos</div>
+					<div class="ion-padding">
+						<ion-button routerLink="/home/pedidos-duenio-supervisor">Pedidos delivery</ion-button>
+					</div>
+				</div>
+			</div>
 		</div>
 	</section>
-   
-    <!-- GRAL -->
-    
+
+	<!-- GRAL -->
 </div>
 
 <!-- <ion-input type="text">Direccion</ion-input>

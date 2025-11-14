@@ -23,6 +23,7 @@ import {
 import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
+import { TABLA_PEDIDOS_DELIVERY } from 'src/app/constantes';
 
 @Component({
 	selector: 'app-pedidos-duenio-supervisor',
@@ -50,10 +51,17 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 	async cargarPedidosPendientes() {
 		try {
 			this.spinner.show();
+
 			this.pedidos = await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstados([
 				EEstadoPedido.Pendiente,
 				EEstadoPedido.PagoPendienteAprobacion,
 			]);
+			this.supabaseService.subscribeToChanges(async (e: any) => {
+				this.pedidos = await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstados([
+					EEstadoPedido.Pendiente,
+					EEstadoPedido.PagoPendienteAprobacion,
+				]);
+			}, TABLA_PEDIDOS_DELIVERY);
 		} catch (error: any) {
 			this.toast.danger(`Error al cargar pedidos: ${error.message}`);
 		} finally {
@@ -192,5 +200,7 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 		const contenido = `El pago del pedido ${pedido.id} fue aprobado`;
 		const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
 		await this.notificacionesService.sendPushNotificationPorRoles(noti, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
+
+		this.pedidos = this.pedidos.filter(p => p.id != pedido.id);
 	}
 }
