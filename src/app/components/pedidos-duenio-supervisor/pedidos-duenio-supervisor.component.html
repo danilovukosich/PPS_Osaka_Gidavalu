@@ -44,6 +44,8 @@
 						}
 					</div>
 					<div class="acciones">
+						@if(pedido.estado == EEstadoPedido.Pendiente) {
+
 						<ion-button expand="block" color="success" (click)="aprobarPedido(pedido)">
 							<ion-icon slot="start" name="checkmark-circle"></ion-icon>
 							Aprobar
@@ -52,6 +54,11 @@
 							<ion-icon slot="start" name="close-circle"></ion-icon>
 							Rechazar
 						</ion-button>
+						} @else if (pedido.estado == EEstadoPedido.PagoPendienteAprobacion) {
+						<div class="acciones">
+							<ion-button color="success" (click)="confirmarPago(pedido)">Confirmar pago</ion-button>
+						</div>
+						}
 					</div>
 				</ion-card-content>
 			</ion-card>

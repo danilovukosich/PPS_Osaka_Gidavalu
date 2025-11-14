@@ -13,7 +13,7 @@ import {
 	QUERY_RESERVA,
 	TABLA_PEDIDOS,
 	TABLA_USUARIO_DISPOSITIVO,
-  TABLA_SOLICITUD_RESERVAS,
+	TABLA_SOLICITUD_RESERVAS,
 } from '../constantes';
 import { ERolUsuario } from '../enums/ERolUsuario';
 import { Mesa } from '../models/mesa';
@@ -276,9 +276,9 @@ export class SupabaseService {
 
 	// async obtenerMesasDisponibles(): Promise<Mesa[]> {
 	// 	const { data, error } = await this.supabase.from('mesas').select(`
-    //         *,
-    //         reservas(*)
-    //         `);
+	//         *,
+	//         reservas(*)
+	//         `);
 
 	// 	if (error) {
 	// 		console.error(error);
@@ -292,37 +292,33 @@ export class SupabaseService {
 	// 	return disponibles;
 	// }
 
-    async obtenerMesasDisponibles(): Promise<Mesa[]> {
-        const { data, error } = await this.supabase.from('mesas').select(`
+	async obtenerMesasDisponibles(): Promise<Mesa[]> {
+		const { data, error } = await this.supabase.from('mesas').select(`
             *,
             reservas(*)
             `);
 
-        if (error) {
-            console.error(error);
-            throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
-        }
+		if (error) {
+			console.error(error);
+			throw new Error(`Error al obtener mesas disponibles: ${error.message}`);
+		}
 
-        const mesas = data as Mesa[];
+		const mesas = data as Mesa[];
 
-       
-        const mesasSinReservasOcupadas = mesas.filter(
-            mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2)
-        );
+		const mesasSinReservasOcupadas = mesas.filter(mesa => !mesa.reservas?.some((r: Reserva) => r.estado === 2));
 
-       
-        const disponibles: Mesa[] = [];
-        const fechaActual = new Date();
-        
-        for (const mesa of mesasSinReservasOcupadas) {
-            const solicitudActiva = await this.existeSolicitudReservaActivaMesa(mesa.id!, fechaActual);
-            if (!solicitudActiva) {
-                disponibles.push(mesa);
-            }
-        }
+		const disponibles: Mesa[] = [];
+		const fechaActual = new Date();
 
-        return disponibles;
-    }
+		for (const mesa of mesasSinReservasOcupadas) {
+			const solicitudActiva = await this.existeSolicitudReservaActivaMesa(mesa.id!, fechaActual);
+			if (!solicitudActiva) {
+				disponibles.push(mesa);
+			}
+		}
+
+		return disponibles;
+	}
 
 	async obtenerColeccion<T>(query: string, tabla: string) {
 		const { data, error } = await this.supabase.from(tabla).select(query);
@@ -469,16 +465,20 @@ export class SupabaseService {
 					sectorPreparacion,
 					estado,
 					productos:comandaProducto (
+					id,
+					cantidad,
+					producto:productoId (
 						id,
-						cantidad,
-						producto:productoId (
-							id,
-							nombre,
-							descripcion,
-							precio,
-							tiempoElaboracion,
-							tipoProducto
+						nombre,
+						descripcion,
+						precio,
+						tiempoElaboracion,
+						tipoProducto,
+						imagenes:imagenesProductos (
+						id,
+						urlImagen
 						)
+					)
 					)
 				)
 			`
@@ -512,7 +512,98 @@ export class SupabaseService {
 					...c,
 					productos: c.productos?.map((p: any) => ({
 						...p,
-						producto: p.producto?.[0],
+						producto: p.producto,
+					})),
+				}));
+
+				// Normalizar usuario - va por clientes → usuarios
+				const cliente = delivery.clientes?.[0] || delivery.clientes;
+				const usuario = cliente?.usuarios?.[0] || cliente?.usuarios;
+
+				return {
+					id: pedido.id,
+					comandas,
+					monto: pedido.monto,
+					estado: pedido.estado,
+					created_at: pedido.created_at,
+					descuento: pedido.descuento,
+					propina: pedido.propina,
+					direccionEntrega: delivery.direccionEntrega,
+					clienteId: delivery.clienteId,
+					nombres: usuario?.nombres || '',
+					apellidos: usuario?.apellidos || '',
+					foto: usuario?.foto || '',
+				};
+			})
+			.filter((item: any) => item !== null) as PedidoDeliveryCompleto[];
+	}
+
+	async obtenerPedidosDeliveryCompletosPorEstados(estados: number[]): Promise<PedidoDeliveryCompleto[]> {
+		// Primero obtenemos los IDs de los pedidos con el estado deseado y sin reserva (delivery)
+		const { data: pedidosData, error: errorPedidos } = await this.supabase
+			.from('pedidos')
+			.select(
+				`
+				id,
+				monto,
+				estado,
+				created_at,
+				descuento,
+				propina,
+				tiempoElaboracion,
+				comandas:comandas (
+					id,
+					sectorPreparacion,
+					estado,
+					productos:comandaProducto (
+					id,
+					cantidad,
+					producto:productoId (
+						id,
+						nombre,
+						descripcion,
+						precio,
+						tiempoElaboracion,
+						tipoProducto,
+						imagenes:imagenesProductos (
+						id,
+						urlImagen
+						)
+					)
+					)
+				)
+			`
+			)
+			.in('estado', estados)
+			.is('reservaId', null);
+
+		if (errorPedidos) throw errorPedidos;
+		if (!pedidosData || pedidosData.length === 0) return [];
+
+		const pedidosIds = pedidosData.map(p => p.id);
+
+		// Ahora obtenemos los datos de delivery con la información del cliente
+		const { data: deliveryData, error: errorDelivery } = await this.supabase
+			.from('pedidoDelivery')
+			.select(QUERY_PEDIDO_DELIVERY_LISTA)
+			.in('id', pedidosIds)
+			.not('direccionEntrega', 'is', null);
+
+		if (errorDelivery) throw errorDelivery;
+		if (!deliveryData || deliveryData.length === 0) return [];
+
+		// Combinar los datos
+		return pedidosData
+			.map((pedido: any) => {
+				const delivery = deliveryData.find((d: any) => d.id === pedido.id);
+				if (!delivery) return null;
+
+				// Normalizar comandas
+				const comandas = pedido.comandas?.map((c: any) => ({
+					...c,
+					productos: c.productos?.map((p: any) => ({
+						...p,
+						producto: p.producto,
 					})),
 				}));
 
@@ -626,56 +717,53 @@ export class SupabaseService {
 		if (error) {
 			throw new Error(`Error al actualizar pedido delivery: ${error.message}`);
 		}
-  }
-    async existeSolicitudReservaActivaMesa(mesaId: number | string, fechaSeleccionada: Date)
-    {
-        
-        const inicio = new Date(fechaSeleccionada);
-        inicio.setMinutes(inicio.getMinutes() - 45);
+	}
+	async existeSolicitudReservaActivaMesa(mesaId: number | string, fechaSeleccionada: Date) {
+		const inicio = new Date(fechaSeleccionada);
+		inicio.setMinutes(inicio.getMinutes() - 45);
 
-        const fin = new Date(fechaSeleccionada);
-        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+		const fin = new Date(fechaSeleccionada);
+		fin.setMinutes(fin.getMinutes() + 45); //45 min para adelante y 45 min para atras
 
-        const { data, error } = await this.supabase
-            .from(TABLA_SOLICITUD_RESERVAS)
-            .select('*')
-            .eq('mesaId', mesaId)
-            .eq('estado', EEstadoSolicitudReserva.Aceptada)
-            .gte('fechaHora', inicio.toISOString())
-            .lte('fechaHora', fin.toISOString());
+		const { data, error } = await this.supabase
+			.from(TABLA_SOLICITUD_RESERVAS)
+			.select('*')
+			.eq('mesaId', mesaId)
+			.eq('estado', EEstadoSolicitudReserva.Aceptada)
+			.gte('fechaHora', inicio.toISOString())
+			.lte('fechaHora', fin.toISOString());
 
-        if (error) {
-            console.error(error);
-            throw new Error('Error al verificar reservas activas');
-        }
+		if (error) {
+			console.error(error);
+			throw new Error('Error al verificar reservas activas');
+		}
 
-        return data.length > 0 ? data[0] : false;
-    }
+		return data.length > 0 ? data[0] : false;
+	}
 
-    async existeSolicitudReservaActivaMesaCliente(mesaId: number, fechaSeleccionada: Date, clienteId:string) {
+	async existeSolicitudReservaActivaMesaCliente(mesaId: number, fechaSeleccionada: Date, clienteId: string) {
+		const inicio = new Date(fechaSeleccionada);
+		inicio.setMinutes(inicio.getMinutes() - 45);
 
-        const inicio = new Date(fechaSeleccionada);
-        inicio.setMinutes(inicio.getMinutes() - 45);
+		const fin = new Date(fechaSeleccionada);
+		fin.setMinutes(fin.getMinutes() + 45); //45 min para adelante y 45 min para atras
 
-        const fin = new Date(fechaSeleccionada);
-        fin.setMinutes(fin.getMinutes() + 45);//45 min para adelante y 45 min para atras
+		const { data, error } = await this.supabase
+			.from(TABLA_SOLICITUD_RESERVAS)
+			.select('*')
+			.eq('mesaId', mesaId)
+			.eq('estado', EEstadoSolicitudReserva.Aceptada)
+			.eq('clienteId', clienteId)
+			.gte('fechaHora', inicio.toISOString())
+			.lte('fechaHora', fin.toISOString());
 
-        const { data, error } = await this.supabase
-            .from(TABLA_SOLICITUD_RESERVAS)
-            .select('*')
-            .eq('mesaId', mesaId)
-            .eq('estado', EEstadoSolicitudReserva.Aceptada)
-            .eq('clienteId', clienteId)
-            .gte('fechaHora', inicio.toISOString())
-            .lte('fechaHora', fin.toISOString());
+		if (error) {
+			console.error(error);
+			throw new Error('Error al verificar reservas activas');
+		}
 
-        if (error) {
-            console.error(error);
-            throw new Error('Error al verificar reservas activas');
-        }
-
-        return data.length > 0 ? data[0] : false;
-    }
+		return data.length > 0 ? data[0] : false;
+	}
 
 	async signInWithGoogle(redirectTo: string) {
 		return this.supabase.auth.signInWithOAuth({

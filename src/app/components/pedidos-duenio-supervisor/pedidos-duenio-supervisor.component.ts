@@ -22,6 +22,7 @@ import {
 } from '@ionic/angular/standalone';
 import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
+import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 
 @Component({
 	selector: 'app-pedidos-duenio-supervisor',
@@ -49,7 +50,10 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 	async cargarPedidosPendientes() {
 		try {
 			this.spinner.show();
-			this.pedidos = await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstado(EEstadoPedido.Pendiente);
+			this.pedidos = await this.supabaseService.obtenerPedidosDeliveryCompletosPorEstados([
+				EEstadoPedido.Pendiente,
+				EEstadoPedido.PagoPendienteAprobacion,
+			]);
 		} catch (error: any) {
 			this.toast.danger(`Error al cargar pedidos: ${error.message}`);
 		} finally {
@@ -180,5 +184,13 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 			hour: '2-digit',
 			minute: '2-digit',
 		});
+	}
+
+	async confirmarPago(pedido: PedidoDeliveryCompleto) {
+		await this.modificarEstadoPedido(pedido, EEstadoPedido.Finalizado);
+		const titulo = `Pago de pedido delivery aprobado`;
+		const contenido = `El pago del pedido ${pedido.id} fue aprobado`;
+		const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
+		await this.notificacionesService.sendPushNotificationPorRoles(noti, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
 	}
 }
