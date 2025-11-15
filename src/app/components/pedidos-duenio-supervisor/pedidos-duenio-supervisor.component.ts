@@ -24,6 +24,7 @@ import { Notificacion } from 'src/app/models/notificacion';
 import { EPerfilEmpleado } from 'src/app/enums/EPerfilEmpleado';
 import { ERolUsuario } from 'src/app/enums/ERolUsuario';
 import { TABLA_PEDIDOS_DELIVERY } from 'src/app/constantes';
+import { EmailService } from 'src/app/services/email-service';
 
 @Component({
 	selector: 'app-pedidos-duenio-supervisor',
@@ -41,7 +42,8 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 		private spinner: SpinnerService,
 		private toast: NgToastService,
 		private notificacionesService: NotificacionesService,
-		private supabaseService: SupabaseService
+		private supabaseService: SupabaseService,
+		private emailService: EmailService
 	) {}
 
 	async ngOnInit() {
@@ -200,6 +202,14 @@ export class PedidosDuenioSupervisorComponent implements OnInit {
 		const contenido = `El pago del pedido ${pedido.id} fue aprobado`;
 		const noti = this.notificacionesService.construirNotificacion(titulo, contenido);
 		await this.notificacionesService.sendPushNotificationPorRoles(noti, [ERolUsuario.Duenio, ERolUsuario.Supervisor]);
+		await this.emailService.enviarEmailDelivery(
+			pedido,
+			'Osaka',
+			'!Llego la factura de tu pedido!',
+			'Te mandamos tu factura desde Osaka Restaurant.',
+			`Estimado cliente`,
+			`Tu factura esta adjunta dentro de este correo para que puedas acceder a esta y corroborar su contenido.`
+		);
 
 		this.pedidos = this.pedidos.filter(p => p.id != pedido.id);
 	}

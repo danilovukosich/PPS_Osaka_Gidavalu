@@ -132,7 +132,6 @@ export class PedidosService {
 	}
 
 	async obtenerPedidoDeliveryActivoDeClienteLogueado(): Promise<PedidoDeliveryCompleto | undefined> {
-		// debugger;
 		const userId = (await this.supabaseService.obtenerUsuarioLogueado()).data.user?.id;
 		return await this.supabaseService.obtenerPedidoDeliveryActivoDeCliente(userId!);
 	}

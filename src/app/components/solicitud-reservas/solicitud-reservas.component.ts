@@ -1,6 +1,26 @@
 import { EEstadoSolicitudReserva } from './../../enums/EEstadoSolicitudReserva';
 import { Mesa } from './../../models/mesa';
-import { IonContent, IonButton, IonButtons, IonFab, IonSelect, IonList, IonSelectOption, IonFabButton, IonItem, IonInput, IonLabel, IonCard, IonCardContent, IonModal, IonHeader, IonToolbar, IonTitle, IonDatetime, IonAvatar } from '@ionic/angular/standalone';
+import {
+	IonContent,
+	IonButton,
+	IonButtons,
+	IonFab,
+	IonSelect,
+	IonList,
+	IonSelectOption,
+	IonFabButton,
+	IonItem,
+	IonInput,
+	IonLabel,
+	IonCard,
+	IonCardContent,
+	IonModal,
+	IonHeader,
+	IonToolbar,
+	IonTitle,
+	IonDatetime,
+	IonAvatar,
+} from '@ionic/angular/standalone';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { NgToastComponent } from 'ng-angular-popup';
 import { SpinnerComponent } from '../spinner/spinner.component';
@@ -17,54 +37,39 @@ import { DatePipe } from '@angular/common';
 	selector: 'app-solicitud-reservas',
 	templateUrl: './solicitud-reservas.component.html',
 	styleUrls: ['./solicitud-reservas.component.scss'],
-	imports: [IonAvatar, IonContent, 
-        IonButton, 
-        IonFab,
-        IonItem,
-        IonLabel,
-        ReactiveFormsModule,
-        RouterLink,
-        IonList,
-        DatePipe
-    ],
+	imports: [IonAvatar, IonContent, IonButton, IonFab, IonItem, IonLabel, ReactiveFormsModule, RouterLink, IonList, DatePipe],
 })
 export class SolicitudReservasComponent implements OnInit {
+	solicitudesReservas!: SolicitudReserva[];
+	userId!: string;
+	public EEstadoSolicitudReserva = EEstadoSolicitudReserva;
 
-    
-    solicitudesReservas!:SolicitudReserva[];
-    userId!:string;
-    public EEstadoSolicitudReserva=EEstadoSolicitudReserva;
-
-    constructor(
-                private solicitudReservaService:SolicitudReservaService,
-                private authService: AuthService,
-                private spinner: SpinnerService,
-    ) {}
+	constructor(
+		private solicitudReservaService: SolicitudReservaService,
+		private authService: AuthService,
+		private spinner: SpinnerService
+	) {}
 
 	async ngOnInit() {
+		try {
+			this.spinner.show();
+			await this.authService
+				.getUsuarioActual()
+				.then(({ data: { user } }) => {
+					if (user) {
+						this.userId = user.id;
+					}
+				})
+				.catch(error => console.error(error));
+			console.log('ID del usuario:', this.userId);
+		} catch (error) {
+			console.log(error);
+		} finally {
+			this.spinner.hide();
+		}
 
-        try {
-            this.spinner.show();
-            await this.authService
-                .getUsuarioActual()
-                .then(({ data: { user } }) => {
-                    if (user) {
-                        this.userId = user.id;
-                    }
-                })
-                .catch(error => console.error(error));
-            console.log('ID del usuario:', this.userId);
-        } catch (error) {
-            console.log(error);
-        } finally {
-            this.spinner.hide();
-        }
-        
-        this.solicitudesReservas = await this.solicitudReservaService.obtenerSolicitudesReservasCliente(this.userId);
-    
-        console.log('solicitudes reservas:', this.solicitudesReservas);
-       
-    }
+		this.solicitudesReservas = await this.solicitudReservaService.obtenerSolicitudesReservasCliente(this.userId);
 
-
+		console.log('solicitudes reservas:', this.solicitudesReservas);
+	}
 }

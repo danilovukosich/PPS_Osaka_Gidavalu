@@ -1,85 +1,43 @@
 <ion-content>
-    <div class="container">
-        <section>
-            <h1 class="titulo">
-                Mis reservas
-            </h1>
-        </section>
-        <section class="lista-solicitudes-reserva">
-            @if(solicitudesReservas && solicitudesReservas.length > 0) 
-            {
-                <ion-list>
-                    @for (reserva of solicitudesReservas; track $index) 
-                    {
+	<div class="container">
+		<section>
+			<h1 class="titulo">Mis reservas</h1>
+		</section>
+		<section class="lista-solicitudes-reserva">
+			@if(solicitudesReservas && solicitudesReservas.length > 0) {
+			<ion-list>
+				@for (reserva of solicitudesReservas; track $index) {
 
-                        <ion-item>
-                            <ion-avatar aria-hidden="true" slot="start">
-                                <span class="material-symbols-outlined">
-                                    @switch(reserva.estado)
-                                    {
-                                        @case(0)
-                                        {
-                                            calendar_clock
-                                        }
-                                        @case(1)
-                                        {
-                                            event_busy
-                                        }
-                                        @case(2)
-                                        {
-                                            event_available
-                                        }
-                                        @default
-                                        {
-                                            calendar_meal
-                                        }
+				<ion-item>
+					<ion-avatar aria-hidden="true" slot="start">
+						<span class="material-symbols-outlined">
+							@switch(reserva.estado) { @case(0) { calendar_clock } @case(1) { event_busy } @case(2) { event_available }
+							@default { calendar_meal } }
+						</span>
+					</ion-avatar>
+					<ion-label>
+						<h2>{{ reserva.fechaHora | date : 'dd/MM/yy, h:mm a' : 'America/Argentina/Buenos_Aires' }}</h2>
+						<p><strong>Mesa: </strong> {{ reserva.mesa?.numeroMesa ?? 'Sin mesa asignada' }}</p>
+						<p><strong>Estado: </strong> {{ EEstadoSolicitudReserva[reserva.estado ?? 0] }}</p>
+					</ion-label>
+				</ion-item>
+				}
+			</ion-list>
+			} @else {
+			<div class="sin-reservas">
+				<img class="imagen" src="assets/images/question.png" alt="descripcion" width="280" />
 
-                                    }
-                                
-                                </span>
-                            </ion-avatar>
-                            <ion-label>
-                                <h2>{{ reserva.fechaHora | date:'dd/MM/yy, h:mm a':'America/Argentina/Buenos_Aires' }}</h2>
-                                <p>
-                                    <strong>Mesa: </strong> {{reserva.mesa?.numeroMesa ?? 'Sin mesa asignada'}}
-                                </p>
-                                <p>
-                                    <strong>Estado: </strong> {{EEstadoSolicitudReserva[reserva.estado ?? 0]}}
-                                </p>
-                            </ion-label>
-                        </ion-item>
-                    }
-                
-                </ion-list>
-            }
-            @else 
-            {
-                <div class="sin-reservas">
-    
-                    <img class="imagen"
-                        src="assets/images/question.png"
-                        alt="descripcion"
-                        width="280"
-                    />
-    
-                    <div>
-                        
-                        <div class="texto-sin-pedidos">
-                            No tienes reservas por el momento...
-                        </div>
-                    </div>
-    
-                </div>
-            }
-        </section>
-        <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-            <ion-button routerLink="/home/form-solicitud-reservas">
-                <span class="material-symbols-outlined icono-calendario">
-                    calendar_add_on
-                </span>
-                Solicitar reserva
-            </ion-button>
-        </ion-fab>
-    </div>
-
+				<div>
+					<div class="texto-sin-pedidos">No tienes reservas por el momento...</div>
+				</div>
+			</div>
+			}
+		</section>
+		<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+			<ion-button routerLink="/home/form-solicitud-reservas">
+				<span class="material-symbols-outlined icono-calendario"> calendar_add_on </span>
+				Solicitar reserva
+			</ion-button>
+		</ion-fab>
+	</div>
 </ion-content>
